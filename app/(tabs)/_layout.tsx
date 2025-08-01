@@ -29,8 +29,8 @@ const tabScreens = [
     icon: icons.home,
   },
   {
-    name: "browser",
-    title: "Browser",
+    name: "browse",
+    title: "Browse",
     icon: icons.search,
   },
   {

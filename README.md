@@ -1,35 +1,51 @@
-# Road-sign-ai-frontend--mobile-application-
+# 🚦 Road Sign AI – Mobile Frontend
 
-Road Sign AI helps you instantly identify and understand road signs. Just snap a picture, and our smart AI provides quick, easy-to-read explanations. Perfect for new drivers, travelers, or anyone curious about traffic signs. Stay safe and informed with Road Sign AI!
+**Road Sign AI** is a smart mobile application that helps users instantly identify and understand road signs using AI-powered image recognition. Just snap a picture of a road sign, and get a clear explanation in seconds. Ideal for new drivers, travelers, and anyone curious about traffic signs.
 
-A blazing fast and secure React frontend built with:
+---
 
-⚡ Vite
-🟦 TypeScript
-🎨 Tailwind CSS
-🌈 Chakra UI
-🧠 Zustand (with encrypted token auth)
-🔐 CryptoJS
+## 📱 Features
 
-🚀 Getting Started
+- 🧠 AI-powered road sign recognition
+- 📸 Snap a photo and get real-time info
+- 🗂 History of previously scanned signs
+- ✨ Clean and modern UI with Tailwind CSS
+- 🔒 Secure and performant codebase
 
-1. git clone https://github.com/your-username/sor.git
-   cd sor
+---
 
-2. Install Dependencies
-    npm install
+## 🔧 Tech Stack
 
-3. Start Development Server
+| Technology                    | Use Case                                                                     |
+| ----------------------------- | ---------------------------------------------------------------------------- |
+| **React Native**              | Core mobile app framework for cross-platform development                     |
+| **Expo**                      | Simplifies React Native development and builds                               |
+| **TypeScript**                | Adds type safety and better developer experience                             |
+| **Tailwind CSS (NativeWind)** | Utility-first styling framework for fast and consistent design               |
+| **React Navigation**          | Handles screen navigation across tabs and stacks in the app                  |
+| **AI API Integration**        | To identify and fetch descriptions for captured road signs (backend service) |
 
-    npm run dev
-    The app will be available at http://localhost:5173
+---
 
-🔐 Auth Handling
-    Authentication tokens are encrypted using AES before being stored
+## 🚀 Getting Started
 
-    Zustand persists encrypted tokens securely in localStorage or sessionStorage
+Follow these instructions to set up and run the project locally.
 
-    Tokens are decrypted only when required for secure API communication
+### 1. Clone the Repository
 
-    Protected routes are dynamically guarded based on Zustand auth state
+```bash
+git clone https://github.com/DTskill/Road-sign-ai-frontend--mobile-application-.git
+cd Road-sign-ai-frontend--mobile-application-
 
+
+Road-sign-ai/
+├── app/                      # Application screens & layout
+├── components/              # Reusable UI components
+├── assets/                  # Images, icons, and other media
+├── constants/               # Static data (e.g., images, icons)
+├── interfaces/              # TypeScript interfaces & types
+├── tailwind.config.js       # TailwindCSS config (NativeWind)
+├── tsconfig.json            # TypeScript configuration
+├── package.json             # Project dependencies & scripts
+└── README.md                # Project documentation
+```
