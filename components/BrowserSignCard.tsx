@@ -1,0 +1,16 @@
+import { BrowserSignCardProps } from "@/interfaces/interfaces";
+import React from "react";
+import { Image, Text, TouchableOpacity } from "react-native";
+
+const BrowserSignCard = ({ browserSignTitle, browserSignImg }: BrowserSignCardProps) => {
+  return (
+    <TouchableOpacity className="flex justify-center items-center align-center px-3 py-5 flex-1 w-[89px] h-[139px] bg-[#E8EEF2] rounded-[10px] gap-[12px]">
+      <Image source={browserSignImg} className="w-[65px] h-[65px]" />
+      <Text className="text-center text-[12px] leading-[16px] text-primary font-medium">
+        {browserSignTitle}
+      </Text>
+    </TouchableOpacity>
+  );
+};
+
+export default BrowserSignCard;

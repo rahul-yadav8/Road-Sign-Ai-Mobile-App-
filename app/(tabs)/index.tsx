@@ -1,75 +1,128 @@
-import { Image } from 'expo-image';
-import { Platform, StyleSheet } from 'react-native';
+import BrowserSignCard from "@/components/BrowserSignCard";
+import RecentActivityCard from "@/components/RecentActivityCard";
+import { icons } from "@/constants/icons";
+import { FlatList, Image, ImageBackground, ScrollView, Text, TouchableOpacity, View } from "react-native";
 
-import { HelloWave } from '@/components/HelloWave';
-import ParallaxScrollView from '@/components/ParallaxScrollView';
-import { ThemedText } from '@/components/ThemedText';
-import { ThemedView } from '@/components/ThemedView';
+export default function Index() {
+  const recentActivity = [
+    {
+      id: 1,
+      recentActivityTitle: "Signs Scanned",
+      recentActivityCount: 12,
+      recentActivityImg: icons.scanner,
+    },
+    {
+      id: 2,
+      recentActivityTitle: "History Entries",
+      recentActivityCount: 8,
+      recentActivityImg: icons.history,
+    },
+    { id: 3, recentActivityTitle: "Locations", recentActivityCount: 6, recentActivityImg: icons.location },
+    { id: 4, recentActivityTitle: "Voice Queries", recentActivityCount: 4, recentActivityImg: icons.mico },
+  ];
+  const browserSignData = [
+    { id: 1, browserSignTitle: "Stop", browserSignImg: icons.stopSign },
+    { id: 2, browserSignTitle: "PEDESTRIANCROSSING", browserSignImg: icons.pedestrain },
+    { id: 3, browserSignTitle: "NO ENTRY", browserSignImg: icons.noEntry },
+    { id: 4, browserSignTitle: "NO U-TURN", browserSignImg: icons.uTurn },
+    { id: 5, browserSignTitle: "Signs Scanned", browserSignImg: icons.search },
+    { id: 6, browserSignTitle: "Signs Scanned", browserSignImg: icons.search },
+    { id: 7, browserSignTitle: "Signs Scanned", browserSignImg: icons.search },
+  ];
 
-export default function HomeScreen() {
   return (
-    <ParallaxScrollView
-      headerBackgroundColor={{ light: '#A1CEDC', dark: '#1D3D47' }}
-      headerImage={
-        <Image
-          source={require('@/assets/images/partial-react-logo.png')}
-          style={styles.reactLogo}
-        />
-      }>
-      <ThemedView style={styles.titleContainer}>
-        <ThemedText type="title">Welcome!</ThemedText>
-        <HelloWave />
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 1: Try it</ThemedText>
-        <ThemedText>
-          Edit <ThemedText type="defaultSemiBold">app/(tabs)/index.tsx</ThemedText> to see changes.
-          Press{' '}
-          <ThemedText type="defaultSemiBold">
-            {Platform.select({
-              ios: 'cmd + d',
-              android: 'cmd + m',
-              web: 'F12',
-            })}
-          </ThemedText>{' '}
-          to open developer tools.
-        </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 2: Explore</ThemedText>
-        <ThemedText>
-          {`Tap the Explore tab to learn more about what's included in this starter app.`}
-        </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 3: Get a fresh start</ThemedText>
-        <ThemedText>
-          {`When you're ready, run `}
-          <ThemedText type="defaultSemiBold">npm run reset-project</ThemedText> to get a fresh{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> directory. This will move the current{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> to{' '}
-          <ThemedText type="defaultSemiBold">app-example</ThemedText>.
-        </ThemedText>
-      </ThemedView>
-    </ParallaxScrollView>
+    <ScrollView
+      showsVerticalScrollIndicator={false}
+      contentContainerStyle={{ minHeight: "100%", paddingBottom: 90, backgroundColor: "#fff" }}
+    >
+      <View className="gap-[32px] flex-1 px-[18px]">
+        <View className="flex-row justify-between py-[6px]">
+          <Text className="text-primary text-center font-semibold text-[26px] leading-[22px]">
+            Hi John 👋
+          </Text>
+          <View className="flex-row justify-between gap-[20px]">
+            <Image source={icons.mico} className="w-[24px] h-[24px]" />
+            <Image source={icons.camera} className="w-[24px] h-[24px]" />
+          </View>
+        </View>
+        {/* recent activity section */}
+        <View className="gap-6">
+          <Text className="text-xl text-primary font-normal leading-[22px]">Your Recent Activity</Text>
+          <FlatList
+            data={recentActivity}
+            keyExtractor={(item) => item.id.toString()}
+            numColumns={2}
+            columnWrapperStyle={{
+              justifyContent: "space-between",
+              gap: 16,
+            }}
+            ItemSeparatorComponent={() => <View style={{ height: 16 }} />}
+            scrollEnabled={false}
+            renderItem={({ item }) => <RecentActivityCard {...item} />}
+          />
+        </View>
+        {/* history section */}
+        <View className="gap-[16px]">
+          <View className="flex flex-row justify-between">
+            <Text className="text-primary text-[20px] font-semibold leading-[22px]">History</Text>
+            <Text className="text-[#D80621] text-[16px] font-normal leading-[22px]">View All</Text>
+          </View>
+          <View className="flex-1 h-[138px] flex-row px-3 py-5 items-center gap-6 rounded-[10px] bg-[#E8EEF2]">
+            <Image source={icons.stopSign} className="w-[72px] h-[72px]" />
+            <View className="gap-6">
+              <Text className="text-primary text-[20px] font-semibold leading-[22px]">Stop Sign</Text>
+              <View className="gap-2">
+                <Text className="text-primary text-[16px] font-normal leading-[22px]">
+                  Detected : Today, 9:24 AM
+                </Text>
+                <Text className="text-primary text-[16px] font-normal leading-[22px]">
+                  Location: Toronto, ON
+                </Text>
+              </View>
+            </View>
+          </View>
+        </View>
+        {/* browser sign */}
+        <View className="gap-4">
+          <View className="flex flex-row justify-between">
+            <Text className="text-primary text-[20px] font-semibold leading-[22px]">Browse Signs</Text>
+            <Text className="text-[#D80621] text-[16px] font-normal leading-[22px]">View All</Text>
+          </View>
+          <ScrollView horizontal showsHorizontalScrollIndicator={false}>
+            <View className="flex-row gap-[16px]">
+              {browserSignData?.map((item) => (
+                <View key={item.id}>
+                  <BrowserSignCard
+                    browserSignTitle={item.browserSignTitle}
+                    browserSignImg={item.browserSignImg}
+                  />
+                </View>
+              ))}
+            </View>
+          </ScrollView>
+        </View>
+        {/* Identify a Road Sign */}
+        <View className="gap-[16px]">
+          <Text className="text-primary text-[20px] font-semibold leading-[22px]">Identify a Road Sign</Text>
+
+          <View className="flex-1 h-[124px] flex-row flex justify-center px-3 py-5 items-center gap-6 rounded-[10px] bg-[#E8EEF2]">
+            <ImageBackground className="bg-[#364B5D] rounded-full w-[72px] h-[72px] p-1 flex justify-center items-center">
+              <Image source={icons.camera} className="w-[43px] h-[43px]" tintColor="#fff" />
+            </ImageBackground>
+            <View className="gap-6">
+              <Text className="text-primary text-[20px] font-semibold leading-[22px]">Snap a Road Sign</Text>
+              <View className="flex-row gap-2 flex-1">
+                <TouchableOpacity className="bg-[#E53935] py-2 px-[10px] h-[38px] rounded-[8px] flex justify-center items-center">
+                  <Text className="text-white text-[16px]  font-normal">Open Camera</Text>
+                </TouchableOpacity>
+                <TouchableOpacity className="bg-transparent py-2 px-[10px] h-[38px]  rounded-[8px] flex justify-center items-center border border-[#BBCBD8]">
+                  <Text className="text-black text-[16px]  font-normal">Upload Image</Text>
+                </TouchableOpacity>
+              </View>
+            </View>
+          </View>
+        </View>
+      </View>
+    </ScrollView>
   );
 }
-
-const styles = StyleSheet.create({
-  titleContainer: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 8,
-  },
-  stepContainer: {
-    gap: 8,
-    marginBottom: 8,
-  },
-  reactLogo: {
-    height: 178,
-    width: 290,
-    bottom: 0,
-    left: 0,
-    position: 'absolute',
-  },
-});
