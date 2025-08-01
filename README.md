@@ -2,6 +2,15 @@
 
 Road Sign AI helps you instantly identify and understand road signs. Just snap a picture, and our smart AI provides quick, easy-to-read explanations. Perfect for new drivers, travelers, or anyone curious about traffic signs. Stay safe and informed with Road Sign AI!
 
+A blazing fast and secure React frontend built with:
+
+⚡ Vite
+🟦 TypeScript
+🎨 Tailwind CSS
+🌈 Chakra UI
+🧠 Zustand (with encrypted token auth)
+🔐 CryptoJS
+
 🚀 Getting Started
 
 1. git clone https://github.com/your-username/sor.git
