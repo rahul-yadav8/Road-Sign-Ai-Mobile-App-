@@ -6,8 +6,15 @@ interface RecentActivity {
   recentActivityTitle: string;
 }
 
+interface SearchBarProp {
+  placeholder: string;
+  value: string;
+  onChangeText: (text: string) => void;
+}
+
 interface BrowserSignCardProps {
   browserSignImg: ImageSourcePropType;
+  width?: number;
   browserSignTitle: string;
 }
 

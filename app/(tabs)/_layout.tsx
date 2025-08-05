@@ -24,19 +24,19 @@ const TabIcon = ({ icon, title, focused }: any) => {
 
 const tabScreens = [
   {
-    name: "index",
+    name: "home",
     title: "Home",
     icon: icons.home,
   },
   {
-    name: "browse",
+    name: "(browse)",
     title: "Browse",
     icon: icons.search,
   },
   {
     name: "history",
     title: "History",
-    icon: icons.history1,
+    icon: icons.history,
   },
   {
     name: "profile",

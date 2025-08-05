@@ -11,7 +11,6 @@ export default function RootLayout() {
       <SafeAreaView
         style={{
           flex: 1,
-          // backgroundColor: "red",
           paddingTop: Platform.OS === "android" ? 20 : 0,
         }}
       >

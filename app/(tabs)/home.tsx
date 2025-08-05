@@ -1,9 +1,12 @@
 import BrowserSignCard from "@/components/BrowserSignCard";
 import RecentActivityCard from "@/components/RecentActivityCard";
 import { icons } from "@/constants/icons";
+import { useRouter } from "expo-router";
 import { FlatList, Image, ImageBackground, ScrollView, Text, TouchableOpacity, View } from "react-native";
 
-export default function Index() {
+export default function Home() {
+  const router = useRouter();
+
   const recentActivity = [
     {
       id: 1,
@@ -46,7 +49,7 @@ export default function Index() {
           </View>
         </View>
         {/* recent activity section */}
-        <View className="gap-6">
+        <View className="gap-[24px]">
           <Text className="text-xl text-primary font-normal leading-[22px]">Your Recent Activity</Text>
           <FlatList
             data={recentActivity}
@@ -65,7 +68,9 @@ export default function Index() {
         <View className="gap-[16px]">
           <View className="flex flex-row justify-between">
             <Text className="text-primary text-[20px] font-semibold leading-[22px]">History</Text>
-            <Text className="text-[#D80621] text-[16px] font-normal leading-[22px]">View All</Text>
+            <TouchableOpacity onPress={() => router.push("/history")}>
+              <Text className="text-[#D80621] text-[16px] font-normal leading-[22px]">View All</Text>
+            </TouchableOpacity>
           </View>
           <View className="flex-1 h-[138px] flex-row px-3 py-5 items-center gap-6 rounded-[10px] bg-[#E8EEF2]">
             <Image source={icons.stopSign} className="w-[72px] h-[72px]" />
@@ -83,10 +88,12 @@ export default function Index() {
           </View>
         </View>
         {/* browser sign */}
-        <View className="gap-4">
+        <View className="gap-[16px]">
           <View className="flex flex-row justify-between">
             <Text className="text-primary text-[20px] font-semibold leading-[22px]">Browse Signs</Text>
-            <Text className="text-[#D80621] text-[16px] font-normal leading-[22px]">View All</Text>
+            <TouchableOpacity onPress={() => router.push("/browse")}>
+              <Text className="text-[#D80621] text-[16px] font-normal leading-[22px]">View All</Text>
+            </TouchableOpacity>
           </View>
           <ScrollView horizontal showsHorizontalScrollIndicator={false}>
             <View className="flex-row gap-[16px]">

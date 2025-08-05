@@ -3,7 +3,6 @@ import arrowRight from "@/assets/icons/arrow-right.png";
 import arrow from "@/assets/icons/arrow.png";
 import camera from "@/assets/icons/camera.png";
 import history from "@/assets/icons/history.png";
-import history1 from "@/assets/icons/history1.png";
 import home from "@/assets/icons/home.png";
 import location from "@/assets/icons/location.png";
 import logo from "@/assets/icons/logo.png";
@@ -37,7 +36,6 @@ export const icons = {
   noEntry,
   pedestrain,
   uTurn,
-  history1,
   arrowLeft,
   arrowRight,
 };
