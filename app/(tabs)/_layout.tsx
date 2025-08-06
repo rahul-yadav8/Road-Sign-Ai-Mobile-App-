@@ -34,7 +34,7 @@ const tabScreens = [
     icon: icons.search,
   },
   {
-    name: "history",
+    name: "(history)",
     title: "History",
     icon: icons.history,
   },

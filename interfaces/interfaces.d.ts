@@ -16,6 +16,7 @@ interface BrowserSignCardProps {
   browserSignImg: ImageSourcePropType;
   width?: number;
   browserSignTitle: string;
+  id: number;
 }
 
 interface historyProps {
@@ -23,6 +24,7 @@ interface historyProps {
   historySignImg: ImageSourcePropType;
   time: string;
   location: string;
+  id: number;
 }
 
 interface Movie {

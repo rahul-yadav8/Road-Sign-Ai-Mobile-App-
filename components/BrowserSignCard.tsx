@@ -1,10 +1,14 @@
 import { BrowserSignCardProps } from "@/interfaces/interfaces";
+import { useRouter } from "expo-router";
 import React from "react";
 import { Image, Text, TouchableOpacity } from "react-native";
 
-const BrowserSignCard = ({ browserSignTitle, browserSignImg, width }: BrowserSignCardProps) => {
+const BrowserSignCard = ({ browserSignTitle, browserSignImg, width, id }: BrowserSignCardProps) => {
+  const router = useRouter();
+
   return (
     <TouchableOpacity
+      onPress={() => router.push(`/sign/${id}`)}
       style={{ width: width || 89 }}
       className="flex justify-center items-center align-center px-3 py-5 h-[139px] bg-[#E8EEF2] rounded-[10px] gap-[12px]"
     >
