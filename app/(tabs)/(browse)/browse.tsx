@@ -1,4 +1,4 @@
-import BrowserSignCard from "@/components/BrowserSignCard";
+import BrowserSignCard from "@/components/Cards/BrowserSignCard";
 import { icons } from "@/constants/icons";
 import { Link, useRouter } from "expo-router";
 import React, { useState } from "react";

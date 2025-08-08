@@ -1,4 +1,4 @@
-import HistoryCard from "@/components/HistoryCard";
+import HistoryCard from "@/components/Cards/HistoryCard";
 import { icons } from "@/constants/icons";
 import React from "react";
 import { FlatList, Image, ScrollView, Text, View } from "react-native";

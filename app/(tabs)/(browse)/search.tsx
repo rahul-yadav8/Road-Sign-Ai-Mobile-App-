@@ -1,4 +1,4 @@
-import BrowserSignCard from "@/components/BrowserSignCard";
+import BrowserSignCard from "@/components/Cards/BrowserSignCard";
 import SearchBar from "@/components/SearchBar";
 import { icons } from "@/constants/icons";
 import React, { useState } from "react";

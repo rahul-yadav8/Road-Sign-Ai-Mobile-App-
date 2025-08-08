@@ -1,4 +1,4 @@
-import BrowserSignCard from "@/components/BrowserSignCard";
+import BrowserSignCard from "@/components/Cards/BrowserSignCard";
 import RecentActivityCard from "@/components/RecentActivityCard";
 import { icons } from "@/constants/icons";
 import { useRouter } from "expo-router";
