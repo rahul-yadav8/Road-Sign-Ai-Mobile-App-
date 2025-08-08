@@ -2,12 +2,16 @@ import arrowLeft from "@/assets/icons/arrow-left.png";
 import arrowRight from "@/assets/icons/arrow-right.png";
 import arrow from "@/assets/icons/arrow.png";
 import camera from "@/assets/icons/camera.png";
+import chevronRight from "@/assets/icons/chevron-right.png";
+import heart from "@/assets/icons/heart.png";
 import history from "@/assets/icons/history.png";
 import home from "@/assets/icons/home.png";
 import location from "@/assets/icons/location.png";
+import logout from "@/assets/icons/log-out.png";
 import logo from "@/assets/icons/logo.png";
 import mico from "@/assets/icons/mic.png";
 import noEntry from "@/assets/icons/no-entry-sign.png";
+import notification from "@/assets/icons/notification.png";
 import pedestrain from "@/assets/icons/pedestrain-sign.png";
 import person from "@/assets/icons/person.png";
 import play from "@/assets/icons/play.png";
@@ -38,4 +42,8 @@ export const icons = {
   uTurn,
   arrowLeft,
   arrowRight,
+  chevronRight,
+  logout,
+  notification,
+  heart,
 };

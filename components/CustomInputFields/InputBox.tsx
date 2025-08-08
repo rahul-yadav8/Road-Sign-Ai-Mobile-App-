@@ -1,0 +1,19 @@
+import { inputBoxProp } from "@/interfaces/interfaces";
+import React from "react";
+import { TextInput, View } from "react-native";
+
+const InputBox = ({ placeholder, value, onChangeText }: inputBoxProp) => {
+  return (
+    <View>
+      <TextInput
+        placeholder={placeholder}
+        value={value}
+        onChangeText={onChangeText}
+        className="px-[16px] py-[19px] rounded-[12px] bg-[#fff] text-[16px] text-[#555]"
+        placeholderTextColor="#555"
+      />
+    </View>
+  );
+};
+
+export default InputBox;

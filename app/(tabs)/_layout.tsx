@@ -39,7 +39,7 @@ const tabScreens = [
     icon: icons.history,
   },
   {
-    name: "profile",
+    name: "(profile)",
     title: "Profile",
     icon: icons.person,
   },

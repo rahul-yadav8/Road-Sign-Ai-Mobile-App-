@@ -102,6 +102,7 @@ export default function Home() {
                   <BrowserSignCard
                     browserSignTitle={item.browserSignTitle}
                     browserSignImg={item.browserSignImg}
+                    id={item.id}
                   />
                 </View>
               ))}
@@ -119,7 +120,10 @@ export default function Home() {
             <View className="gap-6">
               <Text className="text-primary text-[20px] font-semibold leading-[22px]">Snap a Road Sign</Text>
               <View className="flex-row gap-2 flex-1">
-                <TouchableOpacity className="bg-[#E53935] py-2 px-[10px] h-[38px] rounded-[8px] flex justify-center items-center">
+                <TouchableOpacity
+                  onPress={() => router.push("/camera")}
+                  className="bg-[#E53935] py-2 px-[10px] h-[38px] rounded-[8px] flex justify-center items-center"
+                >
                   <Text className="text-white text-[16px]  font-normal">Open Camera</Text>
                 </TouchableOpacity>
                 <TouchableOpacity className="bg-transparent py-2 px-[10px] h-[38px]  rounded-[8px] flex justify-center items-center border border-[#BBCBD8]">
