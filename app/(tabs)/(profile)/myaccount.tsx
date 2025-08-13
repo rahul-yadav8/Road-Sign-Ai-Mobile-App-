@@ -7,7 +7,7 @@ import { Image, Text, TouchableOpacity, View } from "react-native";
 
 const MyAccount = () => {
   return (
-    <View className="bg-[#F9F9F9] h-full px-[18px]">
+    <View className="bg-[#fff] h-full px-[18px]">
       {/* header */}
       <View className="relative justify-center items-center mb-[24px]">
         <Image source={icons.arrowLeft} className=" flex justify-start absolute left-0" tintColor="black" />

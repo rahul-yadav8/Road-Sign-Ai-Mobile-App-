@@ -4,7 +4,7 @@ import { Text, TextInput, View } from "react-native";
 
 const PhoneInput = ({ countryCode, value, onChangeText }: phoneInputProp) => {
   return (
-    <View className="flex-row items-center bg-white rounded-[10px] px-4 py-3 w-full">
+    <View className="flex-row items-center bg-white rounded-[10px] px-4 py-3 w-full border border-[#E2E2E2]">
       {/* Country Code */}
       <Text className="text-[#555] text-[16px] mr-2">{countryCode}</Text>
 

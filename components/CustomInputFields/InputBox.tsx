@@ -9,7 +9,7 @@ const InputBox = ({ placeholder, value, onChangeText }: inputBoxProp) => {
         placeholder={placeholder}
         value={value}
         onChangeText={onChangeText}
-        className="px-[16px] py-[19px] rounded-[12px] bg-[#fff] text-[16px] text-[#555]"
+        className="px-[16px] py-[19px] rounded-[12px] bg-[#fff] text-[16px] text-[#555] border border-[#E2E2E2]"
         placeholderTextColor="#555"
       />
     </View>

@@ -7,7 +7,7 @@ const LogoutModal = ({ visible, onCancel, onConfirm }: logoutProp) => {
   return (
     <Modal animationType="fade" transparent visible={visible} onRequestClose={onCancel}>
       <View className="flex-1 justify-center items-center bg-black/30">
-        <View className="w-[80%] bg-white rounded-[4px] px-[18px] py-[28px] shadow-lg">
+        <View className="w-[85%] bg-white rounded-[6px] px-[18px] py-[28px] shadow-lg">
           <Text className="text-[20px] font-normal text-[#181D27] mb-[9px] leading-[22px]">Log Out</Text>
           <Text className="text-[#ABABAB] text-[16px] font-normal mb-[24px] leading-[22px]">
             Are you sure you want to logout?
