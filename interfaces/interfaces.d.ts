@@ -37,10 +37,17 @@ interface inputBoxProp {
   placeholder: string;
   value: string;
   onChangeText: (text: string) => void;
+  isPasswordShow?: boolean;
+  label?: string;
 }
 
 interface phoneInputProp {
   countryCode: string;
   value: string;
   onChangeText: (text: string) => void;
+}
+
+interface CustomButtonProp {
+  title: string;
+  onPress?: () => void;
 }

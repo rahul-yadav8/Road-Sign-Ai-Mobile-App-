@@ -1,5 +1,5 @@
 import BrowserSignCard from "@/components/Cards/BrowserSignCard";
-import SearchBar from "@/components/SearchBar";
+import SearchBar from "@/components/UI/SearchBar";
 import { icons } from "@/constants/icons";
 import React, { useState } from "react";
 import { Dimensions, FlatList, Text, View } from "react-native";

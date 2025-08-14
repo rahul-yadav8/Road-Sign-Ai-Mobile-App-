@@ -1,6 +1,7 @@
 import BrowserSignCard from "@/components/Cards/BrowserSignCard";
 import RecentActivityCard from "@/components/Cards/RecentActivityCard";
 import { icons } from "@/constants/icons";
+import { images } from "@/constants/images";
 import * as ImagePicker from "expo-image-picker";
 import { useRouter } from "expo-router";
 import { useEffect, useState } from "react";
@@ -112,20 +113,25 @@ export default function Home() {
       <View className="gap-[32px] flex-1 px-[18px]">
         {/* header section */}
         <View className="flex-row justify-between py-[6px]">
-          <View>
-            <Text className="text-primary text-center font-semibold text-[26px] leading-[22px]">
-              RoadSign <Text>AI</Text>
+          <View className="flex flex-col justify-center items-start gap-[8px]">
+            <Text className="text-[#E53935] text-center font-bold text-[25px] leading-[22px]">
+              RoadSign <Text className="text-[#805AF5]">AI</Text>
             </Text>
-            <Text>Ontario</Text>
+            <Text className="text-[15px] text-[#000] font-semibold leading-[15px] ">Ontario</Text>
           </View>
           <View className="flex-row justify-between gap-[20px]">
             <Image source={icons.mico} className="w-[24px] h-[24px]" />
-            <Image source={icons.camera} className="w-[24px] h-[24px]" />
+            <TouchableOpacity onPress={() => router.push("/camera")}>
+              <Image source={icons.camera} className="w-[24px] h-[24px]" />
+            </TouchableOpacity>
           </View>
         </View>
         {/* recent activity section */}
-        <View className="gap-[24px]">
-          <Text className="text-xl text-primary font-normal leading-[22px]">Your Recent Activity</Text>
+        <View className="gap-[24px] mt-[-20px]">
+          <View className="flex flex-row justify-between items-end">
+            <Text className="text-xl text-primary font-normal leading-[22px]">Your Recent Activity</Text>
+            <Image source={images.roadSignLogo} className="w-[61px] h-[49px]" />
+          </View>
           <FlatList
             data={recentActivity}
             keyExtractor={(item) => item.id.toString()}

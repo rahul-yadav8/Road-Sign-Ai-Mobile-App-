@@ -3,6 +3,8 @@ import arrowRight from "@/assets/icons/arrow-right.png";
 import arrow from "@/assets/icons/arrow.png";
 import camera from "@/assets/icons/camera.png";
 import chevronRight from "@/assets/icons/chevron-right.png";
+import eyeClose from "@/assets/icons/eye-close.png";
+import eyeOpen from "@/assets/icons/eye-open.png";
 import heart from "@/assets/icons/heart.png";
 import history from "@/assets/icons/history.png";
 import home from "@/assets/icons/home.png";
@@ -46,4 +48,6 @@ export const icons = {
   logout,
   notification,
   heart,
+  eyeClose,
+  eyeOpen,
 };

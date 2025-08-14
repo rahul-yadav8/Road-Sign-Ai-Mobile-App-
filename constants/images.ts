@@ -1,13 +1,15 @@
-import bg from "@/assets/images/bg.png";
-import highlight from "@/assets/images/highlight.png";
-import rankingGradient from "@/assets/images/rankingGradient.png";
+import loginLogo from "@/assets/images/login-logo.png";
+import logo from "@/assets/images/logo.png";
+import roadSignLogo from "@/assets/images/road-sign-logo.png";
+import splashImg from "@/assets/images/Road-sign-splash.png";
 import stopDetail from "@/assets/images/stop-detail.png";
 import UserImage from "@/assets/images/userImage.png";
 
 export const images = {
-  bg,
-  highlight,
-  rankingGradient,
   stopDetail,
   UserImage,
+  logo,
+  splashImg,
+  roadSignLogo,
+  loginLogo,
 };
