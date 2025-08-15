@@ -1,25 +1,68 @@
 import InputField from "@/components/CustomInputFields/InputField";
 import CustomButton from "@/components/UI/CustomButton";
 import LogoHeader from "@/components/UI/LogoHeader";
+import _nonAuthHttp from "@/utils/_nonAuthHttp";
+import AsyncStorage from "@react-native-async-storage/async-storage";
 import Checkbox from "expo-checkbox";
 import { useRouter } from "expo-router";
 import React, { useState } from "react";
 import { Text, TouchableOpacity, View } from "react-native";
 import { KeyboardAwareScrollView } from "react-native-keyboard-aware-scroll-view";
+import Toast from "react-native-toast-message";
 
 const LoginScreen = () => {
-  const [isLogin, setIsLogin] = useState("login");
   const [isChecked, setChecked] = useState(false);
+  const [isLoading, setIsLoading] = useState(false);
   const [formData, setFormData] = useState({
-    firstName: "",
-    lastName: "",
     email: "",
     password: "",
   });
   const router = useRouter();
 
-  const handleLogin = () => {
-    console.log("user data", formData);
+  const handleLogin = async () => {
+    if (formData.email === "" || formData.password === "") {
+      Toast.show({
+        type: "error",
+        text1: "Please fill all the input fields",
+        visibilityTime: 1500,
+      });
+      return;
+    }
+    setIsLoading(true);
+    try {
+      const response = await _nonAuthHttp.post("/api/auth/login", {
+        ...formData,
+      });
+      await AsyncStorage.setItem("token", response?.data?.token);
+      console.log("Token stored successfully!");
+      Toast.show({
+        type: "success",
+        text1: "Login successful",
+        visibilityTime: 1500,
+        onHide: () => {
+          router.push("/home");
+        },
+      });
+
+      setFormData({ email: "", password: "" });
+      if (isChecked) {
+        await AsyncStorage.setItem("isLoggedIn", "true");
+      } else {
+        await AsyncStorage.removeItem("isLoggedIn");
+      }
+    } catch (err: any) {
+      console.log("error", err);
+      const detail: string | undefined = err?.response?.data?.detail;
+      console.log("details", detail);
+      Toast.show({
+        type: "error",
+        text1: detail,
+        text2: "Please check your email and password.",
+        visibilityTime: 1500,
+      });
+    } finally {
+      setIsLoading(false);
+    }
   };
 
   const hadleSignToggle = () => {
@@ -51,19 +94,13 @@ const LoginScreen = () => {
             <View className="flex-row justify-between p-[2.26px] items-center bg-[#F5F6F9] border-[1.148px] border-[rgba(239,240,246,0.5)]">
               <TouchableOpacity
                 onPress={hadleSignToggle}
-                className={` flex-1 justify-center items-center   ${
-                  isLogin === "signup" ? "bg-[#fff] rounded-[6.8px]" : ""
-                }  w-[184px] h-[36px]`}
+                className="flex-1 justify-center items-center w-[184px] h-[36px]"
               >
                 <Text className="text-[#232447] text-[16px] font-normal leading-[150%] tracking-[-0.32px]">
                   Sign up
                 </Text>
               </TouchableOpacity>
-              <TouchableOpacity
-                className={`flex-1 justify-center items-center   ${
-                  isLogin === "login" ? "bg-[#fff] rounded-[6.8px]" : ""
-                }  w-[184px] h-[36px]`}
-              >
+              <TouchableOpacity className="flex-1 justify-center items-center bg-[#fff] rounded-[6.8px] w-[184px] h-[36px]">
                 <Text className="text-[#232447] text-[16px] font-normal leading-[150%] tracking-[-0.32px]">
                   login
                 </Text>
@@ -103,7 +140,7 @@ const LoginScreen = () => {
             </View>
             {/* Button Section */}
             <View className="mt-[7.5px]">
-              <CustomButton title="Login" onPress={handleLogin} />
+              <CustomButton title="Login" onPress={handleLogin} isLoading={isLoading} />
             </View>
           </View>
         </View>

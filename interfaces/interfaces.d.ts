@@ -50,4 +50,5 @@ interface phoneInputProp {
 interface CustomButtonProp {
   title: string;
   onPress?: () => void;
+  isLoading?: boolean;
 }

@@ -1,13 +1,15 @@
 import InputField from "@/components/CustomInputFields/InputField";
 import CustomButton from "@/components/UI/CustomButton";
 import LogoHeader from "@/components/UI/LogoHeader";
+import _nonAuthHttp from "@/utils/_nonAuthHttp";
 import { useRouter } from "expo-router";
 import React, { useState } from "react";
 import { Text, TouchableOpacity, View } from "react-native";
 import { KeyboardAwareScrollView } from "react-native-keyboard-aware-scroll-view";
+import Toast from "react-native-toast-message";
 
 const RegisterScreen = () => {
-  const [isLogin, setIsLogin] = useState("signup");
+  const [isLoading, setIsLoading] = useState(false);
   const [formData, setFormData] = useState({
     firstName: "",
     lastName: "",
@@ -17,12 +19,49 @@ const RegisterScreen = () => {
 
   const router = useRouter();
 
-  const handleSignUp = () => {
-    console.log("user data", formData);
-  };
+  const handleSignUp = async () => {
+    if (
+      formData.firstName === "" ||
+      formData.email === "" ||
+      formData.password === "" ||
+      formData.lastName === ""
+    ) {
+      Toast.show({
+        type: "error",
+        text1: "Please fill all the input fields",
+        visibilityTime: 1500,
+      });
+      return;
+    }
 
-  const hadleSignToggle = () => {
-    // setIsLogin("signup");
+    setIsLoading(true);
+    try {
+      const response = await _nonAuthHttp.post("api/auth/register", {
+        first_name: formData?.firstName,
+        last_name: formData?.lastName,
+        email: formData?.email,
+        password: formData?.password,
+      });
+      Toast.show({
+        type: "success",
+        text1: "Register Successfully",
+        visibilityTime: 1500,
+        onHide: () => {
+          router.push("/login");
+        },
+      });
+    } catch (err: any) {
+      const detail: string | undefined = err?.response?.data?.detail;
+      console.log(detail);
+      Toast.show({
+        type: "error",
+        text1: detail,
+        text2: "Please check your email and password.",
+        visibilityTime: 1500,
+      });
+    } finally {
+      setIsLoading(false);
+    }
   };
 
   const handleLoginToggle = () => {
@@ -52,20 +91,14 @@ const RegisterScreen = () => {
             </View>
             {/* signup and login section */}
             <View className="flex-row justify-between p-[2.26px] items-center bg-[#F5F6F9] border-[1.148px] border-[rgba(239,240,246,0.5)]">
-              <TouchableOpacity
-                className={` flex-1 justify-center items-center   ${
-                  isLogin === "signup" ? "bg-[#fff] rounded-[6.8px]" : ""
-                }  w-[184px] h-[36px]`}
-              >
+              <TouchableOpacity className="flex-1 justify-center items-center bg-[#fff] rounded-[6.8px] w-[184px] h-[36px]">
                 <Text className="text-[#232447] text-[16px] font-normal leading-[150%] tracking-[-0.32px]">
                   Sign up
                 </Text>
               </TouchableOpacity>
               <TouchableOpacity
                 onPress={handleLoginToggle}
-                className={`flex-1 justify-center items-center   ${
-                  isLogin === "login" ? "bg-[#fff] rounded-[6.8px]" : ""
-                }  w-[184px] h-[36px]`}
+                className="flex-1 justify-center items-center w-[184px] h-[36px]"
               >
                 <Text className="text-[#232447] text-[16px] font-normal leading-[150%] tracking-[-0.32px]">
                   login
@@ -110,7 +143,7 @@ const RegisterScreen = () => {
             </View>
             {/* Button Section */}
             <View className="mt-[7.5px]">
-              <CustomButton title="Register" onPress={handleSignUp} />
+              <CustomButton title="Register" onPress={handleSignUp} isLoading={isLoading} />
             </View>
           </View>
         </View>

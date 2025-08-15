@@ -1,6 +1,7 @@
 import { Stack } from "expo-router";
 import { Platform, StatusBar } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
+import Toast from "react-native-toast-message";
 import "./globals.css";
 
 export default function RootLayout() {
@@ -19,6 +20,7 @@ export default function RootLayout() {
           <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
           <Stack.Screen name="camera" options={{ headerShown: false }} />
         </Stack>
+        <Toast />
       </SafeAreaView>
     </>
   );
