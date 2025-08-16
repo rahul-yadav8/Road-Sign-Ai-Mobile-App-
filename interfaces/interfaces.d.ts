@@ -16,6 +16,7 @@ interface logoutProp {
   visible: boolean;
   onCancel: () => void;
   onConfirm: () => void;
+  isLoading?: boolean;
 }
 
 interface BrowserSignCardProps {

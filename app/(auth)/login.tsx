@@ -5,7 +5,7 @@ import _nonAuthHttp from "@/utils/_nonAuthHttp";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import Checkbox from "expo-checkbox";
 import { useRouter } from "expo-router";
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { Text, TouchableOpacity, View } from "react-native";
 import { KeyboardAwareScrollView } from "react-native-keyboard-aware-scroll-view";
 import Toast from "react-native-toast-message";
@@ -33,7 +33,7 @@ const LoginScreen = () => {
       const response = await _nonAuthHttp.post("/api/auth/login", {
         ...formData,
       });
-      await AsyncStorage.setItem("token", response?.data?.token);
+      await AsyncStorage.setItem("jwtToken", response?.data?.token);
       console.log("Token stored successfully!");
       Toast.show({
         type: "success",
@@ -51,9 +51,7 @@ const LoginScreen = () => {
         await AsyncStorage.removeItem("isLoggedIn");
       }
     } catch (err: any) {
-      console.log("error", err);
       const detail: string | undefined = err?.response?.data?.detail;
-      console.log("details", detail);
       Toast.show({
         type: "error",
         text1: detail,
@@ -68,6 +66,13 @@ const LoginScreen = () => {
   const hadleSignToggle = () => {
     router.push("/register");
   };
+
+  useEffect(() => {
+    const clearLocalStorage = async () => {
+      await AsyncStorage.clear();
+    };
+    clearLocalStorage();
+  }, []);
 
   return (
     <KeyboardAwareScrollView

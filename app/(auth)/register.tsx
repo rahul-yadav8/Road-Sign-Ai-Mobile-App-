@@ -36,7 +36,7 @@ const RegisterScreen = () => {
 
     setIsLoading(true);
     try {
-      const response = await _nonAuthHttp.post("api/auth/register", {
+      await _nonAuthHttp.post("api/auth/register", {
         first_name: formData?.firstName,
         last_name: formData?.lastName,
         email: formData?.email,
@@ -50,6 +50,8 @@ const RegisterScreen = () => {
           router.push("/login");
         },
       });
+
+      setFormData({ firstName: "", lastName: "", email: "", password: "" });
     } catch (err: any) {
       const detail: string | undefined = err?.response?.data?.detail;
       console.log(detail);

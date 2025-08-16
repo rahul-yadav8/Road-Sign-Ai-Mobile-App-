@@ -1,9 +1,9 @@
 // components/LogoutModal.js
 import { logoutProp } from "@/interfaces/interfaces";
 import React from "react";
-import { Modal, Text, TouchableOpacity, View } from "react-native";
+import { ActivityIndicator, Modal, Text, TouchableOpacity, View } from "react-native";
 
-const LogoutModal = ({ visible, onCancel, onConfirm }: logoutProp) => {
+const LogoutModal = ({ visible, onCancel, onConfirm, isLoading }: logoutProp) => {
   return (
     <Modal animationType="fade" transparent visible={visible} onRequestClose={onCancel}>
       <View className="flex-1 justify-center items-center bg-black/30">
@@ -24,7 +24,11 @@ const LogoutModal = ({ visible, onCancel, onConfirm }: logoutProp) => {
               className="flex-1 bg-[#E53935] rounded-[12px] py-[8px] px-[16px] items-center"
               onPress={onConfirm}
             >
-              <Text className="text-white font-medium">Logout</Text>
+              {isLoading ? (
+                <ActivityIndicator size="small" color="#fff" />
+              ) : (
+                <Text className="text-white font-medium">Logout</Text>
+              )}
             </TouchableOpacity>
           </View>
         </View>

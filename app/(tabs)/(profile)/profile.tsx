@@ -1,16 +1,40 @@
 import LogoutModal from "@/components/Modals/LogoutModal";
 import { icons } from "@/constants/icons";
 import { images } from "@/constants/images";
+import _http from "@/utils/_http";
 import { useRouter } from "expo-router";
 import React, { useState } from "react";
 import { Image, ImageBackground, Text, TouchableOpacity, View } from "react-native";
+import Toast from "react-native-toast-message";
 
 const profile = () => {
   const router = useRouter();
   const [showLogoutModal, setShowLogoutModal] = useState(false);
+  const [isLoading, setIsLoading] = useState(false);
 
-  const handleLogout = () => {
-    setShowLogoutModal(false);
+  const handleLogout = async () => {
+    setIsLoading(true);
+    try {
+      const res = await _http.post("/api/auth/logout");
+      Toast.show({
+        type: "success",
+        text1: res?.data?.detail,
+        visibilityTime: 1500,
+        onHide: () => {
+          router.push("/login");
+        },
+      });
+      setShowLogoutModal(false);
+    } catch (err: any) {
+      const detail: string | undefined = err?.response?.data?.detail;
+      Toast.show({
+        type: "error",
+        text1: detail,
+        visibilityTime: 1500,
+      });
+    } finally {
+      setIsLoading(false);
+    }
   };
   return (
     <View className="bg-[#fff] h-full px-[18px] pb-[90px] gap-[20px]">
@@ -91,6 +115,7 @@ const profile = () => {
         visible={showLogoutModal}
         onCancel={() => setShowLogoutModal(false)}
         onConfirm={handleLogout}
+        isLoading={isLoading}
       />
     </View>
   );

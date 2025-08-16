@@ -77,7 +77,7 @@ export default function Home() {
       }
 
       const responseData = await response.json();
-      console.log("Fetched History Data:", responseData);
+      // console.log("Fetched History Data:", responseData);
     } catch (error) {
       console.error("Error fetching data:", error);
     }

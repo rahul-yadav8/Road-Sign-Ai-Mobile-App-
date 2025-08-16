@@ -7,7 +7,7 @@ const _nonAuthHttp = axios.create({
 _nonAuthHttp.interceptors.request.use(
   (config) => {
     // You can set any custom headers here if needed
-    config.headers["X-Frontend-Domain"] = "https://vistaai-dev.dtskill.com";
+    config.headers["X-Frontend-Domain"] = process.env.EXPO_PUBLIC_FrontEnd_URL;
 
     return config;
   },
