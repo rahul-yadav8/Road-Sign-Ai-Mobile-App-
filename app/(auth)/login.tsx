@@ -119,6 +119,7 @@ const LoginScreen = () => {
                 onChangeText={(text: string) => setFormData({ ...formData, email: text })}
                 label="Email"
                 isPasswordShow={false}
+                keyboardType="email-address"
               />
               <InputField
                 placeholder="******"

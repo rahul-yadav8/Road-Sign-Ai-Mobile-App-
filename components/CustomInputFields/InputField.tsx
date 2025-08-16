@@ -3,7 +3,14 @@ import { inputBoxProp } from "@/interfaces/interfaces";
 import React, { useState } from "react";
 import { Image, Pressable, Text, TextInput, View } from "react-native";
 
-const InputField = ({ label, placeholder, value, onChangeText, isPasswordShow = false }: inputBoxProp) => {
+const InputField = ({
+  label,
+  placeholder,
+  value,
+  onChangeText,
+  isPasswordShow = false,
+  keyboardType,
+}: inputBoxProp) => {
   const [showPassword, setShowPassword] = useState(isPasswordShow);
 
   return (
@@ -13,9 +20,10 @@ const InputField = ({ label, placeholder, value, onChangeText, isPasswordShow = 
         placeholder={placeholder}
         value={value}
         onChangeText={onChangeText}
-        className="h-[52px] px-[16px] relative font-medium rounded-[8px] bg-[#fff] text-[14px] text-[#1A1C1E] border border-[#E2E2E2]"
+        className="h-[52px] px-[16px] relative font-medium rounded-[8px] bg-[#fff] text-[14px] text-[#1A1C1E] border border-[#E2E2E2] focus:border-[#E53935]"
         placeholderTextColor="#999"
         secureTextEntry={isPasswordShow ? !showPassword : false}
+        keyboardType={keyboardType}
       />
       {isPasswordShow && (
         <Pressable

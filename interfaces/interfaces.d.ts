@@ -40,6 +40,7 @@ interface inputBoxProp {
   onChangeText: (text: string) => void;
   isPasswordShow?: boolean;
   label?: string;
+  keyboardType?: "default" | "email-address" | "numeric" | "phone-pad";
 }
 
 interface phoneInputProp {

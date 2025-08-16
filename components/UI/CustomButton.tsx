@@ -7,7 +7,10 @@ const CustomButton = ({ title, onPress, isLoading }: CustomButtonProp) => {
     <TouchableOpacity
       onPress={onPress}
       disabled={isLoading}
-      className="bg-[#E53935] rounded-[11px] flex-row justify-center items-center h-[55px]"
+      activeOpacity={0.7}
+      className={`bg-[#E53935] rounded-[11px] flex-row justify-center items-center h-[55px] ${
+        isLoading ? "opacity-50" : ""
+      }`}
     >
       {isLoading ? (
         <ActivityIndicator size="large" color="#fff" />
