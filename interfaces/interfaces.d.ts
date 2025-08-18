@@ -20,7 +20,7 @@ interface logoutProp {
 }
 
 interface BrowserSignCardProps {
-  browserSignImg: ImageSourcePropType;
+  browserSignImg: string;
   width?: number;
   browserSignTitle: string;
   id: number;

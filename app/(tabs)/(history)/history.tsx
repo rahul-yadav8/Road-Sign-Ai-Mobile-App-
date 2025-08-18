@@ -1,9 +1,12 @@
 import HistoryCard from "@/components/Cards/HistoryCard";
 import { icons } from "@/constants/icons";
+import { useUserData } from "@/context/UserDataProvider";
 import React from "react";
 import { FlatList, Image, ScrollView, Text, View } from "react-native";
 
 const history = () => {
+  const { historyData } = useUserData();
+
   const signHistoryData = [
     {
       id: 1,
@@ -53,7 +56,7 @@ const history = () => {
           <Text className="text-primary text-[26px] font-semibold leading-[22px]">History</Text>
         </View>
         <FlatList
-          data={signHistoryData}
+          data={historyData}
           keyExtractor={(item) => item.id.toString()}
           ItemSeparatorComponent={() => <View style={{ height: 16 }} />}
           scrollEnabled={false}

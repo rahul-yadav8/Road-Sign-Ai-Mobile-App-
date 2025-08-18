@@ -2,6 +2,7 @@ import BrowserSignCard from "@/components/Cards/BrowserSignCard";
 import RecentActivityCard from "@/components/Cards/RecentActivityCard";
 import { icons } from "@/constants/icons";
 import { images } from "@/constants/images";
+import { useUserData } from "@/context/UserDataProvider";
 import * as ImagePicker from "expo-image-picker";
 import { useRouter } from "expo-router";
 import { useEffect, useState } from "react";
@@ -9,8 +10,8 @@ import { FlatList, Image, ImageBackground, ScrollView, Text, TouchableOpacity, V
 
 export default function Home() {
   const router = useRouter();
-
   const [image, setImage] = useState<string | null>(null);
+  const { signData } = useUserData();
 
   const pickImage = async () => {
     try {
@@ -55,37 +56,6 @@ export default function Home() {
     { id: 6, browserSignTitle: "Signs Scanned", browserSignImg: icons.search },
     { id: 7, browserSignTitle: "Signs Scanned", browserSignImg: icons.search },
   ];
-
-  // history api calling
-
-  const fetchHistoryData = async () => {
-    try {
-      const response = await fetch(
-        "https://vistaai-dev-api.dtskill.com/api/vista_ai_services/sign_detection/signboard/history",
-        {
-          method: "GET",
-          headers: {
-            // Authorization: `Bearer ${localStorage.getItem("jwtToken")}`,
-            Authorization: `Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzZXNzaW9uX2tleSI6Im5zM3A3NnNtcGlhbnpiZTZ2enc5enB2MzA0YzJvandrIiwiZXhwIjoxNzU1MzA2MTcyfQ.H2HkVGKHgAdqJ30GSLRsaw-X5nr0RFcunz4GHKxVa6w`,
-            "X-Frontend-Domain": "https://vistaai-dev.dtskill.com",
-          },
-        }
-      );
-
-      if (!response.ok) {
-        throw new Error(`HTTP error! Status: ${response.status}`);
-      }
-
-      const responseData = await response.json();
-      // console.log("Fetched History Data:", responseData);
-    } catch (error) {
-      console.error("Error fetching data:", error);
-    }
-  };
-
-  useEffect(() => {
-    fetchHistoryData();
-  }, []);
 
   useEffect(() => {
     if (image) {
@@ -189,12 +159,12 @@ export default function Home() {
           </View>
           <ScrollView horizontal showsHorizontalScrollIndicator={false}>
             <View className="flex-row gap-[16px]">
-              {browserSignData?.map((item) => (
+              {signData?.map((item: any) => (
                 <View key={item.id}>
                   <BrowserSignCard
-                    browserSignTitle={item.browserSignTitle}
-                    browserSignImg={item.browserSignImg}
-                    id={item.id}
+                    browserSignTitle={item?.name}
+                    browserSignImg={item?.image_url}
+                    id={item?.id}
                   />
                 </View>
               ))}

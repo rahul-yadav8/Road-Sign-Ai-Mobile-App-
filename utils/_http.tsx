@@ -4,7 +4,7 @@ import { router } from "expo-router"; // or your navigation method
 import { jwtDecode } from "jwt-decode";
 
 const _http = axios.create({
-  baseURL: process.env.EXPO_PUBLIC_MAIN_API_URL, // For Expo, use EXPO_PUBLIC_*
+  baseURL: process.env.EXPO_PUBLIC_API_URL, // For Expo, use EXPO_PUBLIC_*
 });
 
 _http.interceptors.request.use(

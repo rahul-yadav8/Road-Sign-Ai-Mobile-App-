@@ -12,7 +12,13 @@ const BrowserSignCard = ({ browserSignTitle, browserSignImg, width, id }: Browse
       style={{ width: width || 89 }}
       className="flex justify-center items-center align-center px-3 py-5 h-[139px] bg-[#E8EEF2] rounded-[10px] gap-[12px]"
     >
-      <Image source={browserSignImg} className="w-[65px] h-[65px]" />
+      <Image
+        source={{ uri: browserSignImg?.replace(/\\/g, "/") }}
+        // className="w-[65px] h-[65px]"
+        style={{ width: 65, height: 65, backgroundColor: "lightgray" }}
+        resizeMode="contain"
+      />
+
       <Text className="text-center text-[12px] leading-[16px] text-primary font-medium">
         {browserSignTitle}
       </Text>
