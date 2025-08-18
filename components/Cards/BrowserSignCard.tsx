@@ -3,23 +3,39 @@ import { useRouter } from "expo-router";
 import React from "react";
 import { Image, Text, TouchableOpacity } from "react-native";
 
-const BrowserSignCard = ({ browserSignTitle, browserSignImg, width, id }: BrowserSignCardProps) => {
+const BrowserSignCard = ({
+  browserSignTitle,
+  browserSignImg,
+  width,
+  id,
+  description,
+}: BrowserSignCardProps) => {
   const router = useRouter();
 
   return (
     <TouchableOpacity
-      onPress={() => router.push(`/sign/${id}`)}
+      onPress={() =>
+        router.push({
+          pathname: "/(tabs)/(browse)/sign/[id]",
+          params: {
+            id: id.toString(),
+            title: browserSignTitle,
+            image: browserSignImg?.replace(/\\/g, "/"),
+            description: description,
+          },
+        })
+      }
       style={{ width: width || 89 }}
       className="flex justify-center items-center align-center px-3 py-5 h-[139px] bg-[#E8EEF2] rounded-[10px] gap-[12px]"
     >
       <Image
         source={{ uri: browserSignImg?.replace(/\\/g, "/") }}
-        // className="w-[65px] h-[65px]"
-        style={{ width: 65, height: 65, backgroundColor: "lightgray" }}
-        resizeMode="contain"
+        className="w-[65px] h-[65px]"
+        // style={{ width: 65, height: 65, backgroundColor: "lightgray" }}
+        // resizeMode="contain"
       />
 
-      <Text className="text-center text-[12px] leading-[16px] text-primary font-medium">
+      <Text className="text-center text-[12px] leading-[16px] text-primary font-medium" numberOfLines={2}>
         {browserSignTitle}
       </Text>
     </TouchableOpacity>

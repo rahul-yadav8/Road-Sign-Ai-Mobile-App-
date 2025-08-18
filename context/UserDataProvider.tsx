@@ -30,7 +30,6 @@ export const UserDataProvider = ({ children }: UserDataProviderProps) => {
       Toast.show({
         type: "error",
         text1: detail,
-
         visibilityTime: 1500,
       });
     }
@@ -39,7 +38,6 @@ export const UserDataProvider = ({ children }: UserDataProviderProps) => {
   const fetchSignData = async () => {
     try {
       const res = await _http.get(`/sign_detection/signboards`);
-      console.log("Sign Data:", res.data);
       setSignData(res.data);
     } catch (err: any) {
       console.log(err);

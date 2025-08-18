@@ -1,25 +1,43 @@
 import { icons } from "@/constants/icons";
 import { historyProps } from "@/interfaces/interfaces";
+import dayjs from "dayjs";
 import { useRouter } from "expo-router";
 import React from "react";
 import { Image, Text, TouchableOpacity, View } from "react-native";
 
-const HistoryCard = ({ historySignTitle, image_url, time, location, id, description }: historyProps) => {
+const HistoryCard = ({ name, id, image_url, description, detected_at, location }: historyProps) => {
   const router = useRouter();
   return (
-    <View className="flex-1 h-[138px] gap-6 flex-row px-3 py-5 flex justify-between items-center rounded-[10px] bg-[#E8EEF2]">
-      <Image source={image_url} className="w-[72px] h-[72px]" />
-      <View className="gap-6 flex-1">
-        <Text className="text-primary text-[20px] font-semibold leading-[22px]">{description}</Text>
+    <TouchableOpacity
+      onPress={() =>
+        router.push({
+          pathname: "/(tabs)/(history)/details/[id]",
+          params: {
+            id: id.toString(),
+            title: name,
+            image: image_url?.replace(/\\/g, "/"),
+            description: description,
+            location: location,
+            detected_at: detected_at,
+          },
+        })
+      }
+      className="h-[130px] gap-6 flex-row px-3 py-5 flex justify-between items-center rounded-[10px] bg-[#E8EEF2]"
+    >
+      <Image source={{ uri: image_url }} style={{ width: 72, height: 72 }} />
+      <View className="gap-4 flex-1">
+        <Text className="text-primary text-[18px] font-semibold leading-[22px]" numberOfLines={1}>
+          {name}
+        </Text>
         <View className="gap-2">
-          <Text className="text-primary text-[16px] font-normal leading-[22px]">"time"</Text>
-          <Text className="text-primary text-[16px] font-normal leading-[22px]">"location"</Text>
+          <Text className="text-primary text-[14px] font-normal leading-[22px]">
+            Detected : {dayjs(detected_at).format("D/M/YYYY, h:mm A")}
+          </Text>
+          <Text className="text-primary text-[14px] font-normal leading-[22px]">Location: {location}</Text>
         </View>
       </View>
-      <TouchableOpacity onPress={() => router.push(`/details/${id}`)}>
-        <Image source={icons.arrowRight} className="w-[24px] h-[24px]" />
-      </TouchableOpacity>
-    </View>
+      <Image source={icons.arrowRight} className="w-[24px] h-[24px]" />
+    </TouchableOpacity>
   );
 };
 

@@ -1,4 +1,5 @@
 import BrowserSignCard from "@/components/Cards/BrowserSignCard";
+import HistoryCard from "@/components/Cards/HistoryCard";
 import RecentActivityCard from "@/components/Cards/RecentActivityCard";
 import { icons } from "@/constants/icons";
 import { images } from "@/constants/images";
@@ -11,7 +12,7 @@ import { FlatList, Image, ImageBackground, ScrollView, Text, TouchableOpacity, V
 export default function Home() {
   const router = useRouter();
   const [image, setImage] = useState<string | null>(null);
-  const { signData } = useUserData();
+  const { signData, historyData } = useUserData();
 
   const pickImage = async () => {
     try {
@@ -46,15 +47,6 @@ export default function Home() {
     },
     { id: 3, recentActivityTitle: "Locations", recentActivityCount: 6, recentActivityImg: icons.location },
     { id: 4, recentActivityTitle: "Voice Queries", recentActivityCount: 4, recentActivityImg: icons.mico },
-  ];
-  const browserSignData = [
-    { id: 1, browserSignTitle: "Stop", browserSignImg: icons.stopSign },
-    { id: 2, browserSignTitle: "PEDESTRIANCROSSING", browserSignImg: icons.pedestrain },
-    { id: 3, browserSignTitle: "NO ENTRY", browserSignImg: icons.noEntry },
-    { id: 4, browserSignTitle: "NO U-TURN", browserSignImg: icons.uTurn },
-    { id: 5, browserSignTitle: "Signs Scanned", browserSignImg: icons.search },
-    { id: 6, browserSignTitle: "Signs Scanned", browserSignImg: icons.search },
-    { id: 7, browserSignTitle: "Signs Scanned", browserSignImg: icons.search },
   ];
 
   useEffect(() => {
@@ -159,12 +151,13 @@ export default function Home() {
           </View>
           <ScrollView horizontal showsHorizontalScrollIndicator={false}>
             <View className="flex-row gap-[16px]">
-              {signData?.map((item: any) => (
+              {signData?.slice(0, 7)?.map((item: any) => (
                 <View key={item.id}>
                   <BrowserSignCard
                     browserSignTitle={item?.name}
                     browserSignImg={item?.image_url}
                     id={item?.id}
+                    description={item?.description}
                   />
                 </View>
               ))}
@@ -179,20 +172,18 @@ export default function Home() {
               <Text className="text-[#D80621] text-[16px] font-normal leading-[22px]">View All</Text>
             </TouchableOpacity>
           </View>
-          <View className="flex-1 h-[138px] flex-row px-3 py-5 items-center gap-6 rounded-[10px] bg-[#E8EEF2]">
-            <Image source={icons.stopSign} className="w-[72px] h-[72px]" />
-            <View className="gap-6">
-              <Text className="text-primary text-[20px] font-semibold leading-[22px]">Stop Sign</Text>
-              <View className="gap-2">
-                <Text className="text-primary text-[16px] font-normal leading-[22px]">
-                  Detected : Today, 9:24 AM
-                </Text>
-                <Text className="text-primary text-[16px] font-normal leading-[22px]">
-                  Location: Toronto, ON
-                </Text>
-              </View>
+          {historyData?.slice(0, 1)?.map((item: any) => (
+            <View key={item.id}>
+              <HistoryCard
+                name={item?.name}
+                image_url={item?.image_url}
+                id={item?.id}
+                detected_at={item?.detected_at}
+                description={item?.description}
+                location={item?.location}
+              />
             </View>
-          </View>
+          ))}
         </View>
       </View>
     </ScrollView>

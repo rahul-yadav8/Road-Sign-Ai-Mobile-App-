@@ -1,12 +1,14 @@
 import BrowserSignCard from "@/components/Cards/BrowserSignCard";
 import { icons } from "@/constants/icons";
+import { useUserData } from "@/context/UserDataProvider";
 import { Link, useRouter } from "expo-router";
 import React, { useState } from "react";
-import { Dimensions, FlatList, Image, Pressable, Text, View } from "react-native";
+import { Dimensions, FlatList, Image, Pressable, Text, TouchableOpacity, View } from "react-native";
 
 const BrowseScreen = () => {
   const [currentFilter, setCurrentFilter] = useState("all");
   const router = useRouter();
+  const { signData } = useUserData();
 
   const screenWidth = Dimensions.get("window").width;
   const ITEM_GAP = 8;
@@ -15,22 +17,15 @@ const BrowseScreen = () => {
 
   const itemWidth = (screenWidth - ITEM_HORIZONTAL_PADDING * 2 - ITEM_GAP * (NUM_COLUMNS - 1)) / NUM_COLUMNS;
 
-  const browserSignData = [
-    { id: 1, browserSignTitle: "Stop", browserSignImg: icons.stopSign },
-    { id: 2, browserSignTitle: "PEDESTRIANCROSSING", browserSignImg: icons.pedestrain },
-    { id: 3, browserSignTitle: "NO ENTRY", browserSignImg: icons.noEntry },
-    { id: 4, browserSignTitle: "NO U-TURN", browserSignImg: icons.uTurn },
-    { id: 5, browserSignTitle: "Signs Scanned", browserSignImg: icons.search },
-    { id: 6, browserSignTitle: "Signs Scanned", browserSignImg: icons.search },
-    { id: 7, browserSignTitle: "Signs Scanned", browserSignImg: icons.search },
-  ];
-
   return (
     <View className="px-[18px] bg-[#fff] pb-[90px] h-full">
       {/* top header */}
       <View className="flex-row justify-between">
         <View className="flex-row gap-4">
-          <Image source={icons.arrowLeft} className="w-[24px] h-[24px]" />
+          <TouchableOpacity onPress={() => router.back()} className="justify-center items-center">
+            <Image source={icons.arrowLeft} className="w-[24px] h-[24px]" />
+          </TouchableOpacity>
+
           <Text className="text-primary text-[26px] font-semibold leading-[22px]">Browse Signs</Text>
         </View>
         <Link href="/search">
@@ -112,7 +107,7 @@ const BrowseScreen = () => {
 
       {/* all available sign section */}
       <FlatList
-        data={browserSignData}
+        data={signData}
         keyExtractor={(item) => item.id.toString()}
         numColumns={4}
         columnWrapperStyle={{
@@ -121,7 +116,15 @@ const BrowseScreen = () => {
         }}
         ItemSeparatorComponent={() => <View style={{ height: 8 }} />}
         showsVerticalScrollIndicator={false}
-        renderItem={({ item }) => <BrowserSignCard {...item} width={itemWidth} />}
+        renderItem={({ item }) => (
+          <BrowserSignCard
+            id={item?.id}
+            browserSignTitle={item?.name}
+            browserSignImg={item?.image_url}
+            width={itemWidth}
+            description={item?.description}
+          />
+        )}
       />
     </View>
   );

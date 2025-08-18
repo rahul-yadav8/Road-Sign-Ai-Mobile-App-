@@ -10,7 +10,6 @@ const SplashScreen = () => {
 
   const getData = async () => {
     const isLogin = await AsyncStorage.getItem("isLoggedIn");
-    console.log(isLogin);
     if (isLogin == "true") {
       router.push("/home");
     } else {

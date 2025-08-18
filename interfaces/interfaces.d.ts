@@ -24,14 +24,16 @@ interface BrowserSignCardProps {
   width?: number;
   browserSignTitle: string;
   id: number;
+  description?: string;
 }
 
 interface historyProps {
-  historySignTitle: string;
-  historySignImg: ImageSourcePropType;
-  time: string;
-  location: string;
+  name: string;
+  image_url: string;
+  detected_at: string;
   id: number;
+  description?: string;
+  location?: string;
 }
 
 interface inputBoxProp {

@@ -1,22 +1,12 @@
 import BrowserSignCard from "@/components/Cards/BrowserSignCard";
 import SearchBar from "@/components/UI/SearchBar";
-import { icons } from "@/constants/icons";
+import { useUserData } from "@/context/UserDataProvider";
 import React, { useState } from "react";
 import { Dimensions, FlatList, Text, View } from "react-native";
 
 const SearchScreen = () => {
   const [serchQuery, setSearchQuery] = useState("");
-
-  const browserSignData = [
-    { id: 1, browserSignTitle: "Stop", browserSignImg: icons.stopSign },
-    { id: 2, browserSignTitle: "PEDESTRIANCROSSING", browserSignImg: icons.pedestrain },
-    { id: 3, browserSignTitle: "NO ENTRY", browserSignImg: icons.noEntry },
-    { id: 4, browserSignTitle: "NO U-TURN", browserSignImg: icons.uTurn },
-    { id: 5, browserSignTitle: "Signs Scanned", browserSignImg: icons.search },
-    { id: 6, browserSignTitle: "Signs Scanned", browserSignImg: icons.search },
-    { id: 7, browserSignTitle: "Signs Scanned", browserSignImg: icons.search },
-  ];
-
+  const { signData } = useUserData();
   const screenWidth = Dimensions.get("window").width;
   const ITEM_GAP = 8;
   const NUM_COLUMNS = 4;
@@ -32,7 +22,7 @@ const SearchScreen = () => {
         onChangeText={(text: string) => setSearchQuery(text)}
       />
       <FlatList
-        data={browserSignData}
+        data={signData}
         keyExtractor={(item) => item.id.toString()}
         numColumns={4}
         columnWrapperStyle={{
@@ -41,7 +31,14 @@ const SearchScreen = () => {
         }}
         ItemSeparatorComponent={() => <View style={{ height: 8 }} />}
         showsVerticalScrollIndicator={false}
-        renderItem={({ item }) => <BrowserSignCard {...item} width={itemWidth} />}
+        renderItem={({ item }) => (
+          <BrowserSignCard
+            id={item.id}
+            browserSignTitle={item.name}
+            browserSignImg={item.image_url}
+            width={itemWidth}
+          />
+        )}
         ListHeaderComponent={() => (
           <View>
             <Text className="text-primary font-semibold text-[20px] my-[32px]">Recommended</Text>

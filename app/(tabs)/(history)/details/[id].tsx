@@ -1,25 +1,28 @@
 import { icons } from "@/constants/icons";
-import { images } from "@/constants/images";
-import { useLocalSearchParams } from "expo-router";
+import dayjs from "dayjs";
+import { useLocalSearchParams, useRouter } from "expo-router";
 import React from "react";
-import { Image, ImageBackground, ScrollView, Text, View } from "react-native";
+import { Image, ImageBackground, ScrollView, Text, TouchableOpacity, View } from "react-native";
 
 const Details = () => {
-  const { id } = useLocalSearchParams();
+  const { id, title, image, description, location, detected_at } = useLocalSearchParams();
+  const router = useRouter();
   return (
-    <ScrollView
-      showsVerticalScrollIndicator={false}
-      contentContainerStyle={{ minHeight: "100%", paddingBottom: 90, backgroundColor: "#fff" }}
-    >
-      <View className="px-[18px] pb-[90px] h-full">
-        <View className="flex-row gap-4">
+    <View className="px-[18px] flex-1 bg-[#fff]">
+      <View className="flex-row gap-4">
+        <TouchableOpacity onPress={() => router.back()} className=" justify-center items-center">
           <Image source={icons.arrowLeft} className="w-[24px] h-[24px]" />
-          <Text className="text-primary text-[26px] font-semibold leading-[22px]">History</Text>
-        </View>
+        </TouchableOpacity>
+        <Text className="text-primary text-[26px] font-semibold leading-[22px]">History</Text>
+      </View>
 
+      <ScrollView
+        showsVerticalScrollIndicator={false}
+        contentContainerStyle={{ minHeight: "100%", paddingBottom: 90 }}
+      >
         <View className="mt-[32px] mb-[16px]">
           <ImageBackground
-            source={images.stopDetail}
+            source={{ uri: Array.isArray(image) ? image[0] : image }}
             resizeMode="cover"
             className="w-full justify-center items-center"
             style={{ height: 400 }}
@@ -28,23 +31,22 @@ const Details = () => {
         </View>
 
         <View className="py-[20px] px-[12px] bg-[#E8EEF2] rounded-[10px]">
-          <Text className="text-[#364B5D] text-[24px] font-bold leading-[22px] mb-[24px]">Stop Sign</Text>
-          <Text className="text-[#364B5D] text-[16px] font-normal leading-[22px]">
-            Detected : Today, 9:24 AM
+          <Text className="text-[#364B5D] text-[24px] font-bold leading-[22px] mb-[24px]">
+            {title || "missing"}
           </Text>
-          <Text className="text-[#364B5D] text-[16px] font-normal leading-[22px]">Location: Toronto, ON</Text>
+          <Text className="text-[#364B5D] text-[16px] font-normal leading-[22px]">
+            Detected : {dayjs(detected_at).format("D/M/YYYY, h:mm A")}
+          </Text>
+          <Text className="text-[#364B5D] text-[16px] font-normal leading-[22px]">Location: {location}</Text>
 
           {/* horizontal line */}
           <View className="w-full h-[1px] bg-[#BECDDA] flex-row my-[16px]" />
 
           <Text className="text-[#364B5D] text-[16px] font-semibold leading-[22px] mb-[8px]">Feedback</Text>
-          <Text className="text-[#364B5D] text-[16px] font-normal leading-[22px]">
-            A driver must come to a full stop at the stop line, crosswalk, or intersection whichever comes
-            first and yield the right-of-way to any vehicle or pedestrian before proceeding.
-          </Text>
+          <Text className="text-[#364B5D] text-[16px] font-normal leading-[22px]">{description}</Text>
         </View>
-      </View>
-    </ScrollView>
+      </ScrollView>
+    </View>
   );
 };
 
