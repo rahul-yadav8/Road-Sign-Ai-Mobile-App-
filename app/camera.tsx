@@ -1,8 +1,12 @@
+import { useUserData } from "@/context/UserDataProvider";
+import _http from "@/utils/_http";
 import { AntDesign, Feather, FontAwesome6 } from "@expo/vector-icons";
 import { Camera, CameraView, useCameraPermissions } from "expo-camera";
+import * as Location from "expo-location";
 import { useRouter } from "expo-router";
 import React, { useEffect, useRef, useState } from "react";
-import { Image, Pressable, StyleSheet, Text, View } from "react-native";
+import { ActivityIndicator, Image, Pressable, StyleSheet, Text, View } from "react-native";
+import Toast from "react-native-toast-message";
 
 export default function CameraScreen() {
   const [permission, requestPermission] = useCameraPermissions();
@@ -11,6 +15,9 @@ export default function CameraScreen() {
   const cameraRef = useRef<CameraView>(null);
   const [torchOn, setTorchOn] = useState<boolean>(false);
   const [previewUri, setPreviewUri] = useState<string | null>(null);
+  const [location, setLocation] = useState<string | null>(null);
+
+  const { startUpload, finishUpload, isUploading } = useUserData();
 
   const router = useRouter();
 
@@ -21,9 +28,30 @@ export default function CameraScreen() {
     setTorchOn((prev) => !prev);
   };
 
+  // Ask camera + location permission
   useEffect(() => {
     (async () => {
       await Camera.requestCameraPermissionsAsync();
+      const { status } = await Location.requestForegroundPermissionsAsync();
+      if (status === "granted") {
+        try {
+          const { coords } = await Location.getCurrentPositionAsync({});
+          const addresses = await Location.reverseGeocodeAsync({
+            latitude: coords.latitude,
+            longitude: coords.longitude,
+          });
+
+          if (addresses.length > 0) {
+            const addr = addresses[0];
+            const readable = `${addr.city || addr.district || ""}, ${addr.country || ""}`;
+            setLocation(readable);
+          }
+        } catch (err) {
+          console.error("Error fetching location:", err);
+        }
+      } else {
+        console.log("Location permission denied");
+      }
     })();
   }, []);
 
@@ -48,30 +76,39 @@ export default function CameraScreen() {
 
   const confirmPicture = async () => {
     if (!previewUri) return;
+    startUpload();
+    const formData = new FormData();
+    formData.append("image", {
+      uri: previewUri,
+      type: "image/jpeg",
+      name: "photo.jpg",
+    } as any);
+    formData.append("location", location || "Unknown Location");
 
     try {
-      const formData = new FormData();
-      formData.append("file", {
-        uri: previewUri,
-        type: "image/jpeg",
-        name: "photo.jpg",
-      } as any);
-
-      const res = await fetch("YOUR_API_ENDPOINT_HERE", {
-        method: "POST",
-        body: formData,
+      const res = await _http.post("/sign_detection/signboard/image/", formData, {
         headers: {
           "Content-Type": "multipart/form-data",
-          Authorization: `Bearer YOUR_TOKEN_HERE`,
         },
       });
-
-      const data = await res.json();
-      console.log("API response:", data);
-
-      setPreviewUri(null); // back to camera
-    } catch (error) {
-      console.error("Error uploading image:", error);
+      Toast.show({
+        type: "success",
+        text1: "Picture uploaded successfully",
+        visibilityTime: 1500,
+        onHide: () => {
+          router.push("/home");
+        },
+      });
+    } catch (err: any) {
+      console.log("Upload error:", err);
+      const detail: string | undefined = err?.response?.data?.detail;
+      Toast.show({
+        type: "error",
+        text1: detail || "Upload failed",
+        visibilityTime: 1500,
+      });
+    } finally {
+      finishUpload();
     }
   };
 
@@ -84,13 +121,33 @@ export default function CameraScreen() {
       {previewUri ? (
         // ---------- PREVIEW SCREEN ----------
         <View style={{ flex: 1, backgroundColor: "black" }}>
-          <Image source={{ uri: previewUri }} style={{ flex: 1, resizeMode: "contain" }} />
+          <Image
+            source={{ uri: previewUri }}
+            style={{ flex: 1, resizeMode: "contain", position: "relative" }}
+            className={` ${isUploading ? "opacity-50" : ""}`}
+          />
 
+          {isUploading && (
+            <View className="absolute top-[50%] left-[50%] translate-x-[-50%] translate-y-[-50%]">
+              <ActivityIndicator size="large" color="white" />
+              <Text className="text-[#fff] font-bold text-[20px] mt-2 ml-4">Uploading...</Text>
+            </View>
+          )}
           <View style={styles.previewActions}>
-            <Pressable onPress={cancelPreview} style={styles.actionBtn}>
+            <Pressable
+              onPress={cancelPreview}
+              className={` ${isUploading ? "opacity-50" : ""}`}
+              disabled={isUploading}
+              style={styles.actionBtn}
+            >
               <AntDesign name="close" size={40} color="red" />
             </Pressable>
-            <Pressable onPress={confirmPicture} style={styles.actionBtn}>
+            <Pressable
+              onPress={confirmPicture}
+              className={` ${isUploading ? "opacity-50" : ""}`}
+              disabled={isUploading}
+              style={styles.actionBtn}
+            >
               <AntDesign name="check" size={40} color="green" />
             </Pressable>
           </View>

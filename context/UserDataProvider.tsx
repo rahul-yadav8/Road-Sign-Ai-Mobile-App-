@@ -2,8 +2,13 @@ import _http from "@/utils/_http";
 import { createContext, ReactNode, useContext, useEffect, useState } from "react";
 import Toast from "react-native-toast-message";
 interface UserDataContextType {
-  historyData: any; // replace `any` with your actual API response type
-  signData: any; // replace `any` with your actual API response type
+  historyData: any;
+  signData: any;
+  isUploading: boolean;
+  startUpload: () => void;
+  finishUpload: () => void;
+  fetchHistoryData: () => Promise<void>;
+  fetchSignData: () => Promise<void>;
 }
 
 interface UserDataProviderProps {
@@ -19,6 +24,7 @@ export const useUserData = () => {
 export const UserDataProvider = ({ children }: UserDataProviderProps) => {
   const [historyData, setHistoryData] = useState<any>(null);
   const [signData, setSignData] = useState<any>(null);
+  const [isUploading, setIsUploading] = useState(false);
 
   const fetchHistoryData = async () => {
     try {
@@ -50,10 +56,33 @@ export const UserDataProvider = ({ children }: UserDataProviderProps) => {
     }
   };
 
+  const startUpload = () => setIsUploading(true);
+  const finishUpload = () => setIsUploading(false);
+
+  useEffect(() => {
+    if (!isUploading) {
+      fetchHistoryData();
+    }
+  }, [isUploading]);
+
   useEffect(() => {
     fetchHistoryData();
     fetchSignData();
   }, []);
 
-  return <UserDataContext.Provider value={{ historyData, signData }}>{children}</UserDataContext.Provider>;
+  return (
+    <UserDataContext.Provider
+      value={{
+        historyData,
+        signData,
+        isUploading,
+        startUpload,
+        finishUpload,
+        fetchHistoryData,
+        fetchSignData,
+      }}
+    >
+      {children}
+    </UserDataContext.Provider>
+  );
 };

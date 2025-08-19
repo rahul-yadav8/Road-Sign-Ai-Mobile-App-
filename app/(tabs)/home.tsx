@@ -4,15 +4,18 @@ import RecentActivityCard from "@/components/Cards/RecentActivityCard";
 import { icons } from "@/constants/icons";
 import { images } from "@/constants/images";
 import { useUserData } from "@/context/UserDataProvider";
+import _http from "@/utils/_http";
 import * as ImagePicker from "expo-image-picker";
 import { useRouter } from "expo-router";
 import { useEffect, useState } from "react";
 import { FlatList, Image, ImageBackground, ScrollView, Text, TouchableOpacity, View } from "react-native";
+import Toast from "react-native-toast-message";
 
 export default function Home() {
   const router = useRouter();
   const [image, setImage] = useState<string | null>(null);
   const { signData, historyData } = useUserData();
+  const [dashboardData, setDashboardData] = useState<any>(null);
 
   const pickImage = async () => {
     try {
@@ -32,40 +35,42 @@ export default function Home() {
     }
   };
 
+  // fetch dashboard api
+  const fetchDashboard = async () => {
+    try {
+      const res = await _http.get("/sign_detection/dashboard");
+      setDashboardData(res.data);
+    } catch (err: any) {
+      console.log(err);
+      const detail: string | undefined = err?.error;
+      console.log("Error fetching dashboard data:", detail);
+      Toast.show({
+        type: "error",
+        text1: detail || "Something went wrong",
+        visibilityTime: 1500,
+      });
+    }
+  };
+
+  useEffect(() => {
+    fetchDashboard();
+  }, []);
+
   const recentActivity = [
     {
       id: 1,
       recentActivityTitle: "Signs Scanned",
-      recentActivityCount: 12,
+      recentActivityCount: dashboardData?.scanned_signboards || 0,
       recentActivityImg: icons.scanner,
     },
+
     {
       id: 2,
-      recentActivityTitle: "History Entries",
-      recentActivityCount: 8,
-      recentActivityImg: icons.history,
+      recentActivityTitle: "Locations",
+      recentActivityCount: dashboardData?.total_location || 0,
+      recentActivityImg: icons.location,
     },
-    { id: 3, recentActivityTitle: "Locations", recentActivityCount: 6, recentActivityImg: icons.location },
-    { id: 4, recentActivityTitle: "Voice Queries", recentActivityCount: 4, recentActivityImg: icons.mico },
   ];
-
-  useEffect(() => {
-    if (image) {
-      console.log("Updated Image URI:", image);
-    }
-  }, [image]);
-
-  function normalizeUri(uri?: string) {
-    if (!uri) return undefined;
-    try {
-      // Decode twice in case it's double-encoded
-      let decoded = decodeURIComponent(uri);
-      decoded = decodeURIComponent(decoded);
-      return decoded.startsWith("file://") ? decoded : `file://${decoded}`;
-    } catch {
-      return uri;
-    }
-  }
 
   return (
     <ScrollView
@@ -115,7 +120,7 @@ export default function Home() {
             <ImageBackground className="bg-[#364B5D] rounded-full w-[72px] h-[72px] p-1 flex justify-center items-center">
               {/* <Image source={icons.camera} className="w-[43px] h-[43px]" tintColor="#fff" /> */}
               <Image
-                source={image ? { uri: normalizeUri(image) } : icons.camera}
+                source={icons.camera}
                 className="w-[43px] h-[43px]"
                 tintColor="#fff"
                 resizeMode="cover"

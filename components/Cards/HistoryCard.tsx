@@ -22,7 +22,7 @@ const HistoryCard = ({ name, id, image_url, description, detected_at, location }
           },
         })
       }
-      className="h-[130px] gap-6 flex-row px-3 py-5 flex justify-between items-center rounded-[10px] bg-[#E8EEF2]"
+      className="h-[130px] gap-5 flex-row px-3 py-5 flex justify-between items-center rounded-[10px] bg-[#E8EEF2]"
     >
       <Image source={{ uri: image_url }} style={{ width: 72, height: 72 }} />
       <View className="gap-4 flex-1">
@@ -30,8 +30,8 @@ const HistoryCard = ({ name, id, image_url, description, detected_at, location }
           {name}
         </Text>
         <View className="gap-2">
-          <Text className="text-primary text-[14px] font-normal leading-[22px]">
-            Detected : {dayjs(detected_at).format("D/M/YYYY, h:mm A")}
+          <Text className="text-primary text-[14px] font-normal ">
+            Detected: {dayjs(detected_at).format("D/M/YYYY, h:mm A")}
           </Text>
           <Text className="text-primary text-[14px] font-normal leading-[22px]">Location: {location}</Text>
         </View>

@@ -10,10 +10,8 @@ const _http = axios.create({
 _http.interceptors.request.use(
   async (config) => {
     const token = await AsyncStorage.getItem("jwtToken");
-
     if (!token) {
-      // If no token, navigate to login screen
-      router.replace("/login"); // Avoids back button returning here
+      router.replace("/login");
       return Promise.reject("No token in AsyncStorage");
     }
 
@@ -34,6 +32,19 @@ _http.interceptors.request.use(
     return config;
   },
   (error) => Promise.reject(error)
+);
+
+// 🔹 Response Interceptor (handles invalid/expired tokens returned by backend)
+_http.interceptors.response.use(
+  (response) => response,
+  async (error) => {
+    if (error.response?.status === 401) {
+      await AsyncStorage.multiRemove(["jwtToken", "jwtTokenExpires", "key", "UserImage"]);
+      router.replace("/login");
+      return Promise.reject("Unauthorized. Please log in again.");
+    }
+    return Promise.reject(error);
+  }
 );
 
 export default _http;

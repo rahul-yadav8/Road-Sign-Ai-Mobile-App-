@@ -56,3 +56,10 @@ interface CustomButtonProp {
   onPress?: () => void;
   isLoading?: boolean;
 }
+
+interface previewPropType {
+  previewUri: string | null;
+  isUploading: boolean;
+  cancelPreview: () => void;
+  confirmPicture: () => void;
+}
