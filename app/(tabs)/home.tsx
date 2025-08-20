@@ -8,7 +8,16 @@ import _http from "@/utils/_http";
 import * as ImagePicker from "expo-image-picker";
 import { useRouter } from "expo-router";
 import { useEffect, useState } from "react";
-import { FlatList, Image, ImageBackground, ScrollView, Text, TouchableOpacity, View } from "react-native";
+import {
+  ActivityIndicator,
+  FlatList,
+  Image,
+  ImageBackground,
+  ScrollView,
+  Text,
+  TouchableOpacity,
+  View,
+} from "react-native";
 import Toast from "react-native-toast-message";
 
 export default function Home() {
@@ -16,6 +25,52 @@ export default function Home() {
   const [image, setImage] = useState<string | null>(null);
   const { signData, historyData } = useUserData();
   const [dashboardData, setDashboardData] = useState<any>(null);
+
+  const { startUpload, finishUpload, isUploading, fetchHistoryData, location } = useUserData();
+
+  const uploadImageHandler = async (uri?: string) => {
+    const finalImage = uri || image;
+    if (!finalImage) {
+      Toast.show({
+        type: "error",
+        text1: "Please select an image first",
+        visibilityTime: 1500,
+      });
+      return;
+    }
+
+    startUpload();
+    const formData = new FormData();
+    formData.append("image", {
+      uri: finalImage,
+      type: "image/jpeg",
+      name: "photo.jpg",
+    } as any);
+    formData.append("location", location || "Unknown Location");
+
+    try {
+      await _http.post("/sign_detection/signboard/image/", formData, {
+        headers: { "Content-Type": "multipart/form-data" },
+      });
+      Toast.show({
+        type: "success",
+        text1: "Picture uploaded successfully",
+        visibilityTime: 1500,
+      });
+      await fetchHistoryData();
+    } catch (err: any) {
+      console.log("Upload error:", err);
+      const detail: string | undefined = err?.response?.data?.detail;
+      console.log(" error", detail);
+      Toast.show({
+        type: "error",
+        text1: detail || "Upload failed",
+        visibilityTime: 1500,
+      });
+    } finally {
+      finishUpload();
+    }
+  };
 
   const pickImage = async () => {
     try {
@@ -25,10 +80,11 @@ export default function Home() {
         aspect: [4, 3],
         quality: 1,
       });
-      console.log(result);
 
-      if (!result.canceled && result.assets && result.assets.length > 0) {
-        setImage(result?.assets[0]?.uri);
+      if (!result.canceled) {
+        const uri = result?.assets[0]?.uri;
+        setImage(uri);
+        uploadImageHandler(uri);
       }
     } catch (error) {
       console.error("Error picking image:", error);
@@ -191,6 +247,13 @@ export default function Home() {
           ))}
         </View>
       </View>
+
+      {isUploading && (
+        <View className="absolute top-0 bottom-0 left-0 right-0 z-10 bg-[rgba(0,0,0,0.6)] justify-center items-center">
+          <ActivityIndicator size="large" color="white" />
+          <Text className="text-[#fff] text-[16px] mt-2 ml-4 mb-20">Uploading...</Text>
+        </View>
+      )}
     </ScrollView>
   );
 }

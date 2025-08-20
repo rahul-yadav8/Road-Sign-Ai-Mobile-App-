@@ -15,9 +15,8 @@ export default function CameraScreen() {
   const cameraRef = useRef<CameraView>(null);
   const [torchOn, setTorchOn] = useState<boolean>(false);
   const [previewUri, setPreviewUri] = useState<string | null>(null);
-  const [location, setLocation] = useState<string | null>(null);
 
-  const { startUpload, finishUpload, isUploading } = useUserData();
+  const { startUpload, finishUpload, isUploading, setLocation, location } = useUserData();
 
   const router = useRouter();
 
@@ -86,7 +85,7 @@ export default function CameraScreen() {
     formData.append("location", location || "Unknown Location");
 
     try {
-      const res = await _http.post("/sign_detection/signboard/image/", formData, {
+      await _http.post("/sign_detection/signboard/image/", formData, {
         headers: {
           "Content-Type": "multipart/form-data",
         },

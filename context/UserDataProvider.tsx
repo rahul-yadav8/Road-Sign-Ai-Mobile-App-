@@ -1,5 +1,5 @@
 import _http from "@/utils/_http";
-import { createContext, ReactNode, useContext, useEffect, useState } from "react";
+import { createContext, Dispatch, ReactNode, SetStateAction, useContext, useEffect, useState } from "react";
 import Toast from "react-native-toast-message";
 interface UserDataContextType {
   historyData: any;
@@ -9,6 +9,8 @@ interface UserDataContextType {
   finishUpload: () => void;
   fetchHistoryData: () => Promise<void>;
   fetchSignData: () => Promise<void>;
+  location: string | null;
+  setLocation: Dispatch<SetStateAction<string | null>>;
 }
 
 interface UserDataProviderProps {
@@ -25,6 +27,7 @@ export const UserDataProvider = ({ children }: UserDataProviderProps) => {
   const [historyData, setHistoryData] = useState<any>(null);
   const [signData, setSignData] = useState<any>(null);
   const [isUploading, setIsUploading] = useState(false);
+  const [location, setLocation] = useState<string | null>(null);
 
   const fetchHistoryData = async () => {
     try {
@@ -80,6 +83,8 @@ export const UserDataProvider = ({ children }: UserDataProviderProps) => {
         finishUpload,
         fetchHistoryData,
         fetchSignData,
+        location,
+        setLocation,
       }}
     >
       {children}
