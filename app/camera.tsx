@@ -85,7 +85,7 @@ export default function CameraScreen() {
     formData.append("location", location || "Unknown Location");
 
     try {
-      await _http.post("/sign_detection/signboard/image/", formData, {
+      const res = await _http.post("/sign_detection/signboard/image/", formData, {
         headers: {
           "Content-Type": "multipart/form-data",
         },
@@ -95,7 +95,16 @@ export default function CameraScreen() {
         text1: "Picture uploaded successfully",
         visibilityTime: 1500,
         onHide: () => {
-          router.push("/home");
+          router.push({
+            pathname: "/(tabs)/(home)/signDetail",
+            params: {
+              title: res?.data?.response?.name,
+              description: res?.data?.response?.description,
+              image: res?.data?.response?.image_url?.replace(/\\/g, "/"),
+              location: res?.data?.response?.location,
+              detected_at: res?.data?.response?.detected_at,
+            },
+          });
         },
       });
     } catch (err: any) {
@@ -129,7 +138,9 @@ export default function CameraScreen() {
           {isUploading && (
             <View className="absolute top-[50%] left-[50%] translate-x-[-50%] translate-y-[-50%]">
               <ActivityIndicator size="large" color="white" />
-              <Text className="text-[#fff] font-bold text-[20px] mt-2 ml-4">Uploading...</Text>
+              <Text className="text-[#fff] font-bold text-[20px] mt-2 ml-4">
+                Please wait while we are fetching the details....
+              </Text>
             </View>
           )}
           <View style={styles.previewActions}>

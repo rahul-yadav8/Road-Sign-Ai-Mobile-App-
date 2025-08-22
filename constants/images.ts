@@ -1,5 +1,6 @@
 import loginLogo from "@/assets/images/login-logo.png";
 import logo from "@/assets/images/logo.png";
+import noSearch from "@/assets/images/no_search.png";
 import roadSignLogo from "@/assets/images/road-sign-logo.png";
 import splashImg from "@/assets/images/Road-sign-splash.png";
 import stopDetail from "@/assets/images/stop-detail.png";
@@ -12,4 +13,5 @@ export const images = {
   splashImg,
   roadSignLogo,
   loginLogo,
+  noSearch,
 };

@@ -24,7 +24,7 @@ const TabIcon = ({ icon, title, focused }: any) => {
 
 const tabScreens = [
   {
-    name: "home",
+    name: "(home)",
     title: "Home",
     icon: icons.home,
   },

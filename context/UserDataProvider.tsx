@@ -11,6 +11,7 @@ interface UserDataContextType {
   fetchSignData: () => Promise<void>;
   location: string | null;
   setLocation: Dispatch<SetStateAction<string | null>>;
+  loading: boolean;
 }
 
 interface UserDataProviderProps {
@@ -25,11 +26,14 @@ export const useUserData = () => {
 
 export const UserDataProvider = ({ children }: UserDataProviderProps) => {
   const [historyData, setHistoryData] = useState<any>(null);
-  const [signData, setSignData] = useState<any>(null);
+  const [signData, setSignData] = useState<any>([]);
   const [isUploading, setIsUploading] = useState(false);
   const [location, setLocation] = useState<string | null>(null);
+  const [loadingCount, setLoadingCount] = useState(0);
+  const loading = loadingCount > 0;
 
   const fetchHistoryData = async () => {
+    setLoadingCount((c) => c + 1);
     try {
       const res = await _http.get(`/sign_detection/signboard/history`);
       setHistoryData(res.data);
@@ -41,21 +45,27 @@ export const UserDataProvider = ({ children }: UserDataProviderProps) => {
         text1: detail,
         visibilityTime: 1500,
       });
+    } finally {
+      setLoadingCount((c) => c - 1);
     }
   };
 
   const fetchSignData = async () => {
+    setLoadingCount((c) => c + 1);
     try {
       const res = await _http.get(`/sign_detection/signboards`);
-      setSignData(res.data);
+      setSignData(res.data || []);
     } catch (err: any) {
-      console.log(err);
+      console.log("Sign data fetch error:", err?.response?.data);
+      setSignData([]); // fallback to empty array
       const detail: string | undefined = err?.response?.data?.detail;
       Toast.show({
         type: "error",
-        text1: detail,
+        text1: detail || "Failed to load signs",
         visibilityTime: 1500,
       });
+    } finally {
+      setLoadingCount((c) => c - 1);
     }
   };
 
@@ -69,8 +79,11 @@ export const UserDataProvider = ({ children }: UserDataProviderProps) => {
   }, [isUploading]);
 
   useEffect(() => {
-    fetchHistoryData();
-    fetchSignData();
+    const init = async () => {
+      await fetchHistoryData();
+      await fetchSignData();
+    };
+    init();
   }, []);
 
   return (
@@ -85,6 +98,7 @@ export const UserDataProvider = ({ children }: UserDataProviderProps) => {
         fetchSignData,
         location,
         setLocation,
+        loading,
       }}
     >
       {children}

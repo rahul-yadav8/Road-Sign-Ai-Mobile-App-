@@ -26,7 +26,7 @@ export default function Home() {
   const { signData, historyData } = useUserData();
   const [dashboardData, setDashboardData] = useState<any>(null);
 
-  const { startUpload, finishUpload, isUploading, fetchHistoryData, location } = useUserData();
+  const { startUpload, finishUpload, isUploading, fetchHistoryData, location, loading } = useUserData();
 
   const uploadImageHandler = async (uri?: string) => {
     const finalImage = uri || image;
@@ -49,14 +49,27 @@ export default function Home() {
     formData.append("location", location || "Unknown Location");
 
     try {
-      await _http.post("/sign_detection/signboard/image/", formData, {
+      const res = await _http.post("/sign_detection/signboard/image/", formData, {
         headers: { "Content-Type": "multipart/form-data" },
       });
       Toast.show({
         type: "success",
         text1: "Picture uploaded successfully",
         visibilityTime: 1500,
+        onHide: () => {
+          router.push({
+            pathname: "/(tabs)/(home)/signDetail",
+            params: {
+              title: res?.data?.response?.name,
+              description: res?.data?.response?.description,
+              image: res?.data?.response?.image_url?.replace(/\\/g, "/"),
+              location: res?.data?.response?.location,
+              detected_at: res?.data?.response?.detected_at,
+            },
+          });
+        },
       });
+
       await fetchHistoryData();
     } catch (err: any) {
       console.log("Upload error:", err);
@@ -110,7 +123,7 @@ export default function Home() {
 
   useEffect(() => {
     fetchDashboard();
-  }, []);
+  }, [dashboardData]);
 
   const recentActivity = [
     {
@@ -203,6 +216,7 @@ export default function Home() {
         </View>
 
         {/* browser sign */}
+        {/* Browser Signs */}
         <View className="gap-[16px]">
           <View className="flex flex-row justify-between">
             <Text className="text-primary text-[20px] font-semibold leading-[22px]">Browse Signs</Text>
@@ -210,21 +224,28 @@ export default function Home() {
               <Text className="text-[#D80621] text-[16px] font-normal leading-[22px]">View All</Text>
             </TouchableOpacity>
           </View>
-          <ScrollView horizontal showsHorizontalScrollIndicator={false}>
-            <View className="flex-row gap-[16px]">
-              {signData?.slice(0, 7)?.map((item: any) => (
-                <View key={item.id}>
+
+          {loading ? (
+            <ActivityIndicator size="small" color="#E53935" />
+          ) : signData?.length > 0 ? (
+            <ScrollView horizontal showsHorizontalScrollIndicator={false}>
+              <View className="flex-row gap-[16px]">
+                {signData.slice(0, 7).map((item: any) => (
                   <BrowserSignCard
+                    key={item.id}
                     browserSignTitle={item?.name}
                     browserSignImg={item?.image_url}
                     id={item?.id}
                     description={item?.description}
                   />
-                </View>
-              ))}
-            </View>
-          </ScrollView>
+                ))}
+              </View>
+            </ScrollView>
+          ) : (
+            <Text className="text-gray-400">No signs available</Text>
+          )}
         </View>
+
         {/* history section */}
         <View className="gap-[16px]">
           <View className="flex flex-row justify-between">
@@ -251,7 +272,9 @@ export default function Home() {
       {isUploading && (
         <View className="absolute top-0 bottom-0 left-0 right-0 z-10 bg-[rgba(0,0,0,0.6)] justify-center items-center">
           <ActivityIndicator size="large" color="white" />
-          <Text className="text-[#fff] text-[16px] mt-2 ml-4 mb-20">Uploading...</Text>
+          <Text className="text-[#fff] text-[16px] mt-2 ml-4 mb-20">
+            Please wait while we are fetching the details....
+          </Text>
         </View>
       )}
     </ScrollView>
