@@ -1,12 +1,19 @@
 import BrowserSignCard from "@/components/Cards/BrowserSignCard";
 import { icons } from "@/constants/icons";
 import { useUserData } from "@/context/UserDataProvider";
+import _http from "@/utils/_http";
 import { Link, useRouter } from "expo-router";
-import React, { useState } from "react";
-import { Dimensions, FlatList, Image, Pressable, Text, TouchableOpacity, View } from "react-native";
+import React, { useEffect, useState } from "react";
+import { ActivityIndicator, Dimensions, FlatList, Image, Text, TouchableOpacity, View } from "react-native";
+import Toast from "react-native-toast-message";
 
 const BrowseScreen = () => {
-  const [currentFilter, setCurrentFilter] = useState("all");
+  const [currentFilter, setCurrentFilter] = useState("");
+  const [getCategory, setGetCategory] = useState([]);
+  const [loading, setLoading] = useState(false);
+  const [filteredData, setFilteredData] = useState([]);
+  const [filterLoading, setFilterLoading] = useState(false);
+
   const router = useRouter();
   const { signData } = useUserData();
 
@@ -16,6 +23,44 @@ const BrowseScreen = () => {
   const ITEM_HORIZONTAL_PADDING = 18; // from your parent View
 
   const itemWidth = (screenWidth - ITEM_HORIZONTAL_PADDING * 2 - ITEM_GAP * (NUM_COLUMNS - 1)) / NUM_COLUMNS;
+
+  const filterBasedOnCategoryHandler = async (item: string) => {
+    setFilterLoading(true);
+    try {
+      const res = await _http.get(`/sign_detection/signboard/bycategory/?c=${item}`);
+      setFilteredData(res.data);
+      Toast.show({
+        type: "success",
+        text1: `List of ${item} data`,
+        visibilityTime: 1500,
+      });
+    } catch (err: any) {
+      const detail: string | undefined = err?.response?.data?.detail;
+      Toast.show({
+        type: "error",
+        text1: detail,
+        visibilityTime: 1500,
+      });
+    } finally {
+      setFilterLoading(false);
+    }
+  };
+
+  const getcategoryHandler = async () => {
+    setLoading(true);
+    try {
+      const res = await _http.get("/sign_detection/signboard/categories");
+      setGetCategory(res.data);
+    } catch (error) {
+      console.log(error);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    getcategoryHandler();
+  }, []);
 
   return (
     <View className="px-[18px] bg-[#fff] pb-[90px] h-full">
@@ -38,76 +83,45 @@ const BrowseScreen = () => {
       </View>
 
       {/* filter section */}
-      <View className="my-8 border-b border-[#BECDDA] flex flex-row gap-[15px] pb-2">
-        <Pressable
-          className={`${
-            currentFilter === "all"
-              ? "px-3 flex justify-center items-center h-[23px] rounded-[4px] bg-[#E53935]"
-              : ""
-          }`}
-          onPress={() => setCurrentFilter("all")}
-        >
-          <Text
-            className={`text-primary font-medium text-[16px] ${currentFilter === "all" ? "text-white" : ""}`}
-          >
-            All
-          </Text>
-        </Pressable>
+      <View className="my-8 border-b border-[#BECDDA] pb-2">
+        {loading && (
+          <View>
+            <ActivityIndicator size="small" color="#0000ff" />
+            <Text>Loading categories...</Text>
+          </View>
+        )}
 
-        <Pressable
-          className={`${
-            currentFilter === "warning"
-              ? "px-3 flex justify-center items-center h-[23px] rounded-[4px] bg-[#E53935]"
-              : ""
-          }`}
-          onPress={() => setCurrentFilter("warning")}
-        >
-          <Text
-            className={`text-primary font-medium text-[16px] ${
-              currentFilter === "warning" ? "text-white" : ""
-            }`}
-          >
-            Warning
-          </Text>
-        </Pressable>
+        {!loading && getCategory.length === 0 && <Text>No categories available.</Text>}
 
-        <Pressable
-          className={`${
-            currentFilter === "mandatory"
-              ? "px-3 flex justify-center items-center h-[23px] rounded-[4px] bg-[#E53935]"
-              : ""
-          }`}
-          onPress={() => setCurrentFilter("mandatory")}
-        >
-          <Text
-            className={`text-primary font-medium text-[16px] ${
-              currentFilter === "mandatory" ? "text-white" : ""
-            }`}
-          >
-            Mandatory
-          </Text>
-        </Pressable>
-        <Pressable
-          className={`${
-            currentFilter === "information"
-              ? "px-3 flex justify-center items-center h-[23px] rounded-[4px] bg-[#E53935]"
-              : ""
-          }`}
-          onPress={() => setCurrentFilter("information")}
-        >
-          <Text
-            className={`text-primary font-medium text-[16px] ${
-              currentFilter === "information" ? "text-white" : ""
-            }`}
-          >
-            Information
-          </Text>
-        </Pressable>
+        {!loading && getCategory.length > 0 && (
+          <FlatList
+            data={getCategory}
+            keyExtractor={(item, index) => index.toString()}
+            horizontal
+            showsHorizontalScrollIndicator={false}
+            ItemSeparatorComponent={() => <View style={{ width: 15 }} />}
+            renderItem={({ item }) => (
+              <TouchableOpacity
+                className={`px-3 flex justify-center items-center h-[30px] rounded-[6px] border
+                ${currentFilter === item ? "bg-[#E53935] border-[#E53935]" : "border-gray-300"}`}
+                onPress={() => (setCurrentFilter(item), filterBasedOnCategoryHandler(item))}
+              >
+                <Text
+                  className={`text-primary font-medium text-[14px] ${
+                    currentFilter === item ? "text-white" : "text-black"
+                  }`}
+                >
+                  {item}
+                </Text>
+              </TouchableOpacity>
+            )}
+          />
+        )}
       </View>
 
       {/* all available sign section */}
       <FlatList
-        data={signData}
+        data={filteredData.length > 0 ? filteredData : signData}
         keyExtractor={(item) => item.id.toString()}
         numColumns={4}
         columnWrapperStyle={{

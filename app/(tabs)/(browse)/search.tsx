@@ -2,11 +2,16 @@ import BrowserSignCard from "@/components/Cards/BrowserSignCard";
 import SearchBar from "@/components/UI/SearchBar";
 import { images } from "@/constants/images";
 import { useUserData } from "@/context/UserDataProvider";
+import _http from "@/utils/_http";
 import React, { useState } from "react";
-import { Dimensions, FlatList, Image, Text, View } from "react-native";
+import { ActivityIndicator, Dimensions, FlatList, Image, Text, View } from "react-native";
+import Toast from "react-native-toast-message";
 
 const SearchScreen = () => {
   const [searchQuery, setSearchQuery] = useState("");
+  const [searchResults, setSearchResults] = useState([]);
+  const [searchLoading, setSearchLoading] = useState(false);
+
   const { signData } = useUserData();
   const screenWidth = Dimensions.get("window").width;
   const ITEM_GAP = 8;
@@ -15,48 +20,82 @@ const SearchScreen = () => {
 
   const itemWidth = (screenWidth - ITEM_HORIZONTAL_PADDING * 2 - ITEM_GAP * (NUM_COLUMNS - 1)) / NUM_COLUMNS;
 
-  const filtering = signData.filter((item: any) =>
-    item.name.toLowerCase().trim().includes(searchQuery.toLowerCase().trim())
-  );
+  // const filtering = signData.filter((item: any) =>
+  //   item.name.toLowerCase().trim().includes(searchQuery.toLowerCase().trim())
+  // );
+
+  const searchSignHandler = async (query: string) => {
+    setSearchLoading(true);
+    if (query.trim() === "") {
+      setSearchResults([]);
+    }
+    try {
+      const res = await _http.get(`/sign_detection/signboard/search/?q=${query}`);
+      setSearchResults(res.data);
+      Toast.show({
+        type: "success",
+        text1: `Search results for "${query}"`,
+        visibilityTime: 1500,
+      });
+    } catch (err: any) {
+      const detail: string | undefined = err?.response?.data?.detail;
+      Toast.show({
+        type: "error",
+        text1: detail,
+        visibilityTime: 1500,
+      });
+    } finally {
+      setSearchLoading(false);
+    }
+  };
 
   return (
     <View className="px-[18px] bg-[#fff] pb-[90px] h-full">
       <SearchBar
         placeholder="Search here"
         value={searchQuery}
-        onChangeText={(text: string) => setSearchQuery(text)}
+        onChangeText={(text: string) => (setSearchQuery(text), searchSignHandler(text))}
       />
-      <FlatList
-        data={searchQuery ? filtering : signData}
-        keyExtractor={(item) => item.id.toString()}
-        numColumns={4}
-        columnWrapperStyle={{
-          justifyContent: "flex-start",
-          gap: 8,
-        }}
-        ItemSeparatorComponent={() => <View style={{ height: 8 }} />}
-        showsVerticalScrollIndicator={false}
-        renderItem={({ item }) => (
-          <BrowserSignCard
-            id={item.id}
-            browserSignTitle={item.name}
-            browserSignImg={item.image_url}
-            description={item?.description}
-            width={itemWidth}
-          />
-        )}
-        ListHeaderComponent={() => (
-          <View>
-            <Text className="text-primary font-semibold text-[20px] my-[32px]">Recommended</Text>
-          </View>
-        )}
-        ListEmptyComponent={() => (
-          <View className="flex-1 justify-center items-center">
-            <Image source={images.noSearch} style={{ width: 300, height: 300, resizeMode: "contain" }} />
-            <Text className="text-primary text-lg mt-4 text-center">No Sign data found...</Text>
-          </View>
-        )}
-      />
+
+      {searchLoading && (
+        <View className="flex-1 justify-center items-center mt-10">
+          <ActivityIndicator size="large" color="#0000ff" />
+          <Text className="text-primary text-lg mt-4 text-center">Searching...</Text>
+        </View>
+      )}
+      {!searchLoading && (
+        <FlatList
+          data={searchQuery ? searchResults : signData}
+          keyExtractor={(item) => item.id.toString()}
+          numColumns={4}
+          columnWrapperStyle={{
+            justifyContent: "flex-start",
+            gap: 8,
+          }}
+          ItemSeparatorComponent={() => <View style={{ height: 8 }} />}
+          showsVerticalScrollIndicator={false}
+          renderItem={({ item }) => (
+            <BrowserSignCard
+              id={item.id}
+              browserSignTitle={item.name}
+              browserSignImg={item.image_url}
+              description={item?.description}
+              width={itemWidth}
+            />
+          )}
+          ListHeaderComponent={() => (
+            <View>
+              <Text className="text-primary font-semibold text-[20px] my-[32px]">Recommended</Text>
+            </View>
+          )}
+          ListEmptyComponent={() => (
+            <View className="flex-1 justify-center items-center">
+              <Image source={images.noSearch} style={{ width: 300, height: 300, resizeMode: "contain" }} />
+              <Text className="text-primary text-lg mt-4 text-center">No Sign data found...</Text>
+            </View>
+          )}
+        />
+      )}
     </View>
   );
 };
