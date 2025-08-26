@@ -1,4 +1,5 @@
 import { icons } from "@/constants/icons";
+import { UserDataProvider } from "@/context/UserDataProvider";
 import { Tabs } from "expo-router";
 import React from "react";
 import { Image, Text, View } from "react-native";
@@ -47,34 +48,36 @@ const tabScreens = [
 
 const _layout = () => {
   return (
-    <Tabs
-      screenOptions={{
-        tabBarShowLabel: false,
-        tabBarStyle: {
-          height: 78,
-          position: "absolute",
-          overflow: "hidden",
-          backgroundColor: "#fff",
-        },
-        tabBarItemStyle: {
-          height: "100%",
-          justifyContent: "center",
-          alignItems: "center",
-        },
-      }}
-    >
-      {tabScreens.map(({ name, title, icon }) => (
-        <Tabs.Screen
-          key={name}
-          name={name}
-          options={{
-            title,
-            headerShown: false,
-            tabBarIcon: ({ focused }) => <TabIcon icon={icon} title={title} focused={focused} />,
-          }}
-        />
-      ))}
-    </Tabs>
+    <UserDataProvider>
+      <Tabs
+        screenOptions={{
+          tabBarShowLabel: false,
+          tabBarStyle: {
+            height: 78,
+            position: "absolute",
+            overflow: "hidden",
+            backgroundColor: "#fff",
+          },
+          tabBarItemStyle: {
+            height: "100%",
+            justifyContent: "center",
+            alignItems: "center",
+          },
+        }}
+      >
+        {tabScreens.map(({ name, title, icon }) => (
+          <Tabs.Screen
+            key={name}
+            name={name}
+            options={{
+              title,
+              headerShown: false,
+              tabBarIcon: ({ focused }) => <TabIcon icon={icon} title={title} focused={focused} />,
+            }}
+          />
+        ))}
+      </Tabs>
+    </UserDataProvider>
   );
 };
 

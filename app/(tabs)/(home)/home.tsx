@@ -215,7 +215,6 @@ export default function Home() {
           </View>
         </View>
 
-        {/* browser sign */}
         {/* Browser Signs */}
         <View className="gap-[16px]">
           <View className="flex flex-row justify-between">
@@ -254,18 +253,26 @@ export default function Home() {
               <Text className="text-[#D80621] text-[16px] font-normal leading-[22px]">View All</Text>
             </TouchableOpacity>
           </View>
-          {historyData?.slice(0, 1)?.map((item: any) => (
-            <View key={item.id}>
-              <HistoryCard
-                name={item?.name}
-                image_url={item?.image_url}
-                id={item?.id}
-                detected_at={item?.detected_at}
-                description={item?.description}
-                location={item?.location}
-              />
+          {loading ? (
+            <ActivityIndicator size="small" color="#E53935" />
+          ) : signData?.length > 0 ? (
+            <View>
+              {historyData?.slice(0, 1)?.map((item: any) => (
+                <View key={item.id}>
+                  <HistoryCard
+                    name={item?.name}
+                    image_url={item?.image_url}
+                    id={item?.id}
+                    detected_at={item?.detected_at}
+                    description={item?.description}
+                    location={item?.location}
+                  />
+                </View>
+              ))}
             </View>
-          ))}
+          ) : (
+            <Text className="text-gray-400">No signs available</Text>
+          )}
         </View>
       </View>
 

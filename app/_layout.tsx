@@ -1,4 +1,3 @@
-import { UserDataProvider } from "@/context/UserDataProvider";
 import { Stack } from "expo-router";
 import { Platform, StatusBar } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
@@ -7,7 +6,7 @@ import "./globals.css";
 
 export default function RootLayout() {
   return (
-    <UserDataProvider>
+    <>
       <StatusBar barStyle="dark-content" />
       <SafeAreaView
         style={{
@@ -22,6 +21,6 @@ export default function RootLayout() {
         </Stack>
         <Toast />
       </SafeAreaView>
-    </UserDataProvider>
+    </>
   );
 }

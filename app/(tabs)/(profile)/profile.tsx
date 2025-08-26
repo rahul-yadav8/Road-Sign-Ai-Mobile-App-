@@ -1,8 +1,8 @@
 import LogoutModal from "@/components/Modals/LogoutModal";
 import { icons } from "@/constants/icons";
 import { images } from "@/constants/images";
+import _httpAuth from "@/utils/_httpAuth";
 import AsyncStorage from "@react-native-async-storage/async-storage";
-import axios from "axios";
 import { useRouter } from "expo-router";
 import React, { useState } from "react";
 import { Image, ImageBackground, Text, TouchableOpacity, View } from "react-native";
@@ -16,38 +16,38 @@ const profile = () => {
   const handleLogout = async () => {
     setIsLoading(true);
     try {
-      const res = await axios.post(
-        "https://vistaai-dev-api.dtskill.com/api/auth/logout",
-        {},
-        {
-          headers: {
-            Authorization: `Bearer ${await AsyncStorage.getItem("jwtToken")}`,
-            "X-Frontend-Domain": process.env.EXPO_PUBLIC_FrontEnd_URL,
-          },
-        }
-      );
+      const token = await AsyncStorage.getItem("jwtToken");
+
+      if (!token) {
+        Toast.show({
+          type: "error",
+          text1: "No token found. Please log in again.",
+        });
+        router.replace("/login");
+        return;
+      }
+
+      const res = await _httpAuth.post("api/auth/logout");
       Toast.show({
         type: "success",
         text1: res?.data?.detail,
         visibilityTime: 1500,
-        onHide: () => {
-          router.push("/login");
-        },
       });
-      setShowLogoutModal(false);
     } catch (err: any) {
       console.log("Logout error:", err);
       const detail: string | undefined = err?.response?.data?.detail;
-      console.log("Logout error detail:", detail);
       Toast.show({
         type: "error",
-        text1: detail,
+        text1: detail || "Logout failed",
         visibilityTime: 1500,
       });
     } finally {
+      setShowLogoutModal(false);
       setIsLoading(false);
+      router.replace("/login");
     }
   };
+
   return (
     <View className="bg-[#fff] h-full px-[18px] pb-[90px] gap-[20px]">
       <Text className="text-[#181D27] text-[23px] font-bold leading-[22px]">profile</Text>

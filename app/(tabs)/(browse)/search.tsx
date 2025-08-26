@@ -3,7 +3,7 @@ import SearchBar from "@/components/UI/SearchBar";
 import { images } from "@/constants/images";
 import { useUserData } from "@/context/UserDataProvider";
 import _http from "@/utils/_http";
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { ActivityIndicator, Dimensions, FlatList, Image, Text, View } from "react-native";
 import Toast from "react-native-toast-message";
 
@@ -25,18 +25,21 @@ const SearchScreen = () => {
   // );
 
   const searchSignHandler = async (query: string) => {
-    setSearchLoading(true);
-    if (query.trim() === "") {
+    const trimmedQuery = query.trim();
+
+    if (trimmedQuery === "") {
       setSearchResults([]);
+      return;
     }
+    setSearchLoading(true);
     try {
       const res = await _http.get(`/sign_detection/signboard/search/?q=${query}`);
       setSearchResults(res.data);
-      Toast.show({
-        type: "success",
-        text1: `Search results for "${query}"`,
-        visibilityTime: 1500,
-      });
+      // Toast.show({
+      //   type: "success",
+      //   text1: `Search results for "${query}"`,
+      //   visibilityTime: 1500,
+      // });
     } catch (err: any) {
       const detail: string | undefined = err?.response?.data?.detail;
       Toast.show({
@@ -49,12 +52,23 @@ const SearchScreen = () => {
     }
   };
 
+  useEffect(() => {
+    const timeout = setTimeout(() => {
+      if (searchQuery.trim() !== "") {
+        searchSignHandler(searchQuery);
+      } else {
+        setSearchResults([]);
+      }
+    }, 500);
+    return () => clearTimeout(timeout);
+  }, [searchQuery]);
+
   return (
     <View className="px-[18px] bg-[#fff] pb-[90px] h-full">
       <SearchBar
         placeholder="Search here"
         value={searchQuery}
-        onChangeText={(text: string) => (setSearchQuery(text), searchSignHandler(text))}
+        onChangeText={(text: string) => setSearchQuery(text)}
       />
 
       {searchLoading && (
@@ -83,11 +97,13 @@ const SearchScreen = () => {
               width={itemWidth}
             />
           )}
-          ListHeaderComponent={() => (
-            <View>
-              <Text className="text-primary font-semibold text-[20px] my-[32px]">Recommended</Text>
-            </View>
-          )}
+          ListHeaderComponent={() =>
+            searchResults.length > 0 || signData.length > 0 ? (
+              <View>
+                <Text className="text-primary font-semibold text-[20px] my-[32px]">Recommended</Text>
+              </View>
+            ) : null
+          }
           ListEmptyComponent={() => (
             <View className="flex-1 justify-center items-center">
               <Image source={images.noSearch} style={{ width: 300, height: 300, resizeMode: "contain" }} />

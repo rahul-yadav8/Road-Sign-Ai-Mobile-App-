@@ -2,6 +2,7 @@ import InputBox from "@/components/CustomInputFields/InputBox";
 import CustomButton from "@/components/UI/CustomButton";
 import { icons } from "@/constants/icons";
 import { images } from "@/constants/images";
+import { useUserData } from "@/context/UserDataProvider";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import axios from "axios";
 import * as ImagePicker from "expo-image-picker";
@@ -19,6 +20,8 @@ const MyAccount = () => {
   });
   const [image, setImage] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(false);
+
+  const { userDataHandler } = useUserData();
 
   const pickImage = async () => {
     try {
@@ -56,6 +59,8 @@ const MyAccount = () => {
         type,
       } as any);
     }
+
+    userDataHandler();
 
     try {
       const res = await axios.post("https://vistaai-dev-api.dtskill.com/api/user/me/", data, {
