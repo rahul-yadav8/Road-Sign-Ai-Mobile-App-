@@ -7,7 +7,7 @@ import "./globals.css";
 export default function RootLayout() {
   return (
     <>
-      <StatusBar barStyle="dark-content" />
+      <StatusBar barStyle="dark-content" backgroundColor="#ffffff" translucent={false} />
       <SafeAreaView
         style={{
           flex: 1,
