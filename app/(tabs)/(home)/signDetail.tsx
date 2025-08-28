@@ -1,4 +1,5 @@
 import { icons } from "@/constants/icons";
+import { useUserData } from "@/context/UserDataProvider";
 import dayjs from "dayjs";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import React from "react";
@@ -7,11 +8,16 @@ import { Image, ImageBackground, ScrollView, Text, TouchableOpacity, View } from
 const SignDetailScreen = () => {
   const { id, title, image, description, location, detected_at } = useLocalSearchParams();
 
+  const { fetchHistoryData } = useUserData();
+  React.useEffect(() => {
+    fetchHistoryData();
+  }, []);
+
   const router = useRouter();
   return (
     <View className="px-[18px] flex-1 bg-[#fff]">
       <View className="flex-row gap-4">
-        <TouchableOpacity onPress={() => router.push("/camera")} className=" justify-center items-center">
+        <TouchableOpacity onPress={() => router.push("/home")} className=" justify-center items-center">
           <Image source={icons.arrowLeft} className="w-[24px] h-[24px]" />
         </TouchableOpacity>
         <Text className="text-primary text-[26px] font-semibold leading-[22px]">Sign Board Detail</Text>

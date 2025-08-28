@@ -7,6 +7,9 @@ import { Image, Text, TouchableOpacity, View } from "react-native";
 
 const HistoryCard = ({ name, id, image_url, description, detected_at, location }: historyProps) => {
   const router = useRouter();
+
+  console.log("history image", image_url);
+
   return (
     <TouchableOpacity
       onPress={() =>
@@ -24,7 +27,7 @@ const HistoryCard = ({ name, id, image_url, description, detected_at, location }
       }
       className="h-[130px] gap-5 flex-row px-3 py-5 flex justify-between items-center rounded-[10px] bg-[#E8EEF2]"
     >
-      <Image source={{ uri: image_url }} style={{ width: 72, height: 72 }} />
+      <Image source={{ uri: image_url?.replace(/\\/g, "/") }} className="w-[72px] h-[72px]" />
       <View className="gap-4 flex-1">
         <Text className="text-primary text-[18px] font-semibold leading-[22px]" numberOfLines={1}>
           {name}

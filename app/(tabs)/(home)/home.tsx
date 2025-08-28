@@ -6,6 +6,7 @@ import { images } from "@/constants/images";
 import { useUserData } from "@/context/UserDataProvider";
 import _http from "@/utils/_http";
 import * as ImagePicker from "expo-image-picker";
+import * as Location from "expo-location";
 import { useRouter } from "expo-router";
 import { useEffect, useState } from "react";
 import {
@@ -25,10 +26,38 @@ export default function Home() {
   const [image, setImage] = useState<string | null>(null);
   const { signData, historyData } = useUserData();
   const [dashboardData, setDashboardData] = useState<any>(null);
+  const [isPicking, setIsPicking] = useState(false);
 
-  const { startUpload, finishUpload, isUploading, fetchHistoryData, location, loading } = useUserData();
+  const { startUpload, finishUpload, isUploading, fetchHistoryData, loading, setLocation, location } =
+    useUserData();
 
-  const uploadImageHandler = async (uri?: string) => {
+  const fetchLocation = async (): Promise<string | undefined> => {
+    try {
+      let { status } = await Location.requestForegroundPermissionsAsync();
+      if (status !== "granted") {
+        console.log("Permission to access location was denied");
+        return undefined;
+      }
+
+      let currentLocation = await Location.getCurrentPositionAsync({});
+      const addresses = await Location.reverseGeocodeAsync({
+        latitude: currentLocation.coords.latitude,
+        longitude: currentLocation.coords.longitude,
+      });
+
+      if (addresses.length > 0) {
+        const addr = addresses[0];
+        return `${addr.city || addr.district || ""}, ${addr.country || ""}`;
+      }
+
+      return undefined;
+    } catch (error) {
+      console.log("Error fetching location:", error);
+      return undefined;
+    }
+  };
+
+  const uploadImageHandler = async (uri?: string, loc?: string) => {
     const finalImage = uri || image;
     if (!finalImage) {
       Toast.show({
@@ -46,7 +75,7 @@ export default function Home() {
       type: "image/jpeg",
       name: "photo.jpg",
     } as any);
-    formData.append("location", location || "Unknown Location");
+    formData.append("location", loc || location || "Unknown Location");
 
     try {
       const res = await _http.post("/sign_detection/signboard/image/", formData, {
@@ -87,6 +116,7 @@ export default function Home() {
 
   const pickImage = async () => {
     try {
+      setIsPicking(true);
       const result = await ImagePicker.launchImageLibraryAsync({
         mediaTypes: ImagePicker.MediaTypeOptions.Images,
         allowsEditing: true,
@@ -96,11 +126,16 @@ export default function Home() {
 
       if (!result.canceled) {
         const uri = result?.assets[0]?.uri;
+
+        const currentLocation = await fetchLocation();
+
         setImage(uri);
-        uploadImageHandler(uri);
+        uploadImageHandler(uri, currentLocation);
       }
     } catch (error) {
       console.error("Error picking image:", error);
+    } finally {
+      setIsPicking(false);
     }
   };
 
@@ -123,7 +158,7 @@ export default function Home() {
 
   useEffect(() => {
     fetchDashboard();
-  }, [dashboardData]);
+  }, []);
 
   const recentActivity = [
     {
@@ -255,7 +290,7 @@ export default function Home() {
           </View>
           {loading ? (
             <ActivityIndicator size="small" color="#E53935" />
-          ) : signData?.length > 0 ? (
+          ) : historyData?.length > 0 ? (
             <View>
               {historyData?.slice(0, 1)?.map((item: any) => (
                 <View key={item.id}>
@@ -276,11 +311,11 @@ export default function Home() {
         </View>
       </View>
 
-      {isUploading && (
+      {(isPicking || isUploading) && (
         <View className="absolute top-0 bottom-0 left-0 right-0 z-10 bg-[rgba(0,0,0,0.6)] justify-center items-center">
           <ActivityIndicator size="large" color="white" />
           <Text className="text-[#fff] text-[16px] mt-2 ml-4 mb-20">
-            Please wait while we are fetching the details....
+            {isPicking ? "Preparing your image and fetching location..." : "Uploading image..."}
           </Text>
         </View>
       )}

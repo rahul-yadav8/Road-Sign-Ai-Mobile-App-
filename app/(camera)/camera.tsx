@@ -76,6 +76,7 @@ export default function CameraScreen() {
   const confirmPicture = async () => {
     if (!previewUri) return;
     startUpload();
+
     const formData = new FormData();
     formData.append("image", {
       uri: previewUri,
@@ -138,7 +139,7 @@ export default function CameraScreen() {
           {isUploading && (
             <View className="absolute top-[50%] left-[50%] translate-x-[-50%] translate-y-[-50%]">
               <ActivityIndicator size="large" color="white" />
-              <Text className="text-[#fff] font-bold text-[20px] mt-2 ml-4">
+              <Text className="text-[#fff] text-[16px] mt-2 ml-4 mb-20">
                 Please wait while we are fetching the details....
               </Text>
             </View>
