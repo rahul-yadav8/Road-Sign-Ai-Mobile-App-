@@ -8,8 +8,6 @@ import { Image, Text, TouchableOpacity, View } from "react-native";
 const HistoryCard = ({ name, id, image_url, description, detected_at, location }: historyProps) => {
   const router = useRouter();
 
-  console.log("history image", image_url);
-
   return (
     <TouchableOpacity
       onPress={() =>
