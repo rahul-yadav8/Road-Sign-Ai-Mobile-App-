@@ -54,8 +54,13 @@ export default function CameraScreen() {
     })();
   }, []);
 
-  if (!permission) return <Text>Loading permissions...</Text>;
-  if (!permission.granted) {
+  if (!permission) {
+    // Permission status still loading, don't show error yet
+    return <Text>Loading permissions...</Text>;
+  }
+
+  if (permission.status === "denied" || permission.status === "undetermined") {
+    // Explicitly denied by user (or undetermined if you want to handle that too)
     return (
       <View>
         <Text>No access to camera</Text>
@@ -167,7 +172,7 @@ export default function CameraScreen() {
         // ---------- CAMERA SCREEN ----------
         <>
           <CameraView
-            style={StyleSheet.absoluteFill}
+            style={{ flex: 1 }}
             ref={cameraRef}
             facing={facing}
             enableTorch={torchOn}
