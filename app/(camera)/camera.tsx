@@ -55,21 +55,15 @@ export default function CameraScreen() {
     })();
   }, []);
 
-  if (!permission) {
-    // Permission status still loading, don't show error yet
-    return <Text>Loading permissions...</Text>;
-  }
+  // Redirect if camera permission is denied
+  useEffect(() => {
+    if (permission && (permission.status === "denied" || permission.status === "undetermined")) {
+      router.replace("/home");
+    }
+  }, [permission]);
 
-  if (permission.status === "denied" || permission.status === "undetermined") {
-    // Explicitly denied by user (or undetermined if you want to handle that too)
-    return (
-      <View>
-        <Text>No access to camera</Text>
-        <Pressable onPress={requestPermission}>
-          <Text>Grant Permission</Text>
-        </Pressable>
-      </View>
-    );
+  if (!permission) {
+    return null;
   }
 
   const takePicture = async () => {
