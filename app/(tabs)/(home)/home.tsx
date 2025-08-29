@@ -28,8 +28,7 @@ export default function Home() {
   const [dashboardData, setDashboardData] = useState<any>(null);
   const [isPicking, setIsPicking] = useState(false);
 
-  const { startUpload, finishUpload, isUploading, fetchHistoryData, loading, setLocation, location } =
-    useUserData();
+  const { startUpload, finishUpload, isUploading, fetchHistoryData, loading } = useUserData();
 
   const fetchLocation = async (): Promise<string | undefined> => {
     try {
@@ -75,7 +74,7 @@ export default function Home() {
       type: "image/jpeg",
       name: "photo.jpg",
     } as any);
-    formData.append("location", loc || location || "Unknown Location");
+    formData.append("location", loc || "Unknown Location");
 
     try {
       const res = await _http.post("/sign_detection/signboard/image/", formData, {

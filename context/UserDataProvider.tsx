@@ -1,7 +1,7 @@
 import _http from "@/utils/_http";
 import _httpAuth from "@/utils/_httpAuth";
 import AsyncStorage from "@react-native-async-storage/async-storage";
-import { createContext, Dispatch, ReactNode, SetStateAction, useContext, useEffect, useState } from "react";
+import { createContext, ReactNode, useContext, useEffect, useState } from "react";
 import Toast from "react-native-toast-message";
 interface UserDataContextType {
   historyData: any;
@@ -12,8 +12,6 @@ interface UserDataContextType {
   fetchHistoryData: () => Promise<void>;
   fetchSignData: () => Promise<void>;
   userDataHandler: () => Promise<void>;
-  location: string | null;
-  setLocation: Dispatch<SetStateAction<string | null>>;
   loading: boolean;
 }
 
@@ -31,7 +29,6 @@ export const UserDataProvider = ({ children }: UserDataProviderProps) => {
   const [historyData, setHistoryData] = useState<any>(null);
   const [signData, setSignData] = useState<any>([]);
   const [isUploading, setIsUploading] = useState(false);
-  const [location, setLocation] = useState<string | null>(null);
   const [loadingCount, setLoadingCount] = useState(0);
   const loading = loadingCount > 0;
 
@@ -120,8 +117,6 @@ export const UserDataProvider = ({ children }: UserDataProviderProps) => {
         finishUpload,
         fetchHistoryData,
         fetchSignData,
-        location,
-        setLocation,
         loading,
         userDataHandler,
       }}
