@@ -220,7 +220,7 @@ export default function Home() {
         <View className="gap-[16px]">
           <Text className="text-primary text-[20px] font-semibold leading-[22px]">Identify a Road Sign</Text>
 
-          <View className="flex-1 h-[124px] flex-row flex justify-center px-3 py-5 items-center gap-6 rounded-[10px] bg-[#E8EEF2]">
+          <View className="flex-1 h-[124px] w-full flex-row flex justify-center px-3 py-5 items-center gap-6 rounded-[10px] bg-[#E8EEF2]">
             <ImageBackground className="bg-[#364B5D] rounded-full w-[72px] h-[72px] p-1 flex justify-center items-center">
               {/* <Image source={icons.camera} className="w-[43px] h-[43px]" tintColor="#fff" /> */}
               <Image
@@ -235,15 +235,15 @@ export default function Home() {
               <View className="flex-row gap-2 flex-1">
                 <TouchableOpacity
                   onPress={() => router.push("/camera")}
-                  className="bg-[#E53935] py-2 px-[10px] h-[38px] rounded-[8px] flex justify-center items-center"
+                  className="bg-[#E53935] py-2 px-[10px] h-[38px] rounded-[8px] min-w-[120px] max-w-[200px] flex justify-center items-center"
                 >
-                  <Text className="text-white text-[16px]  font-normal">Open Camera</Text>
+                  <Text className="text-white text-[16px] font-normal">Open Camera</Text>
                 </TouchableOpacity>
                 <TouchableOpacity
                   onPress={pickImage}
-                  className="bg-transparent py-2 px-[10px] h-[38px]  rounded-[8px] flex justify-center items-center border border-[#BBCBD8]"
+                  className="bg-transparent py-2 px-[10px] h-[38px] rounded-[8px] min-w-[120px] max-w-[200px] flex justify-center items-center border border-[#BBCBD8]"
                 >
-                  <Text className="text-black text-[16px]  font-normal">Upload Image</Text>
+                  <Text className="text-black text-[16px] font-normal">Upload Image</Text>
                 </TouchableOpacity>
               </View>
             </View>
