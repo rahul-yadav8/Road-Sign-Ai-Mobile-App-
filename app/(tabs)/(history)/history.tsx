@@ -12,7 +12,7 @@ const history = () => {
   return (
     <View style={{ flex: 1, backgroundColor: "#fff" }}>
       <View className="flex-row items-center gap-4 px-[18px] py-3">
-        <TouchableOpacity onPress={() => router.back()} className="justify-center items-center">
+        <TouchableOpacity onPress={() => router.push("/home")} className="justify-center items-center">
           <Image source={icons.arrowLeft} className="w-[24px] h-[24px]" />
         </TouchableOpacity>
         <Text className="text-primary text-[26px] font-semibold leading-[22px]">History</Text>

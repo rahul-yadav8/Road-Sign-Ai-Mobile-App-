@@ -2,12 +2,12 @@ import InputBox from "@/components/CustomInputFields/InputBox";
 import CustomButton from "@/components/UI/CustomButton";
 import { icons } from "@/constants/icons";
 import { images } from "@/constants/images";
-import { useUserData } from "@/context/UserDataProvider";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import * as ImagePicker from "expo-image-picker";
+import { useRouter } from "expo-router";
 import { Camera } from "lucide-react-native";
 import React, { useEffect, useState } from "react";
-import { Image, Text, TouchableOpacity, View } from "react-native";
+import { Image, Pressable, Text, TouchableOpacity, View } from "react-native";
 
 const MyAccount = () => {
   const [formData, setFormData] = React.useState({
@@ -17,8 +17,6 @@ const MyAccount = () => {
   });
   const [image, setImage] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(false);
-
-  const { userDataHandler } = useUserData();
 
   const pickImage = async () => {
     try {
@@ -108,11 +106,15 @@ const MyAccount = () => {
     fetchUserData();
   }, []);
 
+  const router = useRouter();
+
   return (
     <View className="bg-[#fff] px-[18px] h-full flex-1">
       {/* header */}
       <View className="relative justify-center items-center mb-[24px]">
-        <Image source={icons.arrowLeft} className=" flex justify-start absolute left-0" tintColor="black" />
+        <Pressable onPress={() => router.back()} className="p-[8px] rounded-[8px] absolute left-0">
+          <Image source={icons.arrowLeft} className=" flex justify-start absolute left-0" tintColor="black" />
+        </Pressable>
         <Text className="text-[#181D27] text-[16px] font-medium leading-[22px] ">Bio-data</Text>
       </View>
 
