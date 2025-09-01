@@ -1,6 +1,4 @@
 import _http from "@/utils/_http";
-import _httpAuth from "@/utils/_httpAuth";
-import AsyncStorage from "@react-native-async-storage/async-storage";
 import { createContext, ReactNode, useContext, useEffect, useState } from "react";
 import Toast from "react-native-toast-message";
 interface UserDataContextType {
@@ -11,7 +9,6 @@ interface UserDataContextType {
   finishUpload: () => void;
   fetchHistoryData: () => Promise<void>;
   fetchSignData: () => Promise<void>;
-  userDataHandler: () => Promise<void>;
   loading: boolean;
 }
 
@@ -31,27 +28,6 @@ export const UserDataProvider = ({ children }: UserDataProviderProps) => {
   const [isUploading, setIsUploading] = useState(false);
   const [loadingCount, setLoadingCount] = useState(0);
   const loading = loadingCount > 0;
-
-  const userDataHandler = async () => {
-    try {
-      const token = await AsyncStorage.getItem("jwtToken");
-
-      const res = await _httpAuth.get("/api/users/me", {
-        headers: {
-          Authorization: `Bearer ${token}`,
-        },
-      });
-
-      console.log(res.data);
-    } catch (err: any) {
-      const detail: string | undefined = err?.response?.data?.detail;
-      Toast.show({
-        type: "error",
-        text1: detail || "Failed to load user data",
-        visibilityTime: 1500,
-      });
-    }
-  };
 
   const fetchHistoryData = async () => {
     setLoadingCount((c) => c + 1);
@@ -118,7 +94,6 @@ export const UserDataProvider = ({ children }: UserDataProviderProps) => {
         fetchHistoryData,
         fetchSignData,
         loading,
-        userDataHandler,
       }}
     >
       {children}
