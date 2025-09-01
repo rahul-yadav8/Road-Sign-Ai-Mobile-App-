@@ -34,6 +34,7 @@ const LoginScreen = () => {
         ...formData,
       });
       await AsyncStorage.setItem("jwtToken", response?.data?.token);
+      await AsyncStorage.setItem("user", JSON.stringify(response?.data?.user));
       Toast.show({
         type: "success",
         text1: "Login successful",

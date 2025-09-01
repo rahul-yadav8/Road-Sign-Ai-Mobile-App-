@@ -4,13 +4,10 @@ import { icons } from "@/constants/icons";
 import { images } from "@/constants/images";
 import { useUserData } from "@/context/UserDataProvider";
 import AsyncStorage from "@react-native-async-storage/async-storage";
-import axios from "axios";
 import * as ImagePicker from "expo-image-picker";
-import { router } from "expo-router";
 import { Camera } from "lucide-react-native";
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { Image, Text, TouchableOpacity, View } from "react-native";
-import Toast from "react-native-toast-message";
 
 const MyAccount = () => {
   const [formData, setFormData] = React.useState({
@@ -42,55 +39,74 @@ const MyAccount = () => {
     }
   };
 
-  const handleUpdate = async () => {
-    setIsLoading(true);
+  // const handleUpdate = async () => {
+  //   setIsLoading(true);
 
-    const data = new FormData();
-    data.append("first_name", formData.firstName);
-    data.append("last_name", formData.lastName);
-    // data.append("email", formData.email);
-    if (image) {
-      const filename = image.split("/").pop() || "photo.jpg";
-      const match = /\.(\w+)$/.exec(filename);
-      const type = match ? `image/${match[1]}` : `image`;
-      data.append("profile_picture", {
-        uri: image,
-        name: filename,
-        type,
-      } as any);
-    }
+  //   const data = new FormData();
+  //   data.append("first_name", formData.firstName);
+  //   data.append("last_name", formData.lastName);
+  //   // data.append("email", formData.email);
+  //   if (image) {
+  //     const filename = image.split("/").pop() || "photo.jpg";
+  //     const match = /\.(\w+)$/.exec(filename);
+  //     const type = match ? `image/${match[1]}` : `image`;
+  //     data.append("profile_picture", {
+  //       uri: image,
+  //       name: filename,
+  //       type,
+  //     } as any);
+  //   }
 
-    userDataHandler();
+  //   userDataHandler();
 
-    try {
-      const res = await axios.post("https://vistaai-dev-api.dtskill.com/api/user/me/", data, {
-        headers: {
-          Authorization: `Bearer ${await AsyncStorage.getItem("jwtToken")}`,
-          "X-Frontend-Domain": process.env.EXPO_PUBLIC_FrontEnd_URL,
-        },
-      });
-      Toast.show({
-        type: "success",
-        text1: res?.data?.detail,
-        visibilityTime: 1500,
-        onHide: () => {
-          router.push("/login");
-        },
-      });
-      setFormData({ firstName: "", lastName: "", email: "" });
-    } catch (err: any) {
-      console.log("profile error:", err);
-      const detail: string | undefined = err?.response?.data?.detail;
-      console.log("profile error detail:", detail);
-      Toast.show({
-        type: "error",
-        text1: detail,
-        visibilityTime: 1500,
-      });
-    } finally {
-      setIsLoading(false);
-    }
-  };
+  //   try {
+  //     const res = await axios.post("https://vistaai-dev-api.dtskill.com/api/user/me/", data, {
+  //       headers: {
+  //         Authorization: `Bearer ${await AsyncStorage.getItem("jwtToken")}`,
+  //         "X-Frontend-Domain": process.env.EXPO_PUBLIC_FrontEnd_URL,
+  //       },
+  //     });
+  //     Toast.show({
+  //       type: "success",
+  //       text1: res?.data?.detail,
+  //       visibilityTime: 1500,
+  //       onHide: () => {
+  //         router.push("/login");
+  //       },
+  //     });
+  //     setFormData({ firstName: "", lastName: "", email: "" });
+  //   } catch (err: any) {
+  //     console.log("profile error:", err);
+  //     const detail: string | undefined = err?.response?.data?.detail;
+  //     console.log("profile error detail:", detail);
+  //     Toast.show({
+  //       type: "error",
+  //       text1: detail,
+  //       visibilityTime: 1500,
+  //     });
+  //   } finally {
+  //     setIsLoading(false);
+  //   }
+  // };
+
+  useEffect(() => {
+    const fetchUserData = async () => {
+      const user = await AsyncStorage.getItem("user");
+      if (user) {
+        const userData = JSON.parse(user);
+        setFormData({
+          firstName: userData.first_name || "",
+          lastName: userData.last_name || "",
+          email: userData.email || "",
+        });
+        setImage(userData.profile_picture || null);
+      } else {
+        setFormData({ firstName: "", lastName: "", email: "" });
+        setImage(null);
+      }
+    };
+    fetchUserData();
+  }, []);
 
   return (
     <View className="bg-[#fff] px-[18px] h-full flex-1">
@@ -123,9 +139,12 @@ const MyAccount = () => {
         </View>
 
         <View className="my-[45px]">
-          <Text className="text-[#181D27] font-bold text-center text-[18px] leading-[27px]">John Doe</Text>
+          <Text className="text-[#181D27] font-bold text-center text-[18px] leading-[27px]">
+            {" "}
+            {`${formData.firstName} ${formData.lastName}`}{" "}
+          </Text>
           <Text className="text-[#ABABAB] font-normal text-[15px] text-center leading-[22px]">
-            doejohn@roadsignai
+            {formData.email}
           </Text>
         </View>
       </View>
@@ -137,21 +156,24 @@ const MyAccount = () => {
             placeholder={"What's your first name?"}
             value={formData.firstName}
             onChangeText={(text: string) => setFormData({ ...formData, firstName: text })}
+            readOnly={true}
           />
           <InputBox
             placeholder={"What's your last name?"}
             value={formData.lastName}
             onChangeText={(text: string) => setFormData({ ...formData, lastName: text })}
+            readOnly={true}
           />
           <InputBox
             placeholder={"Email ID"}
             value={formData.email}
             onChangeText={(text: string) => setFormData({ ...formData, email: text })}
+            readOnly={true}
           />
         </View>
 
         <View className="mb-[90px]">
-          <CustomButton title="Update Profile" onPress={handleUpdate} isLoading={isLoading} />
+          <CustomButton title="Update Profile" isLoading={isLoading} />
         </View>
       </View>
     </View>

@@ -43,6 +43,7 @@ interface inputBoxProp {
   isPasswordShow?: boolean;
   label?: string;
   keyboardType?: "default" | "email-address" | "numeric" | "phone-pad";
+  readOnly?: boolean;
 }
 
 interface phoneInputProp {
