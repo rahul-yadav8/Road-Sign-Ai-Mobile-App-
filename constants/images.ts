@@ -4,6 +4,7 @@ import noSearch from "@/assets/images/no_search.png";
 import roadSignLogo from "@/assets/images/road-sign-logo.png";
 import splashImg from "@/assets/images/Road-sign-splash.png";
 import stopDetail from "@/assets/images/stop-detail.png";
+import underConstruction from "@/assets/images/UnderConstruction.png";
 import UserImage from "@/assets/images/userImage.png";
 
 export const images = {
@@ -14,4 +15,5 @@ export const images = {
   roadSignLogo,
   loginLogo,
   noSearch,
+  underConstruction,
 };

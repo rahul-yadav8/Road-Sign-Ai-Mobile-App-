@@ -1,5 +1,6 @@
 import HistoryCard from "@/components/Cards/HistoryCard";
 import { icons } from "@/constants/icons";
+import { images } from "@/constants/images";
 import { useUserData } from "@/context/UserDataProvider";
 import { useRouter } from "expo-router";
 import React from "react";
@@ -25,6 +26,12 @@ const history = () => {
         ItemSeparatorComponent={() => <View style={{ height: 16 }} />}
         renderItem={({ item }) => <HistoryCard {...item} />}
         showsVerticalScrollIndicator={false}
+        ListEmptyComponent={() => (
+          <View className="flex-1 justify-center items-center">
+            <Image source={images.noSearch} style={{ width: 300, height: 300, resizeMode: "contain" }} />
+            <Text className="text-primary text-lg mt-4 text-center">No History data found...</Text>
+          </View>
+        )}
       />
     </View>
   );

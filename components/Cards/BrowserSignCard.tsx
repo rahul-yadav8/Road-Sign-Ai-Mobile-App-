@@ -12,6 +12,14 @@ const BrowserSignCard = ({
 }: BrowserSignCardProps) => {
   const router = useRouter();
 
+  const capitalizeEachWord = (str: string) => {
+    return str
+      .toLowerCase()
+      .split(" ")
+      .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
+      .join(" ");
+  };
+
   return (
     <TouchableOpacity
       onPress={() =>
@@ -19,24 +27,24 @@ const BrowserSignCard = ({
           pathname: "/(tabs)/(browse)/sign/[id]",
           params: {
             id: id.toString(),
-            title: browserSignTitle,
+            title: capitalizeEachWord(browserSignTitle || ""),
             image: browserSignImg?.replace(/\\/g, "/"),
             description: description,
           },
         })
       }
       style={{ width: width || 89 }}
-      className="flex justify-center items-center align-center px-3 py-5 h-[139px] bg-[#E8EEF2] rounded-[10px] gap-[12px]"
+      className="px-3 py-5 h-[139px] bg-[#E8EEF2] rounded-[10px] gap-[12px]"
     >
       <Image
         source={{ uri: browserSignImg?.replace(/\\/g, "/") }}
         className="w-[65px] h-[65px]"
-        // style={{ width: 65, height: 65, backgroundColor: "lightgray" }}
+        // style={{ width: 65, height: 65 }}
         // resizeMode="contain"
       />
 
       <Text className="text-center text-[12px] leading-[16px] text-primary font-medium" numberOfLines={2}>
-        {browserSignTitle}
+        {capitalizeEachWord(browserSignTitle || "")}
       </Text>
     </TouchableOpacity>
   );

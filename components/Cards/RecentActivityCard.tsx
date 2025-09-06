@@ -12,9 +12,12 @@ const RecentActivityCard = ({
       <ImageBackground className="bg-[#364B5D] rounded-[6px] w-[32px] h-[32px] p-1 flex justify-center items-center">
         <Image source={recentActivityImg} className="w-[24px] h-[24px]" tintColor="#fff" />
       </ImageBackground>
-      <View className="gap-[4px]">
-        <Text className="text-primary text-center text-[16px]">{recentActivityTitle}</Text>
-        <Text className="text-primary text-[24px] font-semibold">{recentActivityCount}</Text>
+
+      <View className="flex-1">
+        <Text className="text-primary text-base" numberOfLines={1} ellipsizeMode="tail">
+          {recentActivityTitle}
+        </Text>
+        <Text className="text-primary text-2xl font-semibold">{recentActivityCount}</Text>
       </View>
     </View>
   );

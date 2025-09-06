@@ -11,6 +11,7 @@ const SearchScreen = () => {
   const [searchQuery, setSearchQuery] = useState("");
   const [searchResults, setSearchResults] = useState([]);
   const [searchLoading, setSearchLoading] = useState(false);
+  const [hasSearched, setHasSearched] = useState(false);
 
   const { signData } = useUserData();
   const screenWidth = Dimensions.get("window").width;
@@ -26,7 +27,6 @@ const SearchScreen = () => {
 
   const searchSignHandler = async (query: string) => {
     const trimmedQuery = query.trim();
-
     if (trimmedQuery === "") {
       setSearchResults([]);
       return;
@@ -55,8 +55,10 @@ const SearchScreen = () => {
   useEffect(() => {
     const timeout = setTimeout(() => {
       if (searchQuery.trim() !== "") {
+        setHasSearched(true);
         searchSignHandler(searchQuery);
       } else {
+        setHasSearched(false);
         setSearchResults([]);
       }
     }, 500);
@@ -98,10 +100,14 @@ const SearchScreen = () => {
             />
           )}
           ListHeaderComponent={() =>
-            searchResults.length > 0 || signData.length > 0 ? (
-              <View>
-                <Text className="text-primary font-semibold text-[20px] my-[32px]">Recommended</Text>
-              </View>
+            hasSearched ? (
+              searchResults.length > 0 ? (
+                <Text className="text-primary font-semibold text-xl my-[32px]">
+                  {`${searchResults.length} Matching Result`}
+                </Text>
+              ) : null
+            ) : signData.length > 0 ? (
+              <Text className="text-primary font-semibold text-xl my-[32px]">Recommended</Text>
             ) : null
           }
           ListEmptyComponent={() => (

@@ -180,11 +180,11 @@ export default function Home() {
       showsVerticalScrollIndicator={false}
       contentContainerStyle={{ minHeight: "100%", paddingBottom: 90, backgroundColor: "#fff" }}
     >
-      <View className="gap-[32px] flex-1 px-[18px]">
+      <View className="gap-[32px] flex-1 px-[38px]">
         {/* header section */}
         <View className="flex-row justify-between py-[6px]">
           <View className="flex flex-col justify-center items-start gap-[8px]">
-            <Text className="text-[#E53935] text-center font-bold text-[25px] leading-[22px]">
+            <Text className="text-[#E53935] text-center font-bold text-[25px]">
               RoadSign <Text className="text-[#805AF5]">AI</Text>
             </Text>
             <Text className="text-[15px] text-[#000] font-semibold leading-[15px] ">Ontario</Text>
@@ -196,6 +196,7 @@ export default function Home() {
             </TouchableOpacity>
           </View>
         </View>
+
         {/* recent activity section */}
         <View className="gap-[24px] mt-[-20px]">
           <View className="flex flex-row justify-between items-end">
@@ -215,13 +216,14 @@ export default function Home() {
             renderItem={({ item }) => <RecentActivityCard {...item} />}
           />
         </View>
+
         {/* Identify a Road Sign */}
         <View className="gap-[16px]">
-          <Text className="text-primary text-[20px] font-semibold leading-[22px]">Identify a Road Sign</Text>
+          <Text className="text-primary text-xl font-semibold">Identify a Road Sign</Text>
 
-          <View className="flex-1 h-[124px] w-full flex-row flex justify-center px-3 py-5 items-center gap-6 rounded-[10px] bg-[#E8EEF2]">
+          <View className="w-full flex-row px-3 py-5 items-center gap-4 rounded-[10px] bg-[#E8EEF2]">
+            {/* Camera Icon */}
             <ImageBackground className="bg-[#364B5D] rounded-full w-[72px] h-[72px] p-1 flex justify-center items-center">
-              {/* <Image source={icons.camera} className="w-[43px] h-[43px]" tintColor="#fff" /> */}
               <Image
                 source={icons.camera}
                 className="w-[43px] h-[43px]"
@@ -229,20 +231,29 @@ export default function Home() {
                 resizeMode="cover"
               />
             </ImageBackground>
-            <View className="gap-6">
-              <Text className="text-primary text-[20px] font-semibold leading-[22px]">Snap a Road Sign</Text>
-              <View className="flex-row gap-2 flex-1">
+
+            {/* Right side (title + buttons) */}
+            <View className="flex-1 gap-4">
+              <Text className="text-primary text-lg font-semibold">Snap a Road Sign</Text>
+
+              {/* Buttons */}
+              <View className="flex-row gap-2">
                 <TouchableOpacity
                   onPress={() => router.push("/camera")}
-                  className="bg-[#E53935] py-2 px-[10px] h-[38px] rounded-[8px] min-w-[120px] max-w-[200px] flex justify-center items-center"
+                  className="flex-1 bg-[#E53935] py-2 px-3 h-[38px] rounded-[8px] justify-center items-center"
                 >
-                  <Text className="text-white text-[16px] font-normal">Open Camera</Text>
+                  <Text className="text-white text-base font-normal" numberOfLines={1}>
+                    Open Camera
+                  </Text>
                 </TouchableOpacity>
+
                 <TouchableOpacity
                   onPress={pickImage}
-                  className="bg-transparent py-2 px-[10px] h-[38px] rounded-[8px] min-w-[120px] max-w-[200px] flex justify-center items-center border border-[#BBCBD8]"
+                  className="flex-1 bg-transparent py-2 px-3 h-[38px] rounded-[8px] justify-center items-center border border-[#BBCBD8]"
                 >
-                  <Text className="text-black text-[16px] font-normal">Upload Image</Text>
+                  <Text className="text-black text-base font-normal" numberOfLines={1}>
+                    Upload Image
+                  </Text>
                 </TouchableOpacity>
               </View>
             </View>

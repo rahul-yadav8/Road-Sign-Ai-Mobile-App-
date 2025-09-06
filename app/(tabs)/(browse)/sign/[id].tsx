@@ -34,7 +34,11 @@ const signDetail = () => {
           Image Indicates:{" "}
           <Text className="text-[#E53935] font-bold text-[24px] leading-[32px]">{title}</Text>
         </Text>
-        <Text className="text-[#4F5668] font-normal text-[18px] leading-[24px]">{description}</Text>
+
+        <Text className="text-[#4F5668] font-medium text-[24px] leading-[32px] pb-[16]">
+          Image Description:{" "}
+          <Text className="text-[#4F5668] font-normal text-[18px] leading-[24px]">{description}</Text>
+        </Text>
       </ScrollView>
     </View>
   );

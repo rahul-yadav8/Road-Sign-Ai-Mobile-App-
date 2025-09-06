@@ -5,8 +5,8 @@ import { Image, Text, View } from "react-native";
 const LogoHeader = () => {
   return (
     <View className="flex-row justify-center items-center mt-[20px]">
-      <View className="flex flex-col justify-center items-center gap-[8px]">
-        <Text className="text-[#E53935] font-bold text-[25px] leading-[22px]">
+      <View className="flex flex-col justify-center items-center gap-[8px] ">
+        <Text className="text-[#E53935] font-bold text-[25px]">
           RoadSign <Text className="text-[#805AF5]">AI</Text>
         </Text>
         <Text className="text-[15px] text-[#000] font-semibold leading-[15px]">Ontario</Text>

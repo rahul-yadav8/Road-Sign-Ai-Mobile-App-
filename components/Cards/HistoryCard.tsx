@@ -31,10 +31,12 @@ const HistoryCard = ({ name, id, image_url, description, detected_at, location }
           {name}
         </Text>
         <View className="gap-2">
-          <Text className="text-primary text-[14px] font-normal ">
+          <Text className="text-primary text-[14px] font-normal" numberOfLines={1}>
             Detected: {dayjs(detected_at).format("D/M/YYYY, h:mm A")}
           </Text>
-          <Text className="text-primary text-[14px] font-normal leading-[22px]">Location: {location}</Text>
+          <Text className="text-primary text-[14px] font-normal leading-[22px]" numberOfLines={1}>
+            Location: {location}
+          </Text>
         </View>
       </View>
       <Image source={icons.arrowRight} className="w-[24px] h-[24px]" />

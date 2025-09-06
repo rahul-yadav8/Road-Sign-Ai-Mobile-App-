@@ -8,6 +8,7 @@ import { useRouter } from "expo-router";
 import React, { useEffect, useState } from "react";
 import { Text, TouchableOpacity, View } from "react-native";
 import { KeyboardAwareScrollView } from "react-native-keyboard-aware-scroll-view";
+import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
 import Toast from "react-native-toast-message";
 
 const LoginScreen = () => {
@@ -18,6 +19,8 @@ const LoginScreen = () => {
     password: "",
   });
   const router = useRouter();
+
+  const insets = useSafeAreaInsets();
 
   const handleLogin = async () => {
     if (formData.email === "" || formData.password === "") {
@@ -75,89 +78,96 @@ const LoginScreen = () => {
   }, []);
 
   return (
-    <KeyboardAwareScrollView
-      contentContainerStyle={{ flexGrow: 1 }}
-      enableOnAndroid={true}
-      extraScrollHeight={50}
-      keyboardOpeningTime={0}
-    >
-      <View className="bg-[#fff] h-full flex-1 px-[18px] flex-col justify-between">
-        <View>
-          {/* logo header section */}
-          <LogoHeader />
-          <View className="mt-[36px] gap-[24px]">
-            {/* get started section */}
-            <View className="flex gap-[13.7px]">
-              <Text className="text-[#1A1C1E] text-[36px] font-bold text-center leading-[130%] tracking-[-0.72px]">
-                Get Started now
-              </Text>
-              <Text className="text-[12px] text-[#6C7278] font-normal leading-[150%] tracking-[-0.12px] text-center">
-                Create an account to explore about our app
-              </Text>
-            </View>
-            {/* signup and login section */}
-            <View className="flex-row justify-between p-[2.26px] items-center bg-[#F5F6F9] border-[1.148px] border-[rgba(239,240,246,0.5)]">
-              <TouchableOpacity
-                onPress={hadleSignToggle}
-                className="flex-1 justify-center items-center w-[184px] h-[36px]"
-              >
-                <Text className="text-[#232447] text-[16px] font-normal leading-[150%] tracking-[-0.32px]">
-                  Sign up
+    <SafeAreaView style={{ flex: 1, backgroundColor: "#fff" }}>
+      <KeyboardAwareScrollView
+        contentContainerStyle={{ flexGrow: 1 }}
+        enableOnAndroid={true}
+        extraScrollHeight={50}
+        keyboardOpeningTime={0}
+      >
+        <View className="bg-[#fff] h-full flex-1 px-[18px] flex-col justify-between">
+          <View>
+            {/* logo header section */}
+            <LogoHeader />
+            <View className="mt-[36px] gap-[24px]">
+              {/* get started section */}
+              <View className="flex gap-[13.7px]">
+                <Text className="text-[#1A1C1E] text-[36px] font-bold text-center leading-[130%] tracking-[-0.72px]">
+                  Get Started now
                 </Text>
-              </TouchableOpacity>
-              <TouchableOpacity className="flex-1 justify-center items-center bg-[#fff] rounded-[6.8px] w-[184px] h-[36px]">
-                <Text className="text-[#232447] text-[16px] font-normal leading-[150%] tracking-[-0.32px]">
-                  login
+                <Text className="text-[12px] text-[#6C7278] font-normal leading-[150%] tracking-[-0.12px] text-center">
+                  Create an account to explore about our app
                 </Text>
-              </TouchableOpacity>
-            </View>
-            {/* Form Section */}
-            <View className="flex flex-col gap-[18.3px]">
-              <InputField
-                placeholder="Email"
-                value={formData.email}
-                onChangeText={(text: string) => setFormData({ ...formData, email: text })}
-                label="Email"
-                isPasswordShow={false}
-                keyboardType="email-address"
-              />
-              <InputField
-                placeholder="******"
-                value={formData.password}
-                onChangeText={(text: string) => setFormData({ ...formData, password: text })}
-                label="Password"
-                isPasswordShow={true}
-              />
+              </View>
+              {/* signup and login section */}
+              <View className="flex-row justify-between p-[2.26px] items-center bg-[#F5F6F9] border-[1.148px] border-[rgba(239,240,246,0.5)]">
+                <TouchableOpacity
+                  onPress={hadleSignToggle}
+                  className="flex-1 justify-center items-center w-[184px] h-[36px]"
+                >
+                  <Text className="text-[#232447] text-[16px] font-normal leading-[150%] tracking-[-0.32px]">
+                    Sign Up
+                  </Text>
+                </TouchableOpacity>
+                <TouchableOpacity className="flex-1 justify-center items-center bg-[#fff] rounded-[6.8px] w-[184px] h-[36px]">
+                  <Text className="text-[#232447] text-[16px] font-normal leading-[150%] tracking-[-0.32px]">
+                    Login In
+                  </Text>
+                </TouchableOpacity>
+              </View>
+              {/* Form Section */}
+              <View className="flex flex-col gap-[18.3px]">
+                <InputField
+                  placeholder="Email"
+                  value={formData.email}
+                  onChangeText={(text: string) => setFormData({ ...formData, email: text })}
+                  label="Email"
+                  isPasswordShow={false}
+                  keyboardType="email-address"
+                />
+                <InputField
+                  placeholder="******"
+                  value={formData.password}
+                  onChangeText={(text: string) => setFormData({ ...formData, password: text })}
+                  label="Password"
+                  isPasswordShow={true}
+                />
 
-              {/* forgot password section */}
+                {/* forgot password section */}
 
-              <View className="flex-row justify-between items-center">
-                <View className="flex-row items-center gap-1">
-                  <Checkbox
-                    value={isChecked}
-                    onValueChange={setChecked}
-                    style={{ width: 15, height: 15 }}
-                    color={isChecked ? "#007AFF" : undefined}
-                  />
-                  <Text className="text-[#6C7278] text-[12px] font-normal">Remember me</Text>
+                <View className="flex-row justify-between items-center">
+                  <View className="flex-row items-center gap-1">
+                    <Checkbox
+                      value={isChecked}
+                      onValueChange={setChecked}
+                      style={{ width: 15, height: 15 }}
+                      color={isChecked ? "#007AFF" : undefined}
+                    />
+                    <Text className="text-[#6C7278] text-[12px] font-normal">Remember me</Text>
+                  </View>
+                  <Text className="text-[12px] font-normal text-[#565656] ">Forgot Password ?</Text>
                 </View>
-                <Text className="text-[12px] font-normal text-[#565656] ">Forgot Password ?</Text>
+              </View>
+              {/* Button Section */}
+              <View className="mt-[7.5px]">
+                <CustomButton title="Login" onPress={handleLogin} isLoading={isLoading} />
               </View>
             </View>
-            {/* Button Section */}
-            <View className="mt-[7.5px]">
-              <CustomButton title="Login" onPress={handleLogin} isLoading={isLoading} />
-            </View>
+          </View>
+          {/* term and condition section */}
+          <View>
+            <Text
+              className="text-[14px] font-normal text-[#6C7278] text-center"
+              style={{ marginBottom: insets.bottom + 20 }}
+            >
+              By signing up, you agree to the{" "}
+              <Text className="text-center font-bold text-[#111827]">Terms of Service</Text> and{" "}
+              <Text className="text-center font-bold text-[#111827]">Data Processing Agreement</Text>
+            </Text>
           </View>
         </View>
-        {/* term and condition section */}
-        <Text className="text-[14px] font-normal text-[#6C7278] text-center mb-[56px]">
-          By signing up, you agree to the{" "}
-          <Text className="text-center font-bold text-[#111827]">Terms of Service</Text> and{" "}
-          <Text className="text-center font-bold text-[#111827]">Data Processing Agreement</Text>
-        </Text>
-      </View>
-    </KeyboardAwareScrollView>
+      </KeyboardAwareScrollView>
+    </SafeAreaView>
   );
 };
 

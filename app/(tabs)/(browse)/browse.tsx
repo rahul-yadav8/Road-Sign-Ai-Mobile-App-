@@ -62,6 +62,13 @@ const BrowseScreen = () => {
     getcategoryHandler();
   }, []);
 
+  const capitalizeEachWord = (str: string) => {
+    return str
+      .toLowerCase()
+      .split(" ")
+      .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
+      .join(" ");
+  };
   return (
     <View className="px-[18px] bg-[#fff] pb-[90px] h-full">
       {/* top header */}
@@ -111,7 +118,7 @@ const BrowseScreen = () => {
                     currentFilter === item ? "text-white" : "text-black"
                   }`}
                 >
-                  {item}
+                  {capitalizeEachWord(item || "")}
                 </Text>
               </TouchableOpacity>
             )}
