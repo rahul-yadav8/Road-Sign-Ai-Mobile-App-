@@ -46,7 +46,7 @@ const tabScreens = [
   },
 ];
 
-const _layout = () => {
+const TabLayout = () => {
   return (
     <UserDataProvider>
       <Tabs
@@ -81,4 +81,4 @@ const _layout = () => {
   );
 };
 
-export default _layout;
+export default TabLayout;

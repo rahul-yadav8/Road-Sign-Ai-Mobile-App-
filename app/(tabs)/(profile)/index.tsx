@@ -8,7 +8,7 @@ import React, { useEffect, useState } from "react";
 import { Image, ImageBackground, Text, TouchableOpacity, View } from "react-native";
 import Toast from "react-native-toast-message";
 
-const profile = () => {
+const ProfileScreen = () => {
   const router = useRouter();
   const [showLogoutModal, setShowLogoutModal] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
@@ -159,4 +159,4 @@ const profile = () => {
   );
 };
 
-export default profile;
+export default ProfileScreen;

@@ -101,28 +101,44 @@ const BrowseScreen = () => {
         {!loading && getCategory.length === 0 && <Text>No categories available.</Text>}
 
         {!loading && getCategory.length > 0 && (
-          <FlatList
-            data={getCategory}
-            keyExtractor={(item, index) => index.toString()}
-            horizontal
-            showsHorizontalScrollIndicator={false}
-            ItemSeparatorComponent={() => <View style={{ width: 15 }} />}
-            renderItem={({ item }) => (
-              <TouchableOpacity
-                className={`px-3 flex justify-center items-center h-[30px] rounded-[6px] border
-                ${currentFilter === item ? "bg-[#E53935] border-[#E53935]" : "border-gray-300"}`}
-                onPress={() => (setCurrentFilter(item), filterBasedOnCategoryHandler(item))}
+          <View className="flex-row items-center justify-between gap-[15px]">
+            <TouchableOpacity
+              className={`px-3 flex justify-center items-center h-[30px] rounded-[6px] border
+                ${currentFilter === "All" ? "bg-[#E53935] border-[#E53935]" : "border-gray-300"}`}
+              onPress={() => (setCurrentFilter("All"), filterBasedOnCategoryHandler("All"))}
+            >
+              <Text
+                className={`text-primary font-medium text-[14px] ${
+                  currentFilter === "All" ? "text-white" : "text-black"
+                }`}
               >
-                <Text
-                  className={`text-primary font-medium text-[14px] ${
-                    currentFilter === item ? "text-white" : "text-black"
-                  }`}
+                All
+              </Text>
+            </TouchableOpacity>
+
+            <FlatList
+              data={getCategory}
+              keyExtractor={(item, index) => index.toString()}
+              horizontal
+              showsHorizontalScrollIndicator={false}
+              ItemSeparatorComponent={() => <View style={{ width: 15 }} />}
+              renderItem={({ item }) => (
+                <TouchableOpacity
+                  className={`px-3 flex justify-center items-center h-[30px] rounded-[6px] border
+                ${currentFilter === item ? "bg-[#E53935] border-[#E53935]" : "border-gray-300"}`}
+                  onPress={() => (setCurrentFilter(item), filterBasedOnCategoryHandler(item))}
                 >
-                  {capitalizeEachWord(item || "")}
-                </Text>
-              </TouchableOpacity>
-            )}
-          />
+                  <Text
+                    className={`text-primary font-medium text-[14px] ${
+                      currentFilter === item ? "text-white" : "text-black"
+                    }`}
+                  >
+                    {capitalizeEachWord(item || "")}
+                  </Text>
+                </TouchableOpacity>
+              )}
+            />
+          </View>
         )}
       </View>
 

@@ -1,8 +1,8 @@
 import { Stack } from "expo-router";
 import React from "react";
 
-const _layout = () => {
+const BrowseLayout = () => {
   return <Stack screenOptions={{ headerShown: false }} />;
 };
 
-export default _layout;
+export default BrowseLayout;

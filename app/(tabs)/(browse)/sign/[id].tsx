@@ -3,7 +3,7 @@ import { useLocalSearchParams, useRouter } from "expo-router";
 import React from "react";
 import { Image, ImageBackground, ScrollView, Text, TouchableOpacity, View } from "react-native";
 
-const signDetail = () => {
+const SignDetail = () => {
   const { id, title, image, description } = useLocalSearchParams();
   const router = useRouter();
 
@@ -44,4 +44,4 @@ const signDetail = () => {
   );
 };
 
-export default signDetail;
+export default SignDetail;

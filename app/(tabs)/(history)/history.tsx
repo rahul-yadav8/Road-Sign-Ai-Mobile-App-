@@ -6,7 +6,7 @@ import { useRouter } from "expo-router";
 import React from "react";
 import { FlatList, Image, Text, TouchableOpacity, View } from "react-native";
 
-const history = () => {
+const HistoryScreen = () => {
   const { historyData } = useUserData();
   const router = useRouter();
 
@@ -37,4 +37,4 @@ const history = () => {
   );
 };
 
-export default history;
+export default HistoryScreen;

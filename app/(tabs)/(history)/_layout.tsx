@@ -1,8 +1,8 @@
 import { Stack } from "expo-router";
 import React from "react";
 
-const _layout = () => {
+const HistoryLayout = () => {
   return <Stack screenOptions={{ headerShown: false }} />;
 };
 
-export default _layout;
+export default HistoryLayout;

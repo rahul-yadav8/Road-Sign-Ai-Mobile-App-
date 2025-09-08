@@ -1,7 +1,7 @@
 import { Stack } from "expo-router";
 import React from "react";
 
-const _layout = () => {
+const AuthLayout = () => {
   return (
     <Stack>
       {/* <Stack.Screen name="splash" options={{ headerShown: false }} /> */}
@@ -11,4 +11,4 @@ const _layout = () => {
   );
 };
 
-export default _layout;
+export default AuthLayout;

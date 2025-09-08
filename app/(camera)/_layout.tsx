@@ -2,7 +2,7 @@ import { UserDataProvider } from "@/context/UserDataProvider";
 import { Stack } from "expo-router";
 import React from "react";
 
-const _layout = () => {
+const CameraLayout = () => {
   return (
     <UserDataProvider>
       <Stack screenOptions={{ headerShown: false }} />
@@ -10,4 +10,4 @@ const _layout = () => {
   );
 };
 
-export default _layout;
+export default CameraLayout;

@@ -4,7 +4,7 @@ import { useRouter } from "expo-router";
 import React from "react";
 import { Image, Pressable, Text, View } from "react-native";
 
-const helpScreen = () => {
+const HelpScreen = () => {
   const router = useRouter();
 
   return (
@@ -26,4 +26,4 @@ const helpScreen = () => {
   );
 };
 
-export default helpScreen;
+export default HelpScreen;
