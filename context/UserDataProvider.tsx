@@ -1,4 +1,6 @@
+import { User, UserProfile } from "@/interfaces/interfaces";
 import _http from "@/utils/_http";
+import _httpAuth from "@/utils/_httpAuth";
 import { createContext, ReactNode, useContext, useEffect, useState } from "react";
 import Toast from "react-native-toast-message";
 interface UserDataContextType {
@@ -10,6 +12,10 @@ interface UserDataContextType {
   fetchHistoryData: () => Promise<void>;
   fetchSignData: () => Promise<void>;
   loading: boolean;
+  userDetails: User | null;
+  fetchProfileData: () => void;
+  getuserDetails: () => void;
+  responseData: UserProfile | null;
 }
 
 interface UserDataProviderProps {
@@ -28,7 +34,44 @@ export const UserDataProvider = ({ children }: UserDataProviderProps) => {
   const [isUploading, setIsUploading] = useState(false);
   const [loadingCount, setLoadingCount] = useState(0);
   const loading = loadingCount > 0;
+  const [userDetails, setUserDetails] = useState<User | null>(null);
+  const [responseData, setResponseData] = useState<UserProfile | null>(null);
 
+  // fetch profile data with me api
+
+  const fetchProfileData = async () => {
+    try {
+      const response = await _httpAuth.get(`/api/user/me`);
+      const responseData = response.data;
+      setResponseData(responseData);
+    } catch (err: any) {
+      console.log(err);
+      const detail: string | undefined = err?.response?.data?.detail;
+      Toast.show({
+        type: "error",
+        text1: detail,
+        visibilityTime: 1500,
+      });
+    }
+  };
+
+  // to get the profile details
+  const getuserDetails = async () => {
+    try {
+      const res = await _httpAuth.get(`/api/user/self-permissions`);
+      setUserDetails(res?.data?.user);
+    } catch (err: any) {
+      console.log(err);
+      const detail: string | undefined = err?.response?.data?.detail;
+      Toast.show({
+        type: "error",
+        text1: detail,
+        visibilityTime: 1500,
+      });
+    }
+  };
+
+  // to get the history of images which recently uploaded
   const fetchHistoryData = async () => {
     setLoadingCount((c) => c + 1);
     try {
@@ -47,6 +90,7 @@ export const UserDataProvider = ({ children }: UserDataProviderProps) => {
     }
   };
 
+  // to get the browse data
   const fetchSignData = async () => {
     setLoadingCount((c) => c + 1);
     try {
@@ -79,6 +123,7 @@ export const UserDataProvider = ({ children }: UserDataProviderProps) => {
     const init = async () => {
       await fetchHistoryData();
       await fetchSignData();
+      await getuserDetails();
     };
     init();
   }, []);
@@ -94,6 +139,10 @@ export const UserDataProvider = ({ children }: UserDataProviderProps) => {
         fetchHistoryData,
         fetchSignData,
         loading,
+        userDetails,
+        fetchProfileData,
+        getuserDetails,
+        responseData,
       }}
     >
       {children}

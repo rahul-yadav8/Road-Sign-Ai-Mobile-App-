@@ -13,7 +13,7 @@ const DetailScreen = () => {
         <TouchableOpacity onPress={() => router.back()} className=" justify-center items-center">
           <Image source={icons.arrowLeft} className="w-[24px] h-[24px]" />
         </TouchableOpacity>
-        <Text className="text-primary text-[26px] font-semibold leading-[22px]">History</Text>
+        <Text className="text-primary text-[26px] font-semibold">History</Text>
       </View>
 
       <ScrollView

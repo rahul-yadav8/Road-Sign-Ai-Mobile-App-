@@ -1,6 +1,7 @@
 import LogoutModal from "@/components/Modals/LogoutModal";
 import { icons } from "@/constants/icons";
 import { images } from "@/constants/images";
+import { useUserData } from "@/context/UserDataProvider";
 import _httpAuth from "@/utils/_httpAuth";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { useRouter } from "expo-router";
@@ -18,25 +19,24 @@ const ProfileScreen = () => {
     email: "",
   });
   const [image, setImage] = useState<string | null>(null);
+  const { userDetails, getuserDetails } = useUserData();
 
   useEffect(() => {
     const fetchUserData = async () => {
-      const user = await AsyncStorage.getItem("user");
-      if (user) {
-        const userData = JSON.parse(user);
+      if (userDetails) {
         setFormData({
-          firstName: userData.first_name || "",
-          lastName: userData.last_name || "",
-          email: userData.email || "",
+          firstName: userDetails?.first_name || "",
+          lastName: userDetails?.last_name || "",
+          email: userDetails?.email || "",
         });
-        setImage(userData.profile_picture || null);
+        setImage(userDetails?.profile_picture || null);
       } else {
         setFormData({ firstName: "", lastName: "", email: "" });
         setImage(null);
       }
     };
     fetchUserData();
-  }, []);
+  }, [userDetails]);
 
   const handleLogout = async () => {
     setIsLoading(true);
@@ -75,15 +75,18 @@ const ProfileScreen = () => {
 
   return (
     <View className="bg-[#fff] h-full px-[18px] pb-[90px] gap-[20px]">
-      <Text className="text-[#181D27] text-[23px] font-bold leading-[22px]">profile</Text>
+      <Text className="text-[#181D27] text-[23px] font-bold ">profile</Text>
       <View className="bg-[#E53935] rounded-[12px] flex flex-row items-center p-[24px] gap-[13px] shadow-black shadow-md">
-        <Image source={images.UserImage} className="w-[60px] h-[60px] rounded-full" />
-        <View>
-          <Text className="text-[#fff] text-[16px] font-bold leading-[22px]">
+        <Image
+          source={image ? { uri: image } : images.UserImage}
+          className="w-[60px] h-[60px] rounded-full"
+        />
+        <View className=" flex-1">
+          <Text className="text-[#fff] text-[16px] font-bold ">
             {" "}
             {`${formData.firstName} ${formData.lastName}`}{" "}
           </Text>
-          <Text className="text-[#D7D7D7] text-[12px] font-normal leading-[22px]"> {formData.email}</Text>
+          <Text className="text-[#D7D7D7] text-[12px] font-normal "> {formData.email}</Text>
         </View>
       </View>
       <View className="shadow-black shadow-md bg-white rounded-lg px-[18px] py-[28px] gap-[28px]">

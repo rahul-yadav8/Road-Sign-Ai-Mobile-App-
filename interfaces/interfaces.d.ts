@@ -44,6 +44,7 @@ interface inputBoxProp {
   label?: string;
   keyboardType?: "default" | "email-address" | "numeric" | "phone-pad";
   readOnly?: boolean;
+  maxLength?: number;
 }
 
 interface phoneInputProp {
@@ -56,6 +57,7 @@ interface CustomButtonProp {
   title: string;
   onPress?: () => void;
   isLoading?: boolean;
+  disabled?: boolean;
 }
 
 interface previewPropType {
@@ -63,4 +65,26 @@ interface previewPropType {
   isUploading: boolean;
   cancelPreview: () => void;
   confirmPicture: () => void;
+}
+
+// inner user object
+export interface User {
+  id: string;
+  email: string;
+  first_name: string;
+  last_name: string;
+  profile_picture: string;
+}
+
+export interface UserProfile {
+  id: string;
+  is_active: boolean;
+  created_at: string;
+  updated_at: string;
+  first_name: string;
+  last_name: string;
+  email: string;
+  last_login: string | null;
+  is_superuser: boolean;
+  is_admin: boolean;
 }

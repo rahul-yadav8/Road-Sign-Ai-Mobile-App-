@@ -111,7 +111,7 @@ const LoginScreen = () => {
                 </TouchableOpacity>
                 <TouchableOpacity className="flex-1 justify-center items-center bg-[#fff] rounded-[6.8px] w-[184px] h-[36px]">
                   <Text className="text-[#232447] text-[16px] font-normal leading-[150%] tracking-[-0.32px]">
-                    Login In
+                    Login
                   </Text>
                 </TouchableOpacity>
               </View>
@@ -145,7 +145,7 @@ const LoginScreen = () => {
                     />
                     <Text className="text-[#6C7278] text-[12px] font-normal">Remember me</Text>
                   </View>
-                  <Text className="text-[12px] font-normal text-[#565656] ">Forgot Password ?</Text>
+                  {/* <Text className="text-[12px] font-normal text-[#565656] ">Forgot Password ?</Text> */}
                 </View>
               </View>
               {/* Button Section */}
