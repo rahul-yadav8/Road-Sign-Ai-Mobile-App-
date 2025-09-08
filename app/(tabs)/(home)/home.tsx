@@ -180,7 +180,7 @@ export default function Home() {
       showsVerticalScrollIndicator={false}
       contentContainerStyle={{ minHeight: "100%", paddingBottom: 90, backgroundColor: "#fff" }}
     >
-      <View className="gap-[32px] flex-1 px-[38px]">
+      <View className="gap-[32px] flex-1 px-[18px]">
         {/* header section */}
         <View className="flex-row justify-between py-[6px]">
           <View className="flex flex-col justify-center items-start gap-[8px]">

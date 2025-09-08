@@ -1,10 +1,10 @@
 {
   "expo": {
-    "name": "Road-sign-ai",
+    "name": "Road Sign AI",
     "slug": "Road-sign-ai",
     "version": "1.0.0",
     "orientation": "portrait",
-    "icon": "./assets/images/road-sign-logo.png",
+    "icon": "./assets/images/mainLogo.png",
     "scheme": "roadsignai",
     "userInterfaceStyle": "automatic",
     "newArchEnabled": true,
@@ -13,7 +13,7 @@
     },
     "android": {
       "adaptiveIcon": {
-        "foregroundImage": "./assets/images/road-sign-logo.png",
+        "foregroundImage": "./assets/images/mainLogo.png",
         "backgroundColor": "#ffffff"
       },
       "edgeToEdgeEnabled": true,

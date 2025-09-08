@@ -101,9 +101,7 @@ const profile = () => {
               make changes to your Account
             </Text>
           </View>
-          <TouchableOpacity>
-            <Image source={icons.chevronRight} className="w-[24px] h-[24px]" tintColor="#ABABAB" />
-          </TouchableOpacity>
+          <Image source={icons.chevronRight} className="w-[24px] h-[24px]" tintColor="#ABABAB" />
         </TouchableOpacity>
         {/* logout section */}
         <TouchableOpacity
@@ -119,9 +117,7 @@ const profile = () => {
               Further secure your account for safety
             </Text>
           </View>
-          <TouchableOpacity>
-            <Image source={icons.chevronRight} className="w-[24px] h-[24px]" tintColor="#ABABAB" />
-          </TouchableOpacity>
+          <Image source={icons.chevronRight} className="w-[24px] h-[24px]" tintColor="#ABABAB" />
         </TouchableOpacity>
       </View>
       <View>
@@ -138,20 +134,19 @@ const profile = () => {
             <Text className="text-[#181D27] font-medium leading-[22px] text-[15px] flex-1">
               Help & Support
             </Text>
-            <TouchableOpacity>
-              <Image source={icons.chevronRight} className="w-[24px] h-[24px]" tintColor="#ABABAB" />
-            </TouchableOpacity>
+            <Image source={icons.chevronRight} className="w-[24px] h-[24px]" tintColor="#ABABAB" />
           </TouchableOpacity>
           {/* about app section */}
-          <View className=" flex-row items-center gap-[16px] justify-between">
+          <TouchableOpacity
+            className=" flex-row items-center gap-[16px] justify-between"
+            onPress={() => router.push("/about")}
+          >
             <ImageBackground className="w-[45px] h-[45px] flex justify-center items-center rounded-full bg-[#f5f2f2]">
               <Image source={icons.heart} className="w-[22px] h-[22px]" />
             </ImageBackground>
             <Text className="text-[#181D27] font-medium leading-[22px] text-[15px] flex-1">About App</Text>
-            <TouchableOpacity>
-              <Image source={icons.chevronRight} className="w-[24px] h-[24px]" tintColor="#ABABAB" />
-            </TouchableOpacity>
-          </View>
+            <Image source={icons.chevronRight} className="w-[24px] h-[24px]" tintColor="#ABABAB" />
+          </TouchableOpacity>
         </View>
       </View>
       <LogoutModal
