@@ -17,7 +17,10 @@
         "backgroundColor": "#ffffff"
       },
       "edgeToEdgeEnabled": true,
-      "permissions": ["android.permission.CAMERA", "android.permission.RECORD_AUDIO"],
+      "permissions": [
+        "android.permission.CAMERA",
+        "android.permission.RECORD_AUDIO"
+      ],
       "package": "com.rahul8a.Roadsignai"
     },
     "web": {
@@ -51,7 +54,7 @@
     "extra": {
       "router": {},
       "eas": {
-        "projectId": "c1423a06-f779-4db0-a7ea-1e25cac2ffef"
+        "projectId": "abe7112e-e224-481f-8452-c391eaf541f9"
       }
     },
     "owner": "rahul8a"
