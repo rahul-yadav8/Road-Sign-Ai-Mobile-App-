@@ -1,6 +1,7 @@
 import { useUserData } from "@/context/UserDataProvider";
 import _http from "@/utils/_http";
 import { AntDesign, Feather, FontAwesome6 } from "@expo/vector-icons";
+import Slider from "@react-native-community/slider";
 import { Camera, CameraView, useCameraPermissions } from "expo-camera";
 import * as Location from "expo-location";
 import { useRouter } from "expo-router";
@@ -16,6 +17,7 @@ export default function CameraScreen() {
   const [torchOn, setTorchOn] = useState<boolean>(false);
   const [previewUri, setPreviewUri] = useState<string | null>(null);
   const [location, setLocation] = useState<string | null>(null);
+  const [zoom, setZoom] = useState(0);
 
   const { startUpload, finishUpload, isUploading } = useUserData();
 
@@ -171,6 +173,7 @@ export default function CameraScreen() {
             facing={facing}
             enableTorch={torchOn}
             autofocus="on"
+            zoom={zoom}
           />
 
           {/* Top bar */}
@@ -184,6 +187,17 @@ export default function CameraScreen() {
           </View>
 
           {/* Bottom bar */}
+          <Slider
+            style={styles.slider}
+            minimumValue={0}
+            maximumValue={1}
+            value={zoom}
+            onValueChange={(val: any) => setZoom(val)}
+            minimumTrackTintColor="#FFD700"
+            maximumTrackTintColor="#888888"
+            thumbTintColor="#FFFFFF"
+          />
+
           <View style={styles.bottomBar}>
             <Pressable onPress={() => router.back()}>
               <Text style={{ color: "white", fontSize: 16 }}>Cancel</Text>
@@ -222,6 +236,12 @@ export default function CameraScreen() {
 }
 
 const styles = StyleSheet.create({
+  slider: {
+    position: "absolute",
+    bottom: 170,
+    width: "50%",
+    alignSelf: "center",
+  },
   topBar: {
     position: "absolute",
     top: 40,
