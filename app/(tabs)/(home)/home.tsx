@@ -238,7 +238,11 @@ export default function Home() {
                   onPress={() => router.push("/camera")}
                   className="flex-1 bg-[#E53935] py-2 px-3 h-[38px] rounded-[8px] justify-center items-center"
                 >
-                  <Text className="text-white text-base font-normal" numberOfLines={1}>
+                  <Text
+                    className="text-white text-base font-normal flex-shrink"
+                    numberOfLines={1}
+                    adjustsFontSizeToFit
+                  >
                     Open Camera
                   </Text>
                 </TouchableOpacity>
@@ -247,7 +251,11 @@ export default function Home() {
                   onPress={pickImage}
                   className="flex-1 bg-transparent py-2 px-3 h-[38px] rounded-[8px] justify-center items-center border border-[#BBCBD8]"
                 >
-                  <Text className="text-black text-base font-normal" numberOfLines={1}>
+                  <Text
+                    className="text-black text-base font-normal flex-shrink"
+                    numberOfLines={1}
+                    adjustsFontSizeToFit
+                  >
                     Upload Image
                   </Text>
                 </TouchableOpacity>

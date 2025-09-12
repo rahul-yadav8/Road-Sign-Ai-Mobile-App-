@@ -8,6 +8,14 @@ import { Image, Text, TouchableOpacity, View } from "react-native";
 const HistoryCard = ({ name, id, image_url, description, detected_at, location }: historyProps) => {
   const router = useRouter();
 
+  const capitalizeEachWord = (str: string) => {
+    return str
+      .toLowerCase()
+      .split(" ")
+      .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
+      .join(" ");
+  };
+
   return (
     <TouchableOpacity
       onPress={() =>
@@ -28,7 +36,7 @@ const HistoryCard = ({ name, id, image_url, description, detected_at, location }
       <Image source={{ uri: image_url?.replace(/\\/g, "/") }} className="w-[72px] h-[72px] rounded-lg" />
       <View className="gap-4 flex-1">
         <Text className="text-primary text-[18px] font-semibold " numberOfLines={1}>
-          {name}
+          {capitalizeEachWord(name || "")}
         </Text>
         <View className="gap-2">
           <Text className="text-primary text-[14px] font-normal" numberOfLines={1}>
@@ -39,7 +47,6 @@ const HistoryCard = ({ name, id, image_url, description, detected_at, location }
           </Text>
         </View>
       </View>
-      {/* <Image source={icons.arrowRight} className="w-[24px] h-[24px]" /> */}
       <ArrowRight size={24} color="#364B5D" strokeWidth={1} />
     </TouchableOpacity>
   );

@@ -17,10 +17,12 @@ const RecentActivityCard = ({
       </ImageBackground>
 
       <View className="flex-1">
-        <Text className="text-primary text-base" numberOfLines={1} ellipsizeMode="tail">
+        <Text className="text-primary text-base flex-shrink" numberOfLines={1} adjustsFontSizeToFit>
           {recentActivityTitle}
         </Text>
-        <Text className="text-primary text-2xl font-semibold">{recentActivityCount}</Text>
+        <Text className="text-primary text-2xl font-semibold " adjustsFontSizeToFit>
+          {recentActivityCount}
+        </Text>
       </View>
     </View>
   );
