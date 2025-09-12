@@ -1,12 +1,11 @@
 import InputBox from "@/components/CustomInputFields/InputBox";
 import CustomButton from "@/components/UI/CustomButton";
-import { icons } from "@/constants/icons";
 import { images } from "@/constants/images";
 import { useUserData } from "@/context/UserDataProvider";
 import _httpAuth from "@/utils/_httpAuth";
 import * as ImagePicker from "expo-image-picker";
 import { useRouter } from "expo-router";
-import { Camera } from "lucide-react-native";
+import { ArrowLeft, Camera } from "lucide-react-native";
 import React, { useEffect, useState } from "react";
 import { Image, Pressable, Text, TouchableOpacity, View } from "react-native";
 import Toast from "react-native-toast-message";
@@ -138,7 +137,8 @@ const MyAccount = () => {
       {/* header */}
       <View className="relative justify-center items-center mb-[24px]">
         <Pressable onPress={() => router.back()} className="p-[8px] rounded-[8px] absolute left-0">
-          <Image source={icons.arrowLeft} className=" flex justify-start absolute left-0" tintColor="black" />
+          {/* <Image source={icons.arrowLeft} className=" flex justify-start absolute left-0" tintColor="black" /> */}
+          <ArrowLeft size={24} color="#364B5D" strokeWidth={1} />
         </Pressable>
         <Text className="text-[#181D27] text-[16px] font-medium leading-[22px] ">Bio-data</Text>
       </View>

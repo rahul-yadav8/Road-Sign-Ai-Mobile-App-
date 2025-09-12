@@ -1,8 +1,8 @@
-import { icons } from "@/constants/icons";
 import dayjs from "dayjs";
 import { useLocalSearchParams, useRouter } from "expo-router";
+import { ArrowLeft } from "lucide-react-native";
 import React from "react";
-import { Image, ImageBackground, ScrollView, Text, TouchableOpacity, View } from "react-native";
+import { ImageBackground, ScrollView, Text, TouchableOpacity, View } from "react-native";
 
 const DetailScreen = () => {
   const { id, title, image, description, location, detected_at } = useLocalSearchParams();
@@ -11,7 +11,7 @@ const DetailScreen = () => {
     <View className="px-[18px] flex-1 bg-[#fff]">
       <View className="flex-row gap-4">
         <TouchableOpacity onPress={() => router.back()} className=" justify-center items-center">
-          <Image source={icons.arrowLeft} className="w-[24px] h-[24px]" />
+          <ArrowLeft size={24} color="#364B5D" strokeWidth={1} />
         </TouchableOpacity>
         <Text className="text-primary text-[26px] font-semibold">History</Text>
       </View>

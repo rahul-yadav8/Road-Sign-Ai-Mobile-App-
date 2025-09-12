@@ -2,17 +2,17 @@ import { icons } from "@/constants/icons";
 import { UserDataProvider } from "@/context/UserDataProvider";
 import { Tabs } from "expo-router";
 import React from "react";
-import { Image, Text, View } from "react-native";
+import { Text, View } from "react-native";
 
-const TabIcon = ({ icon, title, focused }: any) => {
+const TabIcon = ({ icon: Icon, title, focused }: any) => {
   const tintColor = focused ? "#FF0000" : "#9BB2C5";
   const textColor = focused ? "#FF0000" : "#364B5D";
 
   return (
     <View className="flex justify-center items-center w-[112px] min-h-[60px] mt-10">
-      <Image source={icon} className="w-[31px] h-[31px]" style={{ tintColor }} />
+      <Icon width={31.3} height={31.3} stroke={tintColor} />
       <Text
-        className="font-[12px] mt-[4px]"
+        className="text-[15.2px] mt-[4px] font-normal"
         style={{
           color: textColor,
         }}
@@ -27,22 +27,22 @@ const tabScreens = [
   {
     name: "(home)",
     title: "Home",
-    icon: icons.home,
+    icon: icons.homeTabIcon,
   },
   {
     name: "(browse)",
     title: "Browse",
-    icon: icons.search,
+    icon: icons.searchBar,
   },
   {
     name: "(history)",
     title: "History",
-    icon: icons.history,
+    icon: icons.historyTabIcon,
   },
   {
     name: "(profile)",
     title: "Profile",
-    icon: icons.person,
+    icon: icons.profileTabIcon,
   },
 ];
 

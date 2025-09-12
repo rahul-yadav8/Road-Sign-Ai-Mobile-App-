@@ -1,0 +1,31 @@
+<svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect width="32" height="32" fill="#565656"/>
+<g clip-path="url(#clip0_16557_61369)">
+<rect width="440" height="932" transform="translate(-376.035 -864)" fill="white"/>
+<g filter="url(#filter0_d_16557_61369)">
+<rect width="440" height="76.3044" transform="translate(-376.035 -8)" fill="white"/>
+<g clip-path="url(#clip1_16557_61369)">
+<path d="M10.748 9.13048C10.748 10.5142 11.2977 11.8413 12.2762 12.8197C13.2546 13.7982 14.5817 14.3479 15.9654 14.3479C17.3492 14.3479 18.6762 13.7982 19.6547 12.8197C20.6331 11.8413 21.1828 10.5142 21.1828 9.13048C21.1828 7.74674 20.6331 6.41967 19.6547 5.44122C18.6762 4.46277 17.3492 3.91309 15.9654 3.91309C14.5817 3.91309 13.2546 4.46277 12.2762 5.44122C11.2977 6.41967 10.748 7.74674 10.748 9.13048Z" stroke="#9BB2C5" stroke-width="2.6087" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M8.1394 27.3913V24.7826C8.1394 23.3988 8.68909 22.0718 9.66754 21.0933C10.646 20.1149 11.9731 19.5652 13.3568 19.5652H18.5742C19.9579 19.5652 21.285 20.1149 22.2634 21.0933C23.2419 22.0718 23.7916 23.3988 23.7916 24.7826V27.3913" stroke="#9BB2C5" stroke-width="2.6087" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+</g>
+</g>
+<defs>
+<filter id="filter0_d_16557_61369" x="-401.235" y="-35.2" width="490.4" height="126.704" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dy="-2"/>
+<feGaussianBlur stdDeviation="12.6"/>
+<feComposite in2="hardAlpha" operator="out"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0.0491163 0 0 0 0 0.16986 0 0 0 0 0.390884 0 0 0 0.25 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_16557_61369"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_16557_61369" result="shape"/>
+</filter>
+<clipPath id="clip0_16557_61369">
+<rect width="440" height="932" fill="white" transform="translate(-376.035 -864)"/>
+</clipPath>
+<clipPath id="clip1_16557_61369">
+<rect width="31.3043" height="31.3043" fill="white" transform="translate(0.313232)"/>
+</clipPath>
+</defs>
+</svg>

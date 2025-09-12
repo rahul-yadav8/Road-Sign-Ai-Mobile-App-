@@ -1,8 +1,8 @@
 import HistoryCard from "@/components/Cards/HistoryCard";
-import { icons } from "@/constants/icons";
 import { images } from "@/constants/images";
 import { useUserData } from "@/context/UserDataProvider";
 import { useRouter } from "expo-router";
+import { ArrowLeft } from "lucide-react-native";
 import React from "react";
 import { FlatList, Image, Text, TouchableOpacity, View } from "react-native";
 
@@ -11,18 +11,18 @@ const HistoryScreen = () => {
   const router = useRouter();
 
   return (
-    <View style={{ flex: 1, backgroundColor: "#fff" }}>
-      <View className="flex-row items-center gap-4 px-[18px] py-3">
+    <View className="flex-1, bg-[#fff] px-[18px] flex flex-col gap-8">
+      <View className="flex-row items-center gap-4">
         <TouchableOpacity onPress={() => router.push("/home")} className="justify-center items-center">
-          <Image source={icons.arrowLeft} className="w-[24px] h-[24px]" />
+          <ArrowLeft size={24} color="#364B5D" strokeWidth={1} />
         </TouchableOpacity>
-        <Text className="text-primary text-[26px] font-semibold leading-[22px]">History</Text>
+        <Text className="text-primary text-[26px] font-semibold">History</Text>
       </View>
 
       <FlatList
         data={historyData}
         keyExtractor={(item) => item.id.toString()}
-        contentContainerStyle={{ paddingBottom: 90, paddingHorizontal: 18 }}
+        contentContainerStyle={{ paddingBottom: 90 }}
         ItemSeparatorComponent={() => <View style={{ height: 16 }} />}
         renderItem={({ item }) => <HistoryCard {...item} />}
         showsVerticalScrollIndicator={false}

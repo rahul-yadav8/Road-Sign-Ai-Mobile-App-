@@ -1,10 +1,11 @@
+import SearchTabIcon from "@/assets/icons/searchTabIcon.svg";
 import BrowserSignCard from "@/components/Cards/BrowserSignCard";
-import { icons } from "@/constants/icons";
 import { useUserData } from "@/context/UserDataProvider";
 import _http from "@/utils/_http";
 import { Link, useRouter } from "expo-router";
+import { ArrowLeft } from "lucide-react-native";
 import React, { useEffect, useState } from "react";
-import { ActivityIndicator, Dimensions, FlatList, Image, Text, TouchableOpacity, View } from "react-native";
+import { ActivityIndicator, Dimensions, FlatList, Text, TouchableOpacity, View } from "react-native";
 import Toast from "react-native-toast-message";
 
 const BrowseScreen = () => {
@@ -72,20 +73,16 @@ const BrowseScreen = () => {
   return (
     <View className="px-[18px] bg-[#fff] pb-[90px] h-full">
       {/* top header */}
-      <View className="flex-row justify-between">
-        <View className="flex-row gap-4">
+      <View className="flex-row justify-between items-center">
+        <View className="flex-row gap-4 items-center">
           <TouchableOpacity onPress={() => router.back()} className="justify-center items-center">
-            <Image source={icons.arrowLeft} className="w-[24px] h-[24px]" />
+            <ArrowLeft size={24} color="#364B5D" strokeWidth={1} />
           </TouchableOpacity>
 
-          <Text className="text-primary text-[26px] font-semibold leading-[22px]">Browse Signs</Text>
+          <Text className="text-primary text-[26px] font-semibold">Browse Signs</Text>
         </View>
         <Link href="/search">
-          <Image
-            source={icons.search}
-            className="w-[31px] h-[31px]"
-            style={{ width: 31, height: 31, tintColor: "#364B5D" }} // Make sure to use 'style' instead of 'className' if not using Tailwind RN
-          />
+          <SearchTabIcon width={31} height={31} />
         </Link>
       </View>
 

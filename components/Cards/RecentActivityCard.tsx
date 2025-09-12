@@ -1,16 +1,19 @@
 import { RecentActivity } from "@/interfaces/interfaces";
 import React from "react";
-import { Image, ImageBackground, Text, View } from "react-native";
+import { ImageBackground, Text, View } from "react-native";
 
 const RecentActivityCard = ({
   recentActivityImg,
   recentActivityTitle,
   recentActivityCount,
 }: RecentActivity) => {
+  const IconComponent = recentActivityImg;
+
   return (
     <View className="w-[48%] flex-1 h-[74px] flex-row p-3 items-center gap-4 rounded-[10px] bg-[#E8EEF2]">
       <ImageBackground className="bg-[#364B5D] rounded-[6px] w-[32px] h-[32px] p-1 flex justify-center items-center">
-        <Image source={recentActivityImg} className="w-[24px] h-[24px]" tintColor="#fff" />
+        {/* <Image source={recentActivityImg} className="w-[24px] h-[24px]" tintColor="#fff" /> */}
+        <IconComponent width={24} height={24} />
       </ImageBackground>
 
       <View className="flex-1">

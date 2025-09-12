@@ -1,10 +1,12 @@
+import Heart from "@/assets/icons/heart.svg";
+import Notification from "@/assets/icons/notification.svg";
 import LogoutModal from "@/components/Modals/LogoutModal";
-import { icons } from "@/constants/icons";
 import { images } from "@/constants/images";
 import { useUserData } from "@/context/UserDataProvider";
 import _httpAuth from "@/utils/_httpAuth";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { useRouter } from "expo-router";
+import { ChevronRight, LogOut, User } from "lucide-react-native";
 import React, { useEffect, useState } from "react";
 import { Image, ImageBackground, Text, TouchableOpacity, View } from "react-native";
 import Toast from "react-native-toast-message";
@@ -96,15 +98,13 @@ const ProfileScreen = () => {
           onPress={() => router.push("/myaccount")}
         >
           <ImageBackground className="w-[45px] h-[45px] flex justify-center items-center rounded-full bg-[#f5f2f2]">
-            <Image source={icons.person} className="w-[13px] h-[17px]" />
+            <User size={17} />
           </ImageBackground>
           <View className="flex-1">
-            <Text className="text-[#181D27] font-medium leading-[22px] text-[15px]">My Account</Text>
-            <Text className="text-[#ABABAB] font-medium leading-[22px] text-[12px]">
-              make changes to your Account
-            </Text>
+            <Text className="text-[#181D27] font-medium  text-[15px]">My Account</Text>
+            <Text className="text-[#ABABAB] font-medium  text-[12px]">make changes to your Account</Text>
           </View>
-          <Image source={icons.chevronRight} className="w-[24px] h-[24px]" tintColor="#ABABAB" />
+          <ChevronRight size={24} color="#ABABAB" />
         </TouchableOpacity>
         {/* logout section */}
         <TouchableOpacity
@@ -112,19 +112,19 @@ const ProfileScreen = () => {
           onPress={() => setShowLogoutModal(true)}
         >
           <ImageBackground className="w-[45px] h-[45px] flex justify-center items-center rounded-full bg-[#f5f2f2]">
-            <Image source={icons.logout} className="w-[13px] h-[17px]" />
+            <LogOut size={17} />
           </ImageBackground>
           <View className="flex-1">
-            <Text className="text-[#181D27] font-medium leading-[22px] text-[15px]">Log out</Text>
-            <Text className="text-[#ABABAB] font-medium leading-[22px] text-[12px]">
+            <Text className="text-[#181D27] font-medium  text-[15px]">Log out</Text>
+            <Text className="text-[#ABABAB] font-medium  text-[12px]">
               Further secure your account for safety
             </Text>
           </View>
-          <Image source={icons.chevronRight} className="w-[24px] h-[24px]" tintColor="#ABABAB" />
+          <ChevronRight size={24} color="#ABABAB" />
         </TouchableOpacity>
       </View>
       <View>
-        <Text className="text-[#181D27] font-medium leading-[22px] text-[16px] pb-[8px]">More</Text>
+        <Text className="text-[#181D27] font-medium  text-[16px] pb-[8px]">More</Text>
         <View className="shadow-black shadow-md bg-white rounded-lg  px-[18px] py-[28px] gap-[28px]">
           {/* help and support section */}
           <TouchableOpacity
@@ -132,12 +132,11 @@ const ProfileScreen = () => {
             onPress={() => router.push("/help")}
           >
             <ImageBackground className="w-[45px] h-[45px] flex justify-center items-center rounded-full bg-[#f5f2f2]">
-              <Image source={icons.notification} className="w-[22px] h-[22px]" />
+              {/* <Image source={icons.notification} className="w-[22px] h-[22px]" /> */}
+              <Notification width={22} height={22} />
             </ImageBackground>
-            <Text className="text-[#181D27] font-medium leading-[22px] text-[15px] flex-1">
-              Help & Support
-            </Text>
-            <Image source={icons.chevronRight} className="w-[24px] h-[24px]" tintColor="#ABABAB" />
+            <Text className="text-[#181D27] font-medium  text-[15px] flex-1">Help & Support</Text>
+            <ChevronRight size={24} color="#ABABAB" />
           </TouchableOpacity>
           {/* about app section */}
           <TouchableOpacity
@@ -145,10 +144,12 @@ const ProfileScreen = () => {
             onPress={() => router.push("/about")}
           >
             <ImageBackground className="w-[45px] h-[45px] flex justify-center items-center rounded-full bg-[#f5f2f2]">
-              <Image source={icons.heart} className="w-[22px] h-[22px]" />
+              {/* <Image source={icons.heart} className="w-[22px] h-[22px]" /> */}
+              <Heart width={22} height={22} />
             </ImageBackground>
-            <Text className="text-[#181D27] font-medium leading-[22px] text-[15px] flex-1">About App</Text>
-            <Image source={icons.chevronRight} className="w-[24px] h-[24px]" tintColor="#ABABAB" />
+            <Text className="text-[#181D27] font-medium text-[15px] flex-1">About App</Text>
+
+            <ChevronRight size={24} color="#ABABAB" />
           </TouchableOpacity>
         </View>
       </View>

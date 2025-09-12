@@ -8,6 +8,7 @@ import _http from "@/utils/_http";
 import * as ImagePicker from "expo-image-picker";
 import * as Location from "expo-location";
 import { useRouter } from "expo-router";
+import { CameraIcon, Mic } from "lucide-react-native";
 import { useEffect, useState } from "react";
 import {
   ActivityIndicator,
@@ -189,16 +190,16 @@ export default function Home() {
             </Text>
             <Text className="text-[15px] text-[#000] font-semibold leading-[15px] ">Ontario</Text>
           </View>
-          <View className="flex-row justify-between gap-[20px]">
-            <Image source={icons.mico} className="w-[24px] h-[24px]" />
+          <View className="flex-row justify-between gap-5">
+            <Mic size={24} color="#364B5D" />
             <TouchableOpacity onPress={() => router.push("/camera")}>
-              <Image source={icons.camera} className="w-[24px] h-[24px]" />
+              <CameraIcon size={24} color="#364B5D" />
             </TouchableOpacity>
           </View>
         </View>
 
         {/* recent activity section */}
-        <View className="gap-[24px] mt-[-20px]">
+        <View className="gap-6 mt-[-20px]">
           <View className="flex flex-row justify-between items-end">
             <Text className="text-xl text-primary font-normal leading-[22px]">Your Recent Activity</Text>
             <Image source={images.roadSignLogo} className="w-[61px] h-[49px]" />
@@ -224,12 +225,7 @@ export default function Home() {
           <View className="w-full flex-row px-3 py-5 items-center gap-4 rounded-[10px] bg-[#E8EEF2]">
             {/* Camera Icon */}
             <ImageBackground className="bg-[#364B5D] rounded-full w-[72px] h-[72px] p-1 flex justify-center items-center">
-              <Image
-                source={icons.camera}
-                className="w-[43px] h-[43px]"
-                tintColor="#fff"
-                resizeMode="cover"
-              />
+              <CameraIcon size={43} color="#fff" />
             </ImageBackground>
 
             {/* Right side (title + buttons) */}

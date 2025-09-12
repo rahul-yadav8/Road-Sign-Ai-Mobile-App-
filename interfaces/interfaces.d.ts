@@ -1,7 +1,5 @@
-import { ImageSourcePropType } from "react-native";
-
 interface RecentActivity {
-  recentActivityImg: ImageSourcePropType;
+  recentActivityImg: any;
   recentActivityCount: number;
   recentActivityTitle: string;
 }
