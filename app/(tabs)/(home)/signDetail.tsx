@@ -14,6 +14,15 @@ const SignDetailScreen = () => {
   }, []);
 
   const router = useRouter();
+
+  const capitalizeEachWord = (str: string) => {
+    return str
+      .toLowerCase()
+      .split(" ")
+      .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
+      .join(" ");
+  };
+
   return (
     <View className="px-[18px] flex-1 bg-[#fff]">
       <View className="flex-row gap-4">
@@ -38,7 +47,9 @@ const SignDetailScreen = () => {
         </View>
 
         <View className="py-[20px] px-[12px] bg-[#E8EEF2] rounded-[10px]">
-          <Text className="text-[#364B5D] text-[24px] font-bold  mb-[24px]">{title || "missing"}</Text>
+          <Text className="text-[#364B5D] text-[24px] font-bold  mb-[24px]">
+            {capitalizeEachWord(title as string) || "missing"}
+          </Text>
           <Text className="text-[#364B5D] text-[16px] font-normal ">
             Detected : {dayjs(detected_at).format("D/M/YYYY, h:mm A") || "unknown data"}
           </Text>
