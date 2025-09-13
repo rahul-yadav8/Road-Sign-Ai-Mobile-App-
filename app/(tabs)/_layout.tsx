@@ -1,4 +1,7 @@
-import { icons } from "@/constants/icons";
+import BrowseTabIcon from "@/components/CustomSvg/BrowseTabIcon";
+import HistoryTabIcon from "@/components/CustomSvg/HistoryTabIcon";
+import HomeTabIcon from "@/components/CustomSvg/HomeTabIcon";
+import ProfileTabIcon from "@/components/CustomSvg/ProfileTabIcon";
 import { UserDataProvider } from "@/context/UserDataProvider";
 import { Tabs } from "expo-router";
 import React from "react";
@@ -27,22 +30,22 @@ const tabScreens = [
   {
     name: "(home)",
     title: "Home",
-    icon: icons.homeTabIcon,
+    icon: HomeTabIcon,
   },
   {
     name: "(browse)",
     title: "Browse",
-    icon: icons.searchBar,
+    icon: BrowseTabIcon,
   },
   {
     name: "(history)",
     title: "History",
-    icon: icons.historyTabIcon,
+    icon: HistoryTabIcon,
   },
   {
     name: "(profile)",
     title: "Profile",
-    icon: icons.profileTabIcon,
+    icon: ProfileTabIcon,
   },
 ];
 
