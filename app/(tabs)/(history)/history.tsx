@@ -11,7 +11,7 @@ const HistoryScreen = () => {
   const router = useRouter();
 
   return (
-    <View className="flex-1, bg-[#fff] px-[18px] flex flex-col gap-8">
+    <View className="flex-1 bg-[#fff] px-[18px] flex flex-col gap-8">
       <View className="flex-row items-center gap-4">
         <TouchableOpacity onPress={() => router.push("/home")} className="justify-center items-center">
           <ArrowLeft size={24} color="#364B5D" strokeWidth={1} />
@@ -22,14 +22,14 @@ const HistoryScreen = () => {
       <FlatList
         data={historyData}
         keyExtractor={(item) => item.id.toString()}
-        contentContainerStyle={{ paddingBottom: 90 }}
+        contentContainerStyle={{ flexGrow: 1, paddingBottom: 90 }}
         ItemSeparatorComponent={() => <View style={{ height: 16 }} />}
         renderItem={({ item }) => <HistoryCard {...item} />}
         showsVerticalScrollIndicator={false}
         ListEmptyComponent={() => (
           <View className="flex-1 justify-center items-center">
             <Image source={images.noSearch} style={{ width: 300, height: 300, resizeMode: "contain" }} />
-            <Text className="text-primary text-lg mt-4 text-center">No History data found...</Text>
+            <Text className="text-primary text-lg mt-4 text-center">No History found...</Text>
           </View>
         )}
       />

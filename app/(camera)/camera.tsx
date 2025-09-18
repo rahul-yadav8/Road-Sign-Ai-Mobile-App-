@@ -2,7 +2,7 @@ import { useUserData } from "@/context/UserDataProvider";
 import _http from "@/utils/_http";
 import { AntDesign, Feather, FontAwesome6 } from "@expo/vector-icons";
 import Slider from "@react-native-community/slider";
-import { Camera, CameraView, useCameraPermissions } from "expo-camera";
+import { CameraView, useCameraPermissions } from "expo-camera";
 import * as Location from "expo-location";
 import { useRouter } from "expo-router";
 import React, { useEffect, useRef, useState } from "react";
@@ -30,11 +30,27 @@ export default function CameraScreen() {
     setTorchOn((prev) => !prev);
   };
 
-  // Ask camera + location permission
+  // Check Camera Permission
+  useEffect(() => {
+    if (!permission) return;
+
+    if (permission.status === "denied" || permission.status === "undetermined") {
+      Toast.show({
+        type: "error",
+        text1: "Camera Permission Needed",
+        text2: "Please enable camera access in your phone settings to use this feature.",
+        visibilityTime: 2500,
+      });
+      router.replace("/home"); // redirect user away from camera
+      return;
+    }
+  }, [permission]);
+
+  // 🔹 Ask Location Permission
   useEffect(() => {
     (async () => {
-      await Camera.requestCameraPermissionsAsync();
       const { status } = await Location.requestForegroundPermissionsAsync();
+
       if (status === "granted") {
         try {
           const { coords } = await Location.getCurrentPositionAsync({});
@@ -45,26 +61,36 @@ export default function CameraScreen() {
 
           if (addresses.length > 0) {
             const addr = addresses[0];
-            const readable = `${addr.city || addr.district || ""}, ${addr.country || ""}`;
-            setLocation(readable);
+
+            const readable =
+              addr.city ||
+              addr.district ||
+              addr.subregion ||
+              addr.region ||
+              addr.name ||
+              addr.street ||
+              "Unknown";
+
+            const full = `${readable}, ${addr.country || ""}`;
+            setLocation(full);
           }
         } catch (err) {
           console.error("Error fetching location:", err);
         }
       } else {
-        console.log("Location permission denied");
+        Toast.show({
+          type: "error",
+          text1: "Location Permission Needed",
+          text2: "Please enable location access in your phone settings for better accuracy.",
+          visibilityTime: 2500,
+        });
+        return;
       }
     })();
   }, []);
 
-  // Redirect if camera permission is denied
-  useEffect(() => {
-    if (permission && (permission.status === "denied" || permission.status === "undetermined")) {
-      router.replace("/home");
-    }
-  }, [permission]);
-
-  if (!permission) {
+  //Block rendering if no camera permission yet
+  if (!permission || permission.status !== "granted") {
     return null;
   }
 

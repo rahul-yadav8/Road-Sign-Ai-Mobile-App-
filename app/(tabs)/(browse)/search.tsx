@@ -90,6 +90,7 @@ const SearchScreen = () => {
           }}
           ItemSeparatorComponent={() => <View style={{ height: 8 }} />}
           showsVerticalScrollIndicator={false}
+          contentContainerStyle={{ flexGrow: 1, paddingBottom: 90 }}
           renderItem={({ item }) => (
             <BrowserSignCard
               id={item.id}

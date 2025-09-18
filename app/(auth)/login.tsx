@@ -55,12 +55,24 @@ const LoginScreen = () => {
       }
     } catch (err: any) {
       const detail: string | undefined = err?.response?.data?.detail;
-      Toast.show({
-        type: "error",
-        text1: detail,
-        text2: "Please check your email and password.",
-        visibilityTime: 1500,
-      });
+      console.log("err", err);
+      console.log("detail", detail);
+
+      if (err.message === "Network Error" || !err.response) {
+        Toast.show({
+          type: "error",
+          text1: "No Internet Connection",
+          text2: "Please check your connection and try again.",
+          visibilityTime: 2000,
+        });
+      } else {
+        Toast.show({
+          type: "error",
+          text1: detail || "Login Failed",
+          text2: "Please check your email and password.",
+          visibilityTime: 2000,
+        });
+      }
     } finally {
       setIsLoading(false);
     }

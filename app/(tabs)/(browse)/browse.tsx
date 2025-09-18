@@ -1,11 +1,12 @@
 import SearchTabIcon from "@/assets/icons/searchTabIcon.svg";
 import BrowserSignCard from "@/components/Cards/BrowserSignCard";
+import { images } from "@/constants/images";
 import { useUserData } from "@/context/UserDataProvider";
 import _http from "@/utils/_http";
 import { Link, useRouter } from "expo-router";
 import { ArrowLeft } from "lucide-react-native";
 import React, { useEffect, useState } from "react";
-import { ActivityIndicator, Dimensions, FlatList, Text, TouchableOpacity, View } from "react-native";
+import { ActivityIndicator, Dimensions, FlatList, Image, Text, TouchableOpacity, View } from "react-native";
 import Toast from "react-native-toast-message";
 
 const BrowseScreen = () => {
@@ -21,7 +22,7 @@ const BrowseScreen = () => {
   const screenWidth = Dimensions.get("window").width;
   const ITEM_GAP = 8;
   const NUM_COLUMNS = 4;
-  const ITEM_HORIZONTAL_PADDING = 18; // from your parent View
+  const ITEM_HORIZONTAL_PADDING = 18;
 
   const itemWidth = (screenWidth - ITEM_HORIZONTAL_PADDING * 2 - ITEM_GAP * (NUM_COLUMNS - 1)) / NUM_COLUMNS;
 
@@ -32,16 +33,26 @@ const BrowseScreen = () => {
       setFilteredData(res.data);
       Toast.show({
         type: "success",
-        text1: `List of ${item} data`,
+        text1: `List of ${item}`,
         visibilityTime: 1500,
       });
     } catch (err: any) {
       const detail: string | undefined = err?.response?.data?.detail;
-      Toast.show({
-        type: "error",
-        text1: detail,
-        visibilityTime: 1500,
-      });
+      if (err.message === "Network Error" || !err.response) {
+        Toast.show({
+          type: "error",
+          text1: "No Internet Connection",
+          text2: "Please check your connection and try again.",
+          visibilityTime: 2000,
+        });
+      } else {
+        Toast.show({
+          type: "error",
+          text1: detail || "Something went wrong",
+          text2: "Please try again later.",
+          visibilityTime: 2000,
+        });
+      }
     } finally {
       setFilterLoading(false);
     }
@@ -52,8 +63,24 @@ const BrowseScreen = () => {
     try {
       const res = await _http.get("/sign_detection/signboard/categories");
       setGetCategory(res.data);
-    } catch (error) {
-      console.log(error);
+    } catch (err: any) {
+      console.log(err);
+      const detail: string | undefined = err?.response?.data?.detail;
+      if (err.message === "Network Error" || !err.response) {
+        Toast.show({
+          type: "error",
+          text1: "No Internet Connection",
+          text2: "Please check your connection and try again.",
+          visibilityTime: 2000,
+        });
+      } else {
+        Toast.show({
+          type: "error",
+          text1: detail || "Something went wrong",
+          text2: "Please try again later.",
+          visibilityTime: 2000,
+        });
+      }
     } finally {
       setLoading(false);
     }
@@ -158,6 +185,13 @@ const BrowseScreen = () => {
             width={itemWidth}
             description={item?.description}
           />
+        )}
+        contentContainerStyle={{ flexGrow: 1, paddingBottom: 90 }}
+        ListEmptyComponent={() => (
+          <View className="flex-1 justify-center items-center">
+            <Image source={images.noSearch} style={{ width: 300, height: 300, resizeMode: "contain" }} />
+            <Text className="text-primary text-lg mt-4 text-center">No Sign Available...</Text>
+          </View>
         )}
       />
     </View>

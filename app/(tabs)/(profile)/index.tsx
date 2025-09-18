@@ -84,6 +84,7 @@ const ProfileScreen = () => {
           className="w-[60px] h-[60px] rounded-full"
         />
         <View className=" flex-1">
+          {!userDetails && <Text>No Detail Available...</Text>}
           <Text className="text-[#fff] text-[16px] font-bold ">
             {" "}
             {`${formData.firstName} ${formData.lastName}`}{" "}
