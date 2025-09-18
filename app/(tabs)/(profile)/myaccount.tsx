@@ -73,15 +73,21 @@ const MyAccount = () => {
       });
       getuserDetails();
       setChanges(false);
-    } catch (error: any) {
-      console.error("Error updating profile:", error?.message);
-      console.error("Error response:", error?.response?.data);
-
-      Toast.show({
-        type: "error",
-        text1: error?.response?.data?.detail || "Failed to update profile",
-        visibilityTime: 1500,
-      });
+    } catch (err: any) {
+      if (err.message === "Network Error" || !err.response) {
+        Toast.show({
+          type: "error",
+          text1: "No Internet Connection",
+          text2: "Please check your connection and try again.",
+          visibilityTime: 2000,
+        });
+      } else {
+        Toast.show({
+          type: "error",
+          text1: err?.response?.data?.detail || "Failed to update profile",
+          visibilityTime: 1500,
+        });
+      }
     } finally {
       setIsLoading(false);
     }

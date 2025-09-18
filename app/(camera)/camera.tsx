@@ -138,11 +138,21 @@ export default function CameraScreen() {
     } catch (err: any) {
       console.log("Upload error:", err);
       const detail: string | undefined = err?.response?.data?.detail;
-      Toast.show({
-        type: "error",
-        text1: detail || "Upload failed",
-        visibilityTime: 1500,
-      });
+
+      if (err.message === "Network Error" || !err.response) {
+        Toast.show({
+          type: "error",
+          text1: "No Internet Connection",
+          text2: "Please check your connection and try again.",
+          visibilityTime: 2000,
+        });
+      } else {
+        Toast.show({
+          type: "error",
+          text1: detail || "Upload failed",
+          visibilityTime: 1500,
+        });
+      }
     } finally {
       finishUpload();
     }

@@ -57,13 +57,21 @@ const RegisterScreen = () => {
       setFormData({ firstName: "", lastName: "", email: "", password: "" });
     } catch (err: any) {
       const detail: string | undefined = err?.response?.data?.detail;
-      console.log(detail);
-      Toast.show({
-        type: "error",
-        text1: detail,
-        text2: "Please check your email and password.",
-        visibilityTime: 1500,
-      });
+      if (err.message === "Network Error" || !err.response) {
+        Toast.show({
+          type: "error",
+          text1: "No Internet Connection",
+          text2: "Please check your connection and try again.",
+          visibilityTime: 2000,
+        });
+      } else {
+        Toast.show({
+          type: "error",
+          text1: detail || "Something Went Wrong",
+          text2: "Please check your email or password.",
+          visibilityTime: 2000,
+        });
+      }
     } finally {
       setIsLoading(false);
     }
