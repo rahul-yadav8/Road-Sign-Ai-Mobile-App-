@@ -21,7 +21,7 @@ const ProfileScreen = () => {
     email: "",
   });
   const [image, setImage] = useState<string | null>(null);
-  const { userDetails, getuserDetails } = useUserData();
+  const { userDetails } = useUserData();
 
   useEffect(() => {
     const fetchUserData = async () => {
@@ -59,19 +59,34 @@ const ProfileScreen = () => {
         type: "success",
         text1: res?.data?.detail,
         visibilityTime: 1500,
+        onHide: () => {
+          router.replace("/login");
+        },
       });
     } catch (err: any) {
       console.log("Logout error:", err);
       const detail: string | undefined = err?.response?.data?.detail;
-      Toast.show({
-        type: "error",
-        text1: detail || "Logout failed",
-        visibilityTime: 1500,
-      });
+
+      if (err.message === "Network Error" || !err.response) {
+        Toast.show({
+          type: "error",
+          text1: "No Internet Connection",
+          text2: "Please check your connection and try again.",
+          visibilityTime: 2000,
+        });
+        return;
+      } else {
+        Toast.show({
+          type: "error",
+          text1: detail || "Logout failed",
+          visibilityTime: 1500,
+        });
+        return;
+      }
     } finally {
       setShowLogoutModal(false);
       setIsLoading(false);
-      router.replace("/login");
+      // router.replace("/login");
     }
   };
 
@@ -83,8 +98,8 @@ const ProfileScreen = () => {
           source={image ? { uri: image } : images.UserImage}
           className="w-[60px] h-[60px] rounded-full"
         />
+        {!userDetails && <Text className="text-[#fff] text-[16px] font-bold">No Detail Available...</Text>}
         <View className=" flex-1">
-          {!userDetails && <Text>No Detail Available...</Text>}
           <Text className="text-[#fff] text-[16px] font-bold ">
             {" "}
             {`${formData.firstName} ${formData.lastName}`}{" "}

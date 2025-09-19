@@ -38,7 +38,6 @@ export const UserDataProvider = ({ children }: UserDataProviderProps) => {
   const [responseData, setResponseData] = useState<UserProfile | null>(null);
 
   // fetch profile data with me api
-
   const fetchProfileData = async () => {
     try {
       const response = await _httpAuth.get(`/api/user/me`);
@@ -47,20 +46,11 @@ export const UserDataProvider = ({ children }: UserDataProviderProps) => {
     } catch (err: any) {
       console.log(err);
       const detail: string | undefined = err?.response?.data?.detail;
-      if (err.message === "Network Error" || !err.response) {
-        Toast.show({
-          type: "error",
-          text1: "No Internet Connection",
-          text2: "Please check your connection and try again.",
-          visibilityTime: 2000,
-        });
-      } else {
-        Toast.show({
-          type: "error",
-          text1: detail || "Something Went Wrong",
-          visibilityTime: 2000,
-        });
-      }
+      Toast.show({
+        type: "error",
+        text1: detail || "Something Went Wrong",
+        visibilityTime: 1500,
+      });
     }
   };
 
@@ -72,20 +62,12 @@ export const UserDataProvider = ({ children }: UserDataProviderProps) => {
     } catch (err: any) {
       console.log(err);
       const detail: string | undefined = err?.response?.data?.detail;
-      if (err.message === "Network Error" || !err.response) {
-        Toast.show({
-          type: "error",
-          text1: "No Internet Connection",
-          text2: "Please check your connection and try again.",
-          visibilityTime: 2000,
-        });
-      } else {
-        Toast.show({
-          type: "error",
-          text1: detail || "Something Went Wrong",
-          visibilityTime: 2000,
-        });
-      }
+
+      Toast.show({
+        type: "error",
+        text1: detail || "Something Went Wrong",
+        visibilityTime: 1500,
+      });
     }
   };
 
@@ -98,20 +80,11 @@ export const UserDataProvider = ({ children }: UserDataProviderProps) => {
     } catch (err: any) {
       console.log(err);
       const detail: string | undefined = err?.response?.data?.detail;
-      if (err.message === "Network Error" || !err.response) {
-        Toast.show({
-          type: "error",
-          text1: "No Internet Connection",
-          text2: "Please check your connection and try again.",
-          visibilityTime: 2000,
-        });
-      } else {
-        Toast.show({
-          type: "error",
-          text1: detail || "Something Went Wrong",
-          visibilityTime: 2000,
-        });
-      }
+      Toast.show({
+        type: "error",
+        text1: detail || "Something Went Wrong",
+        visibilityTime: 1500,
+      });
     } finally {
       setLoadingCount((c) => c - 1);
     }
@@ -127,20 +100,11 @@ export const UserDataProvider = ({ children }: UserDataProviderProps) => {
       console.log("Sign data fetch error:", err?.response?.data);
       setSignData([]); // fallback to empty array
       const detail: string | undefined = err?.response?.data?.detail;
-      if (err.message === "Network Error" || !err.response) {
-        Toast.show({
-          type: "error",
-          text1: "No Internet Connection",
-          text2: "Please check your connection and try again.",
-          visibilityTime: 2000,
-        });
-      } else {
-        Toast.show({
-          type: "error",
-          text1: detail || "Something Went Wrong",
-          visibilityTime: 2000,
-        });
-      }
+      Toast.show({
+        type: "error",
+        text1: detail || "Something Went Wrong",
+        visibilityTime: 1500,
+      });
     } finally {
       setLoadingCount((c) => c - 1);
     }

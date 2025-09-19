@@ -30,23 +30,27 @@ export default function CameraScreen() {
     setTorchOn((prev) => !prev);
   };
 
-  // Check Camera Permission
+  // Handle camera permission
   useEffect(() => {
-    if (!permission) return;
+    (async () => {
+      if (!permission) {
+        await requestPermission(); // ask only once
+        return;
+      }
 
-    if (permission.status === "denied" || permission.status === "undetermined") {
-      Toast.show({
-        type: "error",
-        text1: "Camera Permission Needed",
-        text2: "Please enable camera access in your phone settings to use this feature.",
-        visibilityTime: 2500,
-      });
-      router.replace("/home"); // redirect user away from camera
-      return;
-    }
+      if (permission.status === "denied" || permission.status === "undetermined") {
+        Toast.show({
+          type: "error",
+          text1: "Camera Permission Needed",
+          text2: "Please enable camera access in your phone settings to use this feature.",
+          visibilityTime: 1500,
+        });
+        router.replace("/home");
+      }
+    })();
   }, [permission]);
 
-  // 🔹 Ask Location Permission
+  // Handle location permission
   useEffect(() => {
     (async () => {
       const { status } = await Location.requestForegroundPermissionsAsync();
@@ -54,14 +58,10 @@ export default function CameraScreen() {
       if (status === "granted") {
         try {
           const { coords } = await Location.getCurrentPositionAsync({});
-          const addresses = await Location.reverseGeocodeAsync({
-            latitude: coords.latitude,
-            longitude: coords.longitude,
-          });
+          const addresses = await Location.reverseGeocodeAsync(coords);
 
           if (addresses.length > 0) {
             const addr = addresses[0];
-
             const readable =
               addr.city ||
               addr.district ||
@@ -82,14 +82,12 @@ export default function CameraScreen() {
           type: "error",
           text1: "Location Permission Needed",
           text2: "Please enable location access in your phone settings for better accuracy.",
-          visibilityTime: 2500,
+          visibilityTime: 1500,
         });
-        return;
       }
     })();
   }, []);
 
-  //Block rendering if no camera permission yet
   if (!permission || permission.status !== "granted") {
     return null;
   }
