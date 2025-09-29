@@ -136,7 +136,7 @@ const RegisterScreen = () => {
                   className="flex-1 justify-center items-center w-[184px] h-[36px]"
                 >
                   <Text className="text-[#232447] text-[16px] font-normal leading-[150%] tracking-[-0.32px]">
-                    login
+                    Login
                   </Text>
                 </TouchableOpacity>
               </View>

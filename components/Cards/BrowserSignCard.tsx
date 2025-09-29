@@ -34,16 +34,16 @@ const BrowserSignCard = ({
         })
       }
       style={{ width: width || 89 }}
-      className="px-3 py-5 h-[139px] bg-[#E8EEF2] rounded-[10px] gap-[12px]"
+      className="flex items-center justify-center px-3 py-5 h-[139px] bg-[#E8EEF2] rounded-[10px] gap-[12px]"
     >
       <Image
         source={{ uri: browserSignImg?.replace(/\\/g, "/") }}
-        className="w-[65px] h-[65px]"
+        className="w-[71px] h-[71px]"
         // style={{ width: 65, height: 65 }}
         // resizeMode="contain"
       />
 
-      <Text className="text-center text-[12px] leading-[16px] text-primary font-medium" numberOfLines={2}>
+      <Text className="text-center text-[12px] h-10 text-primary font-medium" numberOfLines={2}>
         {capitalizeEachWord(browserSignTitle || "")}
       </Text>
     </TouchableOpacity>
