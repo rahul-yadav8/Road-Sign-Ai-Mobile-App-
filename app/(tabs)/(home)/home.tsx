@@ -1,8 +1,8 @@
+import RoadSignLogo from "@/assets/images/road_sign_logo.svg";
 import BrowserSignCard from "@/components/Cards/BrowserSignCard";
 import HistoryCard from "@/components/Cards/HistoryCard";
 import RecentActivityCard from "@/components/Cards/RecentActivityCard";
 import { icons } from "@/constants/icons";
-import { images } from "@/constants/images";
 import { useUserData } from "@/context/UserDataProvider";
 import _http from "@/utils/_http";
 import * as ImagePicker from "expo-image-picker";
@@ -10,10 +10,10 @@ import * as Location from "expo-location";
 import { useRouter } from "expo-router";
 import { CameraIcon, Mic } from "lucide-react-native";
 import { useEffect, useState } from "react";
+
 import {
   ActivityIndicator,
   FlatList,
-  Image,
   ImageBackground,
   ScrollView,
   Text,
@@ -101,9 +101,25 @@ export default function Home() {
 
       await fetchHistoryData();
     } catch (err: any) {
-      console.log("Upload error:", err);
-      const detail: string | undefined = err?.response?.data?.detail;
-      if (err.message === "Network Error" || !err.response) {
+      console.log("Upload Error:", err);
+
+      if (err.response) {
+        // Backend responded with error (4xx/5xx)
+        const errorData = err.response.data;
+        console.log("Backend upload error data:", errorData);
+
+        const message =
+          errorData?.detail || errorData?.error || `Upload failed (Error ${err.response.status})`;
+
+        Toast.show({
+          type: "error",
+          text1: message,
+          visibilityTime: 1500,
+        });
+      } else if (err.request) {
+        // Request sent, no response received
+        console.log("No response from server during upload:", err.request);
+
         Toast.show({
           type: "error",
           text1: "No Internet Connection",
@@ -111,9 +127,12 @@ export default function Home() {
           visibilityTime: 2000,
         });
       } else {
+        // Something else went wrong (Axios setup / client-side)
+        console.log(" Upload setup error:", err.message);
+
         Toast.show({
           type: "error",
-          text1: detail || "Upload failed",
+          text1: err.message || "Upload failed",
           visibilityTime: 1500,
         });
       }
@@ -147,32 +166,49 @@ export default function Home() {
     }
   };
 
-  // fetch dashboard api
-  const fetchDashboard = async () => {
-    try {
-      const res = await _http.get("/sign_detection/dashboard");
-      setDashboardData(res.data);
-    } catch (err: any) {
-      console.log(err);
-      const detail: string | undefined = err?.error;
-      if (err.message === "Network Error" || !err.response) {
-        Toast.show({
-          type: "error",
-          text1: "No Internet Connection",
-          text2: "Please check your connection and try again.",
-          visibilityTime: 2000,
-        });
-      } else {
-        Toast.show({
-          type: "error",
-          text1: detail || "Something Went Wrong",
-          visibilityTime: 2000,
-        });
-      }
-    }
-  };
-
   useEffect(() => {
+    const fetchDashboard = async () => {
+      try {
+        const res = await _http.get("/sign_detection/dashboard");
+        setDashboardData(res.data);
+      } catch (err: any) {
+        console.log("Dashboard API Error:", err);
+
+        if (err.response) {
+          // Backend sent a response (4xx/5xx)
+          const errorData = err.response.data;
+          console.log("Backend error data:", errorData);
+
+          const message = errorData?.detail || errorData?.error || `Error ${err.response.status}`;
+
+          Toast.show({
+            type: "error",
+            text1: message,
+            visibilityTime: 2000,
+          });
+        } else if (err.request) {
+          // Request made, no response (server down / network issue)
+          console.log("No response from server:", err.request);
+
+          Toast.show({
+            type: "error",
+            text1: "No Internet Connection",
+            text2: "Please check your connection and try again.",
+            visibilityTime: 2000,
+          });
+        } else {
+          // Axios config / client-side error
+          console.log(" Request setup error:", err.message);
+
+          Toast.show({
+            type: "error",
+            text1: err.message || "Something went wrong",
+            visibilityTime: 2000,
+          });
+        }
+      }
+    };
+
     fetchDashboard();
   }, []);
 
@@ -216,9 +252,9 @@ export default function Home() {
 
         {/* recent activity section */}
         <View className="gap-6 mt-[-20px]">
-          <View className="flex flex-row justify-between items-end">
+          <View className="flex flex-row items-end justify-between">
             <Text className="text-xl text-primary font-normal leading-[22px]">Your Recent Activity</Text>
-            <Image source={images.roadSignLogo} className="w-[61px] h-[49px]" />
+            <RoadSignLogo width={61} height={49} />
           </View>
           <FlatList
             data={recentActivity}
@@ -236,7 +272,7 @@ export default function Home() {
 
         {/* Identify a Road Sign */}
         <View className="gap-[16px]">
-          <Text className="text-primary text-xl font-semibold">Identify a Road Sign</Text>
+          <Text className="text-xl font-semibold text-primary">Identify a Road Sign</Text>
 
           <View className="w-full flex-row px-3 py-5 items-center gap-4 rounded-[10px] bg-[#E8EEF2]">
             {/* Camera Icon */}
@@ -246,7 +282,7 @@ export default function Home() {
 
             {/* Right side (title + buttons) */}
             <View className="flex-1 gap-4">
-              <Text className="text-primary text-lg font-semibold">Snap a Road Sign</Text>
+              <Text className="text-lg font-semibold text-primary">Snap a Road Sign</Text>
 
               {/* Buttons */}
               <View className="flex-row gap-2">
@@ -255,7 +291,7 @@ export default function Home() {
                   className="flex-1 bg-[#E53935] py-2 px-3 h-[38px] rounded-[8px] justify-center items-center"
                 >
                   <Text
-                    className="text-white text-base font-normal flex-shrink"
+                    className="flex-shrink text-base font-normal text-white"
                     numberOfLines={1}
                     adjustsFontSizeToFit
                   >
@@ -268,7 +304,7 @@ export default function Home() {
                   className="flex-1 bg-transparent py-2 px-3 h-[38px] rounded-[8px] justify-center items-center border border-[#BBCBD8]"
                 >
                   <Text
-                    className="text-black text-base font-normal flex-shrink"
+                    className="flex-shrink text-base font-normal text-black"
                     numberOfLines={1}
                     adjustsFontSizeToFit
                   >

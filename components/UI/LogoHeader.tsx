@@ -1,6 +1,6 @@
-import { images } from "@/constants/images";
+import RoadSignLogo from "@/assets/images/road_sign_logo.svg";
 import React from "react";
-import { Image, Text, View } from "react-native";
+import { Text, View } from "react-native";
 
 const LogoHeader = () => {
   return (
@@ -14,7 +14,8 @@ const LogoHeader = () => {
 
       <View className="w-px h-full mx-[24px] bg-[#EBEBEB]" />
 
-      <Image source={images.roadSignLogo} className="w-[98.027px] self-stretch aspect-[93/74]" />
+      {/* <Image source={images.roadSignLogo} className="w-[98.027px] self-stretch aspect-[93/74]" /> */}
+      <RoadSignLogo width={98.027} height={98.027} />
     </View>
   );
 };

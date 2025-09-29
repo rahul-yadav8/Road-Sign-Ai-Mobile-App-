@@ -14,7 +14,6 @@ const BrowseScreen = () => {
   const [getCategory, setGetCategory] = useState([]);
   const [loading, setLoading] = useState(false);
   const [filteredData, setFilteredData] = useState([]);
-  const [filterLoading, setFilterLoading] = useState(false);
 
   const router = useRouter();
   const { signData } = useUserData();
@@ -27,7 +26,6 @@ const BrowseScreen = () => {
   const itemWidth = (screenWidth - ITEM_HORIZONTAL_PADDING * 2 - ITEM_GAP * (NUM_COLUMNS - 1)) / NUM_COLUMNS;
 
   const filterBasedOnCategoryHandler = async (item: string) => {
-    setFilterLoading(true);
     try {
       const res = await _http.get(`/sign_detection/signboard/bycategory/?c=${item}`);
       setFilteredData(res.data);
@@ -37,8 +35,26 @@ const BrowseScreen = () => {
         visibilityTime: 1500,
       });
     } catch (err: any) {
-      const detail: string | undefined = err?.response?.data?.detail;
-      if (err.message === "Network Error" || !err.response) {
+      console.log(" API Error:", err);
+
+      if (err.response) {
+        // Backend responded with an error (4xx/5xx)
+        const errorData = err.response.data;
+        console.log(" Backend error data:", errorData);
+
+        const message =
+          errorData?.detail || errorData?.error || `Something went wrong (Error ${err.response.status})`;
+
+        Toast.show({
+          type: "error",
+          text1: message,
+          text2: "Please try again later.",
+          visibilityTime: 2000,
+        });
+      } else if (err.request) {
+        // Request made but no response
+        console.log(" No response received:", err.request);
+
         Toast.show({
           type: "error",
           text1: "No Internet Connection",
@@ -46,27 +62,47 @@ const BrowseScreen = () => {
           visibilityTime: 2000,
         });
       } else {
+        // Client-side / Axios setup error
+        console.log(" Request setup error:", err.message);
+
         Toast.show({
           type: "error",
-          text1: detail || "Something went wrong",
+          text1: err.message || "Something went wrong",
           text2: "Please try again later.",
           visibilityTime: 2000,
         });
       }
     } finally {
-      setFilterLoading(false);
+      setLoading(false);
     }
   };
 
-  const getcategoryHandler = async () => {
+  const getCategoryHandler = async () => {
     setLoading(true);
     try {
       const res = await _http.get("/sign_detection/signboard/categories");
       setGetCategory(res.data);
     } catch (err: any) {
-      console.log(err);
-      const detail: string | undefined = err?.response?.data?.detail;
-      if (err.message === "Network Error" || !err.response) {
+      console.log(" API Error:", err);
+
+      if (err.response) {
+        // Backend returned an error (4xx/5xx)
+        const errorData = err.response.data;
+        console.log(" Backend error data:", errorData);
+
+        const message =
+          errorData?.detail || errorData?.error || `Something went wrong (Error ${err.response.status})`;
+
+        Toast.show({
+          type: "error",
+          text1: message,
+          text2: "Please try again later.",
+          visibilityTime: 2000,
+        });
+      } else if (err.request) {
+        // Request sent but no response received
+        console.log(" No response from server:", err.request);
+
         Toast.show({
           type: "error",
           text1: "No Internet Connection",
@@ -74,9 +110,12 @@ const BrowseScreen = () => {
           visibilityTime: 2000,
         });
       } else {
+        // Client-side / Axios setup error
+        console.log(" Request setup error:", err.message);
+
         Toast.show({
           type: "error",
-          text1: detail || "Something went wrong",
+          text1: err.message || "Something went wrong",
           text2: "Please try again later.",
           visibilityTime: 2000,
         });
@@ -87,7 +126,7 @@ const BrowseScreen = () => {
   };
 
   useEffect(() => {
-    getcategoryHandler();
+    getCategoryHandler();
   }, []);
 
   const capitalizeEachWord = (str: string) => {
@@ -100,9 +139,9 @@ const BrowseScreen = () => {
   return (
     <View className="px-[18px] bg-[#fff] pb-[90px] h-full">
       {/* top header */}
-      <View className="flex-row justify-between items-center">
-        <View className="flex-row gap-4 items-center">
-          <TouchableOpacity onPress={() => router.back()} className="justify-center items-center">
+      <View className="flex-row items-center justify-between">
+        <View className="flex-row items-center gap-4">
+          <TouchableOpacity onPress={() => router.back()} className="items-center justify-center">
             <ArrowLeft size={24} color="#364B5D" strokeWidth={1} />
           </TouchableOpacity>
 
@@ -188,9 +227,9 @@ const BrowseScreen = () => {
         )}
         contentContainerStyle={{ flexGrow: 1, paddingBottom: 90 }}
         ListEmptyComponent={() => (
-          <View className="flex-1 justify-center items-center">
+          <View className="items-center justify-center flex-1">
             <Image source={images.noSearch} style={{ width: 300, height: 300, resizeMode: "contain" }} />
-            <Text className="text-primary text-lg mt-4 text-center">No Sign Available...</Text>
+            <Text className="mt-4 text-lg text-center text-primary">No Sign Available...</Text>
           </View>
         )}
       />

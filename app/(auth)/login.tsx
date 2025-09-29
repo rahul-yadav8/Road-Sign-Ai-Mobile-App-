@@ -3,10 +3,10 @@ import CustomButton from "@/components/UI/CustomButton";
 import LogoHeader from "@/components/UI/LogoHeader";
 import _nonAuthHttp from "@/utils/_nonAuthHttp";
 import AsyncStorage from "@react-native-async-storage/async-storage";
-import Checkbox from "expo-checkbox";
+import { Checkbox } from "expo-checkbox";
 import { useRouter } from "expo-router";
 import React, { useEffect, useState } from "react";
-import { Text, TouchableOpacity, View } from "react-native";
+import { Pressable, Text, TouchableOpacity, View } from "react-native";
 import { KeyboardAwareScrollView } from "react-native-keyboard-aware-scroll-view";
 import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
 import Toast from "react-native-toast-message";
@@ -54,11 +54,26 @@ const LoginScreen = () => {
         await AsyncStorage.removeItem("isLoggedIn");
       }
     } catch (err: any) {
-      const detail: string | undefined = err?.response?.data?.detail;
-      console.log("err", err);
-      console.log("detail", detail);
+      console.log("Login Error:", err);
 
-      if (err.message === "Network Error" || !err.response) {
+      if (err.response) {
+        // Backend responded with error (4xx/5xx)
+        const errorData = err.response.data;
+        console.log("Backend login error data:", errorData);
+
+        const message =
+          errorData?.detail || errorData?.error || `Login failed (Error ${err.response.status})`;
+
+        Toast.show({
+          type: "error",
+          text1: message,
+          text2: "Please check your email and password.",
+          visibilityTime: 2000,
+        });
+      } else if (err.request) {
+        // Request sent, no response received
+        console.log(" No response from server during login:", err.request);
+
         Toast.show({
           type: "error",
           text1: "No Internet Connection",
@@ -66,9 +81,12 @@ const LoginScreen = () => {
           visibilityTime: 2000,
         });
       } else {
+        // Something else went wrong (Axios setup / client-side)
+        console.log(" Login setup error:", err.message);
+
         Toast.show({
           type: "error",
-          text1: detail || "Login Failed",
+          text1: err.message || "Login Failed",
           text2: "Please check your email and password.",
           visibilityTime: 2000,
         });
@@ -147,8 +165,11 @@ const LoginScreen = () => {
 
                 {/* forgot password section */}
 
-                <View className="flex-row justify-between items-center">
-                  <View className="flex-row items-center gap-1">
+                <View className="flex-row items-center justify-between">
+                  <Pressable
+                    className="flex-row items-center gap-2"
+                    onPress={() => setChecked((prev) => !prev)}
+                  >
                     <Checkbox
                       value={isChecked}
                       onValueChange={setChecked}
@@ -156,7 +177,7 @@ const LoginScreen = () => {
                       color={isChecked ? "#007AFF" : undefined}
                     />
                     <Text className="text-[#6C7278] text-[12px] font-normal">Remember me</Text>
-                  </View>
+                  </Pressable>
                   {/* <Text className="text-[12px] font-normal text-[#565656] ">Forgot Password ?</Text> */}
                 </View>
               </View>

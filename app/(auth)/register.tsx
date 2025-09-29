@@ -56,8 +56,26 @@ const RegisterScreen = () => {
 
       setFormData({ firstName: "", lastName: "", email: "", password: "" });
     } catch (err: any) {
-      const detail: string | undefined = err?.response?.data?.detail;
-      if (err.message === "Network Error" || !err.response) {
+      console.log("API Error:", err);
+
+      if (err.response) {
+        // Backend returned an error (4xx/5xx)
+        const errorData = err.response.data;
+        console.log("Backend error data:", errorData);
+
+        const message =
+          errorData?.detail || errorData?.error || `Something went wrong (Error ${err.response.status})`;
+
+        Toast.show({
+          type: "error",
+          text1: message,
+          text2: "Please check your email or password.",
+          visibilityTime: 2000,
+        });
+      } else if (err.request) {
+        // Request made but no response
+        console.log("No response received:", err.request);
+
         Toast.show({
           type: "error",
           text1: "No Internet Connection",
@@ -65,9 +83,12 @@ const RegisterScreen = () => {
           visibilityTime: 2000,
         });
       } else {
+        // Client-side / Axios setup error
+        console.log("Request setup error:", err.message);
+
         Toast.show({
           type: "error",
-          text1: detail || "Something Went Wrong",
+          text1: err.message || "Something Went Wrong",
           text2: "Please check your email or password.",
           visibilityTime: 2000,
         });

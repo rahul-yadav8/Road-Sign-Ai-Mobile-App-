@@ -44,13 +44,32 @@ export const UserDataProvider = ({ children }: UserDataProviderProps) => {
       const responseData = response.data;
       setResponseData(responseData);
     } catch (err: any) {
-      console.log(err);
-      const detail: string | undefined = err?.response?.data?.detail;
-      Toast.show({
-        type: "error",
-        text1: detail || "Something Went Wrong",
-        visibilityTime: 1500,
-      });
+      if (err.response) {
+        const errorData = err?.response?.data;
+        console.log("Backend error response:", errorData);
+
+        const message = errorData?.detail || errorData?.error || "Something went wrong";
+
+        Toast.show({
+          type: "error",
+          text1: message,
+          visibilityTime: 2000,
+        });
+      } else if (err.request) {
+        console.log("No response received:", err.request);
+        Toast.show({
+          type: "error",
+          text1: "No response from server",
+          visibilityTime: 2000,
+        });
+      } else {
+        console.log("Error setting up request:", err.message);
+        Toast.show({
+          type: "error",
+          text1: err.message || "Something went wrong",
+          visibilityTime: 2000,
+        });
+      }
     }
   };
 
@@ -60,14 +79,40 @@ export const UserDataProvider = ({ children }: UserDataProviderProps) => {
       const res = await _httpAuth.get(`/api/user/self-permissions`);
       setUserDetails(res?.data?.user);
     } catch (err: any) {
-      console.log(err);
-      const detail: string | undefined = err?.response?.data?.detail;
+      console.log("User Details API Error:", err);
 
-      Toast.show({
-        type: "error",
-        text1: detail || "Something Went Wrong",
-        visibilityTime: 1500,
-      });
+      if (err.response) {
+        // Server responded with an error status (4xx/5xx)
+        const errorData = err.response.data;
+        console.log("Backend error data:", errorData);
+
+        const message = errorData?.detail || errorData?.error || `Error ${err.response.status}`;
+
+        Toast.show({
+          type: "error",
+          text1: message,
+          visibilityTime: 2000,
+        });
+      } else if (err.request) {
+        // Request was sent, but no response received
+        console.log("No response from server:", err.request);
+
+        Toast.show({
+          type: "error",
+          text1: "No Internet Connection",
+          text2: "Please check your connection and try again.",
+          visibilityTime: 2000,
+        });
+      } else {
+        // Something else went wrong
+        console.log("Request setup error:", err.message);
+
+        Toast.show({
+          type: "error",
+          text1: err.message || "Something went wrong",
+          visibilityTime: 2000,
+        });
+      }
     }
   };
 
@@ -78,13 +123,40 @@ export const UserDataProvider = ({ children }: UserDataProviderProps) => {
       const res = await _http.get(`/sign_detection/signboard/history`);
       setHistoryData(res.data);
     } catch (err: any) {
-      console.log(err);
-      const detail: string | undefined = err?.response?.data?.detail;
-      Toast.show({
-        type: "error",
-        text1: detail || "Something Went Wrong",
-        visibilityTime: 1500,
-      });
+      console.log("History API Error:", err);
+
+      if (err.response) {
+        // Backend responded with an error status (4xx/5xx)
+        const errorData = err.response.data;
+        console.log("Backend error data:", errorData);
+
+        const message = errorData?.detail || errorData?.error || `Error ${err.response.status}`;
+
+        Toast.show({
+          type: "error",
+          text1: message,
+          visibilityTime: 2000,
+        });
+      } else if (err.request) {
+        // Request sent but no response received
+        console.log("No response from server:", err.request);
+
+        Toast.show({
+          type: "error",
+          text1: "No Internet Connection",
+          text2: "Please check your connection and try again.",
+          visibilityTime: 2000,
+        });
+      } else {
+        // Client-side or Axios setup error
+        console.log("Request setup error:", err.message);
+
+        Toast.show({
+          type: "error",
+          text1: err.message || "Something went wrong",
+          visibilityTime: 2000,
+        });
+      }
     } finally {
       setLoadingCount((c) => c - 1);
     }
@@ -97,14 +169,46 @@ export const UserDataProvider = ({ children }: UserDataProviderProps) => {
       const res = await _http.get(`/sign_detection/signboards`);
       setSignData(res.data || []);
     } catch (err: any) {
-      console.log("Sign data fetch error:", err?.response?.data);
-      setSignData([]); // fallback to empty array
-      const detail: string | undefined = err?.response?.data?.detail;
-      Toast.show({
-        type: "error",
-        text1: detail || "Something Went Wrong",
-        visibilityTime: 1500,
-      });
+      console.log("⚠️ Sign Data API Error:", err);
+
+      if (err.response) {
+        // Backend responded with an error (4xx/5xx)
+        const errorData = err.response.data;
+        console.log("🔴 Backend error data:", errorData);
+
+        const message = errorData?.detail || errorData?.error || `Error ${err.response.status}`;
+
+        Toast.show({
+          type: "error",
+          text1: message,
+          visibilityTime: 2000,
+        });
+
+        setSignData([]); // fallback
+      } else if (err.request) {
+        // Request was made but no response
+        console.log("No response from server:", err.request);
+
+        Toast.show({
+          type: "error",
+          text1: "No Internet Connection",
+          text2: "Please check your connection and try again.",
+          visibilityTime: 2000,
+        });
+
+        setSignData([]); // fallback
+      } else {
+        // Something else went wrong (Axios config / client-side)
+        console.log("Request setup error:", err.message);
+
+        Toast.show({
+          type: "error",
+          text1: err.message || "Something went wrong",
+          visibilityTime: 2000,
+        });
+
+        setSignData([]); // fallback
+      }
     } finally {
       setLoadingCount((c) => c - 1);
     }

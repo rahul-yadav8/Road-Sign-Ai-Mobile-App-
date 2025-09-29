@@ -64,24 +64,40 @@ const ProfileScreen = () => {
         },
       });
     } catch (err: any) {
-      console.log("Logout error:", err);
-      const detail: string | undefined = err?.response?.data?.detail;
+      console.log("⚠️ Logout Error:", err);
 
-      if (err.message === "Network Error" || !err.response) {
+      if (err.response) {
+        // Backend returned an error (4xx/5xx)
+        const errorData = err.response.data;
+        console.log("Backend logout error data:", errorData);
+
+        const message =
+          errorData?.detail || errorData?.error || `Logout failed (Error ${err.response.status})`;
+
+        Toast.show({
+          type: "error",
+          text1: message,
+          visibilityTime: 1500,
+        });
+      } else if (err.request) {
+        // Request sent but no response
+        console.log("No response from server during logout:", err.request);
+
         Toast.show({
           type: "error",
           text1: "No Internet Connection",
           text2: "Please check your connection and try again.",
           visibilityTime: 2000,
         });
-        return;
       } else {
+        // Client-side / Axios setup error
+        console.log("Logout setup error:", err.message);
+
         Toast.show({
           type: "error",
-          text1: detail || "Logout failed",
+          text1: err.message || "Logout failed",
           visibilityTime: 1500,
         });
-        return;
       }
     } finally {
       setShowLogoutModal(false);
@@ -99,7 +115,7 @@ const ProfileScreen = () => {
           className="w-[60px] h-[60px] rounded-full"
         />
         {!userDetails && <Text className="text-[#fff] text-[16px] font-bold">No Detail Available...</Text>}
-        <View className=" flex-1">
+        <View className="flex-1 ">
           <Text className="text-[#fff] text-[16px] font-bold ">
             {" "}
             {`${formData.firstName} ${formData.lastName}`}{" "}

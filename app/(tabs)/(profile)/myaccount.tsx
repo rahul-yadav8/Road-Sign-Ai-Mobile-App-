@@ -60,7 +60,7 @@ const MyAccount = () => {
     }
 
     try {
-      const res = await _httpAuth.patch("/api/user/me/", data, {
+      await _httpAuth.patch("/api/user/me/", data, {
         headers: {
           "Content-Type": "multipart/form-data",
         },
@@ -74,7 +74,25 @@ const MyAccount = () => {
       getuserDetails();
       setChanges(false);
     } catch (err: any) {
-      if (err.message === "Network Error" || !err.response) {
+      console.log(" Update Profile Error:", err);
+
+      if (err.response) {
+        // Backend returned an error (4xx/5xx)
+        const errorData = err.response.data;
+        console.log(" Backend error data:", errorData);
+
+        const message =
+          errorData?.detail || errorData?.error || `Failed to update profile (Error ${err.response.status})`;
+
+        Toast.show({
+          type: "error",
+          text1: message,
+          visibilityTime: 1500,
+        });
+      } else if (err.request) {
+        // Request sent but no response
+        console.log(" No response received:", err.request);
+
         Toast.show({
           type: "error",
           text1: "No Internet Connection",
@@ -82,9 +100,12 @@ const MyAccount = () => {
           visibilityTime: 2000,
         });
       } else {
+        // Client-side / Axios setup error
+        console.log(" Request setup error:", err.message);
+
         Toast.show({
           type: "error",
-          text1: err?.response?.data?.detail || "Failed to update profile",
+          text1: err.message || "Failed to update profile",
           visibilityTime: 1500,
         });
       }
@@ -134,7 +155,7 @@ const MyAccount = () => {
       }
     };
     fetchUserData();
-  }, []);
+  }, [userDetails]);
 
   const router = useRouter();
 
@@ -143,14 +164,13 @@ const MyAccount = () => {
       {/* header */}
       <View className="relative justify-center items-center mb-[24px]">
         <Pressable onPress={() => router.back()} className="p-[8px] rounded-[8px] absolute left-0">
-          {/* <Image source={icons.arrowLeft} className=" flex justify-start absolute left-0" tintColor="black" /> */}
           <ArrowLeft size={24} color="#364B5D" strokeWidth={1} />
         </Pressable>
         <Text className="text-[#181D27] text-[16px] font-medium leading-[22px] ">Bio-data</Text>
       </View>
 
       {/* image and user details section */}
-      <View className="flex-col justify-center items-center">
+      <View className="flex-col items-center justify-center">
         <View className="relative">
           <Image
             source={image ? { uri: image } : images.UserImage}
@@ -183,7 +203,7 @@ const MyAccount = () => {
       </View>
 
       {/* user detail fill section */}
-      <View className="flex-1 justify-between">
+      <View className="justify-between flex-1">
         <View className="flex flex-col gap-[20px]">
           <InputBox
             placeholder={"What's your first name?"}

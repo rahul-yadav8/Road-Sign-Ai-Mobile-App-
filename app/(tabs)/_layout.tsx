@@ -6,13 +6,12 @@ import NoInternet from "@/components/UI/NoInternet";
 import { UserDataProvider } from "@/context/UserDataProvider";
 import NetInfo from "@react-native-community/netinfo";
 import { createMaterialTopTabNavigator } from "@react-navigation/material-top-tabs";
-import { useNavigationState, useRoute } from "@react-navigation/native";
+import { useNavigationState } from "@react-navigation/native";
 import { withLayoutContext } from "expo-router";
 import React, { useEffect, useState } from "react";
 import { Text, View } from "react-native";
 
 const TabIcon = ({ icon: Icon, title, name }: any) => {
-  const route = useRoute();
   const state = useNavigationState((state) => state);
 
   // find active route
@@ -23,7 +22,7 @@ const TabIcon = ({ icon: Icon, title, name }: any) => {
   const textColor = isActive ? "#FF0000" : "#364B5D";
 
   return (
-    <View className="flex justify-center items-center">
+    <View className="flex items-center justify-center">
       <Icon width={31.3} height={31.3} stroke={tintColor} />
       <Text className="text-[15.2px] mt-[4px] font-normal" style={{ color: textColor }}>
         {title}

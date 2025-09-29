@@ -43,12 +43,12 @@ export default function CameraScreen() {
           type: "error",
           text1: "Camera Permission Needed",
           text2: "Please enable camera access in your phone settings to use this feature.",
-          visibilityTime: 1500,
+          visibilityTime: 2000,
         });
-        router.replace("/home");
+        router.push("/home");
       }
     })();
-  }, [permission]);
+  }, [permission, requestPermission, router]);
 
   // Handle location permission
   useEffect(() => {
@@ -82,7 +82,7 @@ export default function CameraScreen() {
           type: "error",
           text1: "Location Permission Needed",
           text2: "Please enable location access in your phone settings for better accuracy.",
-          visibilityTime: 1500,
+          visibilityTime: 2000,
         });
       }
     })();
@@ -119,7 +119,7 @@ export default function CameraScreen() {
       Toast.show({
         type: "success",
         text1: "Picture uploaded successfully",
-        visibilityTime: 1500,
+        visibilityTime: 2000,
         onHide: () => {
           router.push({
             pathname: "/(tabs)/(home)/signDetail",
@@ -134,10 +134,25 @@ export default function CameraScreen() {
         },
       });
     } catch (err: any) {
-      console.log("Upload error:", err);
-      const detail: string | undefined = err?.response?.data?.detail;
+      console.log("⚠️ Upload Error:", err);
 
-      if (err.message === "Network Error" || !err.response) {
+      if (err.response) {
+        // Backend responded with error
+        const errorData = err.response.data;
+        console.log(" Backend upload error:", errorData);
+
+        const message =
+          errorData?.detail || errorData?.error || `Upload failed (Error ${err.response.status})`;
+
+        Toast.show({
+          type: "error",
+          text1: message,
+          visibilityTime: 2000,
+        });
+      } else if (err.request) {
+        // Request sent, no response received
+        console.log(" No response from server during upload:", err.request);
+
         Toast.show({
           type: "error",
           text1: "No Internet Connection",
@@ -145,10 +160,13 @@ export default function CameraScreen() {
           visibilityTime: 2000,
         });
       } else {
+        // Something else (Axios config / client issue)
+        console.log("Upload setup error:", err.message);
+
         Toast.show({
           type: "error",
-          text1: detail || "Upload failed",
-          visibilityTime: 1500,
+          text1: err.message || "Upload failed",
+          visibilityTime: 2000,
         });
       }
     } finally {

@@ -8,20 +8,19 @@ import { ActivityIndicator, Image, View } from "react-native";
 const SplashScreen = () => {
   const router = useRouter();
 
-  const getData = async () => {
-    const isLogin = await AsyncStorage.getItem("isLoggedIn");
-    if (isLogin == "true") {
-      router.push("/home");
-    } else {
-      router.push("/login");
-    }
-  };
-
   useEffect(() => {
+    const getData = async () => {
+      const isLogin = await AsyncStorage.getItem("isLoggedIn");
+      if (isLogin === "true") {
+        router.push("/home");
+      } else {
+        router.push("/login");
+      }
+    };
     setTimeout(() => {
       getData();
     }, 3000);
-  }, []);
+  }, [router]);
 
   return (
     <View className="flex-1 bg-[#fff] px-[18px] justify-center items-center gap-4">

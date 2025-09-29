@@ -6,12 +6,12 @@ import React from "react";
 import { ImageBackground, ScrollView, Text, TouchableOpacity, View } from "react-native";
 
 const SignDetailScreen = () => {
-  const { id, title, image, description, location, detected_at } = useLocalSearchParams();
+  const { title, image, description, location, detected_at } = useLocalSearchParams();
 
   const { fetchHistoryData } = useUserData();
   React.useEffect(() => {
     fetchHistoryData();
-  }, []);
+  }, [fetchHistoryData]);
 
   const router = useRouter();
 
@@ -26,7 +26,7 @@ const SignDetailScreen = () => {
   return (
     <View className="px-[18px] flex-1 bg-[#fff]">
       <View className="flex-row gap-4">
-        <TouchableOpacity onPress={() => router.push("/home")} className=" justify-center items-center">
+        <TouchableOpacity onPress={() => router.push("/home")} className="items-center justify-center ">
           <ArrowLeft size={24} color="#364B5D" strokeWidth={1} />
         </TouchableOpacity>
         <Text className="text-primary text-[26px] font-semibold ">Sign Board Detail</Text>
@@ -40,7 +40,7 @@ const SignDetailScreen = () => {
           <ImageBackground
             source={{ uri: Array.isArray(image) ? image[0] : image }}
             resizeMode="cover"
-            className="w-full justify-center items-center"
+            className="items-center justify-center w-full"
             style={{ height: 400 }}
             imageStyle={{ borderRadius: 12 }}
           />
